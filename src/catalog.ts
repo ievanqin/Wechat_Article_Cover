@@ -528,6 +528,12 @@ export const FAMILIES = [
 {"id": "brainchrome", "name": "液态脑核", "en": "BRAINCHROME", "desc": "未来大脑 · 神经连接与意识空间", "color": "#151d29"},
 {"id": "brainwave", "name": "霓虹脑波", "en": "BRAINWAVE", "desc": "未来大脑 · 神经连接与意识空间", "color": "#24122e"},
 {"id": "brainquantum", "name": "量子意识", "en": "BRAINQUANTUM", "desc": "未来大脑 · 神经连接与意识空间", "color": "#0a2529"},
+{"id": "risestairs", "name": "悬浮进阶", "en": "RISESTAIRS", "desc": "悬空立体阶梯 · 向光攀升", "color": "#0c1429"},
+{"id": "risesoft", "name": "软胶向上", "en": "RISESOFT", "desc": "充气箭头 · 柔软而坚定", "color": "#241635"},
+{"id": "riseportal", "name": "全息跃迁", "en": "RISEPORTAL", "desc": "层叠能量环 · 穿越维度", "color": "#071e27"},
+{"id": "risestream", "name": "粒子升流", "en": "RISESTREAM", "desc": "参数曲线与粒子 · 汇聚升腾", "color": "#12132d"},
+{"id": "risechrome", "name": "液态冲顶", "en": "RISECHROME", "desc": "液态金属 · 蓄能突破", "color": "#171c2c"},
+{"id": "risepeaks", "name": "折叠高峰", "en": "RISEPEAKS", "desc": "立体折面山峰 · 不断超越", "color": "#102925"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -638,6 +644,12 @@ const newColors: [string, string, string, string, Family][] = [
 ["液态脑核", "#151d29", "#eff6ff", "#b9d3ee", "brainchrome"],
 ["霓虹脑波", "#24122e", "#eff6ff", "#f3a8e8", "brainwave"],
 ["量子意识", "#0a2529", "#eff6ff", "#90e5cf", "brainquantum"],
+["悬浮进阶", "#0c1429", "#f2f6ff", "#93edff", "risestairs"],
+["软胶向上", "#241635", "#f2f6ff", "#ffacec", "risesoft"],
+["全息跃迁", "#071e27", "#f2f6ff", "#73ffe4", "riseportal"],
+["粒子升流", "#12132d", "#f2f6ff", "#b5a2ff", "risestream"],
+["液态冲顶", "#171c2c", "#f2f6ff", "#b7d4ff", "risechrome"],
+["折叠高峰", "#102925", "#f2f6ff", "#b7f3bc", "risepeaks"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -660,6 +672,13 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+risestairs:["悬浮进阶 · 侧场", "悬浮进阶 · 对开", "悬浮进阶 · 中轴"],
+risesoft:["软胶向上 · 侧场", "软胶向上 · 对开", "软胶向上 · 中轴"],
+riseportal:["全息跃迁 · 侧场", "全息跃迁 · 对开", "全息跃迁 · 中轴"],
+risestream:["粒子升流 · 侧场", "粒子升流 · 对开", "粒子升流 · 中轴"],
+risechrome:["液态冲顶 · 侧场", "液态冲顶 · 对开", "液态冲顶 · 中轴"],
+risepeaks:["折叠高峰 · 侧场", "折叠高峰 · 对开", "折叠高峰 · 中轴"],
+
 brainholo:["全息脑体 · 侧场", "全息脑体 · 对开", "全息脑体 · 中轴"],
 brainnetwork:["神经星图 · 侧场", "神经星图 · 对开", "神经星图 · 中轴"],
 brainchrome:["液态脑核 · 侧场", "液态脑核 · 对开", "液态脑核 · 中轴"],
@@ -1291,6 +1310,12 @@ export const INITIAL: Design = {
   font: "serif",
 };
 export const PRESETS: Record<Family, Partial<Design>> = {
+risestairs:{palette:PALETTES.find(p=>p.family==="risestairs")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+risesoft:{palette:PALETTES.find(p=>p.family==="risesoft")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+riseportal:{palette:PALETTES.find(p=>p.family==="riseportal")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+risestream:{palette:PALETTES.find(p=>p.family==="risestream")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+risechrome:{palette:PALETTES.find(p=>p.family==="risechrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+risepeaks:{palette:PALETTES.find(p=>p.family==="risepeaks")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainholo:{palette:PALETTES.find(p=>p.family==="brainholo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainnetwork:{palette:PALETTES.find(p=>p.family==="brainnetwork")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainchrome:{palette:PALETTES.find(p=>p.family==="brainchrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2099,6 +2124,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id": "ascent-series", "name": "上升与突破", "families": ["risestairs", "risesoft", "riseportal", "risestream", "risechrome", "risepeaks"]},
 {id:"brain-series",name:"大脑与意识",families:["brainholo", "brainnetwork", "brainchrome", "brainwave", "brainquantum", "mind", "aicore"]},
 
 {id:"dark-oriental",name:"深色古风",families:["imperialnight", "academynight", "inkmountnight", "moonpavilion", "changannight", "bronzescroll", "history", "song", "libraryhall"]},
@@ -2405,3 +2431,6 @@ export const DARK_ANCIENT_SCENES = {"imperialnight": "imperial", "academynight":
 
 export const BRAIN_SCENES={"brainholo": "holo", "brainnetwork": "network", "brainchrome": "chrome", "brainwave": "wave", "brainquantum": "quantum"};
 MOTIFS.push(...[["holo", "全息脑体 · 独立大脑", "brainholo"], ["network", "神经星图 · 独立大脑", "brainnetwork"], ["chrome", "液态脑核 · 独立大脑", "brainchrome"], ["wave", "霓虹脑波 · 独立大脑", "brainwave"], ["quantum", "量子意识 · 独立大脑", "brainquantum"]].map(([id,name,family])=>({id:"brain:"+id,name,category:"center" as const,family:family as Family,shape:-9})));
+
+export const ASCENT_SCENES: Partial<Record<Family,string>> = {"risestairs": "stairs", "risesoft": "softarrow", "riseportal": "portal", "risestream": "particles", "risechrome": "chrome", "risepeaks": "peaks"};
+MOTIFS.push(...[["stairs", "悬浮进阶", "risestairs"], ["softarrow", "软胶向上", "risesoft"], ["portal", "全息跃迁", "riseportal"], ["particles", "粒子升流", "risestream"], ["chrome", "液态冲顶", "risechrome"], ["peaks", "折叠高峰", "risepeaks"]].map(([id,name,family])=>({id:"ascent:"+id,name,category:"center" as const,family:family as Family,shape:-10})));

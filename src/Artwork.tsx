@@ -1,3 +1,4 @@
+import { AscentArt } from "./AscentArt";
 import { BrainArt } from "./BrainArt";
 import { AncientArt } from "./AncientArt";
 import { InkArt } from "./SurfaceArt";
@@ -164,6 +165,7 @@ export function MotifArt({
       </svg>
     );
   }
+  if(id.startsWith("ascent:")) return <AscentArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("brain:")) return <BrainArt kind={id.slice(6)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("ancient:")) return <AncientArt kind={id.slice(8)} accent={color} thumbnail={thumbnail}/>;
   if (id.startsWith("ink:"))
