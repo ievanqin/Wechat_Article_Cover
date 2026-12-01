@@ -2124,6 +2124,8 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{id:"cinema-series",name:"电影光影",families:["editorial","poster","epic","noirillustration","biography","nebula","mystery"]},
+{id:"mystery-fantasy",name:"推理与玄幻",families:["mystery","noirillustration","dreamforest","spectraldoor","cosmicportal","singularity","moonpavilion","inkmountnight"]},
 {"id": "ascent-series", "name": "上升与突破", "families": ["risestairs", "risesoft", "riseportal", "risestream", "risechrome", "risepeaks"]},
 {id:"brain-series",name:"大脑与意识",families:["brainholo", "brainnetwork", "brainchrome", "brainwave", "brainquantum", "mind", "aicore"]},
 
