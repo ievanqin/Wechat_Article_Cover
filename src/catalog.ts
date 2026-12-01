@@ -534,6 +534,13 @@ export const FAMILIES = [
 {"id": "risestream", "name": "粒子升流", "en": "RISESTREAM", "desc": "参数曲线与粒子 · 汇聚升腾", "color": "#12132d"},
 {"id": "risechrome", "name": "液态冲顶", "en": "RISECHROME", "desc": "液态金属 · 蓄能突破", "color": "#171c2c"},
 {"id": "risepeaks", "name": "折叠高峰", "en": "RISEPEAKS", "desc": "立体折面山峰 · 不断超越", "color": "#102925"},
+{"id": "cineaction", "name": "开机时刻", "en": "CINEACTION", "desc": "开启场记板 · 斜切黑白条纹", "color": "#101924"},
+{"id": "cinereel", "name": "银幕胶卷", "en": "CINEREEL", "desc": "金属片盘 · 穿孔胶片环绕", "color": "#211723"},
+{"id": "cineprojector", "name": "午夜放映", "en": "CINEPROJECTOR", "desc": "双盘放映机 · 空气中的光束", "color": "#101d29"},
+{"id": "enigmakaleido", "name": "碎镜万象", "en": "ENIGMAKALEIDO", "desc": "十二重镜面 · 真假线索交织", "color": "#191327"},
+{"id": "enigmadoor", "name": "门后之门", "en": "ENIGMADOOR", "desc": "递进门廊 · 半开的未知入口", "color": "#0a2224"},
+{"id": "enigmalens", "name": "微光线索", "en": "ENIGMALENS", "desc": "金属放大镜 · 红线证据与透镜", "color": "#18202c"},
+{"id": "enigmafog", "name": "迷雾回廊", "en": "ENIGMAFOG", "desc": "层叠薄雾 · 失踪的身影", "color": "#141d2c"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -650,6 +657,13 @@ const newColors: [string, string, string, string, Family][] = [
 ["粒子升流", "#12132d", "#f2f6ff", "#b5a2ff", "risestream"],
 ["液态冲顶", "#171c2c", "#f2f6ff", "#b7d4ff", "risechrome"],
 ["折叠高峰", "#102925", "#f2f6ff", "#b7f3bc", "risepeaks"],
+["开机时刻", "#101924", "#f2f6ff", "#ffcc70", "cineaction"],
+["银幕胶卷", "#211723", "#f2f6ff", "#f4b98c", "cinereel"],
+["午夜放映", "#101d29", "#f2f6ff", "#87dcec", "cineprojector"],
+["碎镜万象", "#191327", "#f2f6ff", "#c4a3ff", "enigmakaleido"],
+["门后之门", "#0a2224", "#f2f6ff", "#a4f3d8", "enigmadoor"],
+["微光线索", "#18202c", "#f2f6ff", "#efbc84", "enigmalens"],
+["迷雾回廊", "#141d2c", "#f2f6ff", "#b8cce9", "enigmafog"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -672,6 +686,14 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+cineaction:["开机时刻 · 侧场", "开机时刻 · 对开", "开机时刻 · 中轴"],
+cinereel:["银幕胶卷 · 侧场", "银幕胶卷 · 对开", "银幕胶卷 · 中轴"],
+cineprojector:["午夜放映 · 侧场", "午夜放映 · 对开", "午夜放映 · 中轴"],
+enigmakaleido:["碎镜万象 · 侧场", "碎镜万象 · 对开", "碎镜万象 · 中轴"],
+enigmadoor:["门后之门 · 侧场", "门后之门 · 对开", "门后之门 · 中轴"],
+enigmalens:["微光线索 · 侧场", "微光线索 · 对开", "微光线索 · 中轴"],
+enigmafog:["迷雾回廊 · 侧场", "迷雾回廊 · 对开", "迷雾回廊 · 中轴"],
+
 risestairs:["悬浮进阶 · 侧场", "悬浮进阶 · 对开", "悬浮进阶 · 中轴"],
 risesoft:["软胶向上 · 侧场", "软胶向上 · 对开", "软胶向上 · 中轴"],
 riseportal:["全息跃迁 · 侧场", "全息跃迁 · 对开", "全息跃迁 · 中轴"],
@@ -1316,6 +1338,13 @@ riseportal:{palette:PALETTES.find(p=>p.family==="riseportal")!.id,font:"sans",vi
 risestream:{palette:PALETTES.find(p=>p.family==="risestream")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 risechrome:{palette:PALETTES.find(p=>p.family==="risechrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 risepeaks:{palette:PALETTES.find(p=>p.family==="risepeaks")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+cineaction:{palette:PALETTES.find(p=>p.family==="cineaction")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+cinereel:{palette:PALETTES.find(p=>p.family==="cinereel")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+cineprojector:{palette:PALETTES.find(p=>p.family==="cineprojector")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+enigmakaleido:{palette:PALETTES.find(p=>p.family==="enigmakaleido")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+enigmadoor:{palette:PALETTES.find(p=>p.family==="enigmadoor")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+enigmalens:{palette:PALETTES.find(p=>p.family==="enigmalens")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+enigmafog:{palette:PALETTES.find(p=>p.family==="enigmafog")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainholo:{palette:PALETTES.find(p=>p.family==="brainholo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainnetwork:{palette:PALETTES.find(p=>p.family==="brainnetwork")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainchrome:{palette:PALETTES.find(p=>p.family==="brainchrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2124,8 +2153,8 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
-{id:"cinema-series",name:"电影光影",families:["editorial","poster","epic","noirillustration","biography","nebula","mystery"]},
-{id:"mystery-fantasy",name:"推理与玄幻",families:["mystery","noirillustration","dreamforest","spectraldoor","cosmicportal","singularity","moonpavilion","inkmountnight"]},
+{"id": "cinema-series", "name": "电影光影", "families": ["cineaction", "cinereel", "cineprojector"]},
+{"id": "mystery-fantasy", "name": "推理与玄幻", "families": ["enigmakaleido", "enigmadoor", "enigmalens", "enigmafog"]},
 {"id": "ascent-series", "name": "上升与突破", "families": ["risestairs", "risesoft", "riseportal", "risestream", "risechrome", "risepeaks"]},
 {id:"brain-series",name:"大脑与意识",families:["brainholo", "brainnetwork", "brainchrome", "brainwave", "brainquantum", "mind", "aicore"]},
 
@@ -2436,3 +2465,6 @@ MOTIFS.push(...[["holo", "全息脑体 · 独立大脑", "brainholo"], ["network
 
 export const ASCENT_SCENES: Partial<Record<Family,string>> = {"risestairs": "stairs", "risesoft": "softarrow", "riseportal": "portal", "risestream": "particles", "risechrome": "chrome", "risepeaks": "peaks"};
 MOTIFS.push(...[["stairs", "悬浮进阶", "risestairs"], ["softarrow", "软胶向上", "risesoft"], ["portal", "全息跃迁", "riseportal"], ["particles", "粒子升流", "risestream"], ["chrome", "液态冲顶", "risechrome"], ["peaks", "折叠高峰", "risepeaks"]].map(([id,name,family])=>({id:"ascent:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
+
+export const STORY_SCENES: Partial<Record<Family,string>> = {"cineaction": "slate", "cinereel": "reel", "cineprojector": "projector", "enigmakaleido": "kaleido", "enigmadoor": "door", "enigmalens": "lens", "enigmafog": "fog"};
+MOTIFS.push(...[["slate", "开机时刻", "cineaction"], ["reel", "银幕胶卷", "cinereel"], ["projector", "午夜放映", "cineprojector"], ["kaleido", "碎镜万象", "enigmakaleido"], ["door", "门后之门", "enigmadoor"], ["lens", "微光线索", "enigmalens"], ["fog", "迷雾回廊", "enigmafog"]].map(([id,name,family])=>({id:"story:"+id,name,category:"center" as const,family:family as Family,shape:-10})));

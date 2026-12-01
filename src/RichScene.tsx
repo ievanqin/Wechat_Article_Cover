@@ -1,3 +1,5 @@
+import { CinemaMysteryArt } from "./CinemaMysteryArt";
+import { STORY_SCENES } from "./catalog";
 import { AscentArt } from "./AscentArt";
 import { ASCENT_SCENES } from "./catalog";
 import { BrainArt } from "./BrainArt";
@@ -63,6 +65,8 @@ export function RichScene({
   };
   const ascent=ASCENT_SCENES[originalFamily];
   if(ascent)return <AscentArt kind={ascent} accent={accent} thumbnail={thumbnail}/>;
+  const story=STORY_SCENES[originalFamily];
+  if(story)return <CinemaMysteryArt kind={story} accent={accent} thumbnail={thumbnail}/>;
   const brain=BRAIN_SCENES[originalFamily as keyof typeof BRAIN_SCENES];
   if(brain)return <BrainArt kind={brain} accent={accent} thumbnail={thumbnail}/>;
   const ancient=DARK_ANCIENT_SCENES[originalFamily as keyof typeof DARK_ANCIENT_SCENES];
