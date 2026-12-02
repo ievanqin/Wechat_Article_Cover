@@ -1,3 +1,4 @@
+import { InvestmentArt } from "./InvestmentArt";
 import { CinemaMysteryArt } from "./CinemaMysteryArt";
 import { AscentArt } from "./AscentArt";
 import { BrainArt } from "./BrainArt";
@@ -168,6 +169,7 @@ export function MotifArt({
   }
   if(id.startsWith("ascent:")) return <AscentArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("story:")) return <CinemaMysteryArt kind={id.slice(6)} accent={color} thumbnail={thumbnail}/>;
+  if(id.startsWith("invest:")) return <InvestmentArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("brain:")) return <BrainArt kind={id.slice(6)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("ancient:")) return <AncientArt kind={id.slice(8)} accent={color} thumbnail={thumbnail}/>;
   if (id.startsWith("ink:"))

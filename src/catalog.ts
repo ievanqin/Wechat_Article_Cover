@@ -541,6 +541,9 @@ export const FAMILIES = [
 {"id": "enigmadoor", "name": "门后之门", "en": "ENIGMADOOR", "desc": "递进门廊 · 半开的未知入口", "color": "#0a2224"},
 {"id": "enigmalens", "name": "微光线索", "en": "ENIGMALENS", "desc": "金属放大镜 · 红线证据与透镜", "color": "#18202c"},
 {"id": "enigmafog", "name": "迷雾回廊", "en": "ENIGMAFOG", "desc": "层叠薄雾 · 失踪的身影", "color": "#141d2c"},
+{"id": "investleverage", "name": "支点与杠杆", "en": "INVESTLEVERAGE", "desc": "立体支点 · 杠杆与平衡", "color": "#141e2d"},
+{"id": "investstocks", "name": "趋势向上", "en": "INVESTSTOCKS", "desc": "股票蜡烛图 · 趋势与波动", "color": "#0c2426"},
+{"id": "investcoins", "name": "复利金阶", "en": "INVESTCOINS", "desc": "层叠金币 · 长期积累", "color": "#211c27"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -664,6 +667,9 @@ const newColors: [string, string, string, string, Family][] = [
 ["门后之门", "#0a2224", "#f2f6ff", "#a4f3d8", "enigmadoor"],
 ["微光线索", "#18202c", "#f2f6ff", "#efbc84", "enigmalens"],
 ["迷雾回廊", "#141d2c", "#f2f6ff", "#b8cce9", "enigmafog"],
+["支点与杠杆", "#141e2d", "#f2f6ff", "#e3bf77", "investleverage"],
+["趋势向上", "#0c2426", "#f2f6ff", "#83e3bc", "investstocks"],
+["复利金阶", "#211c27", "#f2f6ff", "#eecb7e", "investcoins"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -686,6 +692,10 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+investleverage:["支点与杠杆 · 侧场", "支点与杠杆 · 对开", "支点与杠杆 · 中轴"],
+investstocks:["趋势向上 · 侧场", "趋势向上 · 对开", "趋势向上 · 中轴"],
+investcoins:["复利金阶 · 侧场", "复利金阶 · 对开", "复利金阶 · 中轴"],
+
 cineaction:["开机时刻 · 侧场", "开机时刻 · 对开", "开机时刻 · 中轴"],
 cinereel:["银幕胶卷 · 侧场", "银幕胶卷 · 对开", "银幕胶卷 · 中轴"],
 cineprojector:["午夜放映 · 侧场", "午夜放映 · 对开", "午夜放映 · 中轴"],
@@ -1073,6 +1083,9 @@ MOTIFS.push(
   })),
 );
 export const COMPOSITIONS = [
+{id:"quietleft",name:"留白左排",group:"左右",hint:"窄幅文字与右侧小图"},
+{id:"quietcenter",name:"极简中轴",group:"居中",hint:"居中短标题与底部小图"},
+{id:"quiettop",name:"顶部题签",group:"上下",hint:"顶部横排标题与下方留白"},
   { id: "left", name: "左文右图", group: "左右", hint: "文字在左，主体在右" },
   { id: "right", name: "左图右文", group: "左右", hint: "主体在左，文字在右" },
   { id: "split", name: "对半分栏", group: "左右", hint: "文字与图形各占一半" },
@@ -1231,8 +1244,12 @@ export interface Design {
  textSizes: Record<string,number>;
  autoEyebrow:boolean;
   composition: CompositionId;
-  fillMode: "theme" | "solid" | "linear" | "radial" | "mesh";
+  fillMode: "theme" | "solid" | "linear" | "radial" | "mesh" | "split";
   fillColor: string;
+  splitLeftGradient: boolean;
+  splitRightGradient: boolean;
+  splitLeftEnd: string;
+  splitRightEnd: string;
   gradientColor: string;
   gradientAngle: number;
   watermark: (typeof WATERMARKS)[number]["id"];
@@ -1286,6 +1303,7 @@ export const INITIAL: Design = {
   composition: "legacy",
   fillMode: "theme",
   fillColor: "",
+  splitLeftGradient:false, splitRightGradient:false, splitLeftEnd:"#314e78",splitRightEnd:"#d5b9e5",
   gradientColor: "#6754a2",
   gradientAngle: 135,
   watermark: "none",
@@ -1345,6 +1363,9 @@ enigmakaleido:{palette:PALETTES.find(p=>p.family==="enigmakaleido")!.id,font:"sa
 enigmadoor:{palette:PALETTES.find(p=>p.family==="enigmadoor")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 enigmalens:{palette:PALETTES.find(p=>p.family==="enigmalens")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 enigmafog:{palette:PALETTES.find(p=>p.family==="enigmafog")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+investleverage:{palette:PALETTES.find(p=>p.family==="investleverage")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+investstocks:{palette:PALETTES.find(p=>p.family==="investstocks")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+investcoins:{palette:PALETTES.find(p=>p.family==="investcoins")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainholo:{palette:PALETTES.find(p=>p.family==="brainholo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainnetwork:{palette:PALETTES.find(p=>p.family==="brainnetwork")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainchrome:{palette:PALETTES.find(p=>p.family==="brainchrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2153,6 +2174,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id": "investment", "name": "投资与财富", "families": ["investleverage", "investstocks", "investcoins"]},
 {"id": "cinema-series", "name": "电影光影", "families": ["cineaction", "cinereel", "cineprojector"]},
 {"id": "mystery-fantasy", "name": "推理与玄幻", "families": ["enigmakaleido", "enigmadoor", "enigmalens", "enigmafog"]},
 {"id": "ascent-series", "name": "上升与突破", "families": ["risestairs", "risesoft", "riseportal", "risestream", "risechrome", "risepeaks"]},
@@ -2468,3 +2490,6 @@ MOTIFS.push(...[["stairs", "悬浮进阶", "risestairs"], ["softarrow", "软胶�
 
 export const STORY_SCENES: Partial<Record<Family,string>> = {"cineaction": "slate", "cinereel": "reel", "cineprojector": "projector", "enigmakaleido": "kaleido", "enigmadoor": "door", "enigmalens": "lens", "enigmafog": "fog"};
 MOTIFS.push(...[["slate", "开机时刻", "cineaction"], ["reel", "银幕胶卷", "cinereel"], ["projector", "午夜放映", "cineprojector"], ["kaleido", "碎镜万象", "enigmakaleido"], ["door", "门后之门", "enigmadoor"], ["lens", "微光线索", "enigmalens"], ["fog", "迷雾回廊", "enigmafog"]].map(([id,name,family])=>({id:"story:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
+
+export const INVEST_SCENES: Partial<Record<Family,string>> = {"investleverage": "leverage", "investstocks": "stocks", "investcoins": "coins"};
+MOTIFS.push(...[["leverage", "支点与杠杆", "investleverage"], ["stocks", "趋势向上", "investstocks"], ["coins", "复利金阶", "investcoins"]].map(([id,name,family])=>({id:"invest:"+id,name,category:"center" as const,family:family as Family,shape:-10})));

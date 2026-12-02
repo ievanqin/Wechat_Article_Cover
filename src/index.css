@@ -4876,3 +4876,11 @@ body,
 .gradient-preset-grid span {display:block;height:46px;border-radius:4px;}
 .gradient-preset-grid small {display:block;margin:5px 0 1px;font-size:10px;}
 .art-center-normalizer {position:absolute;inset:0;pointer-events:none;}
+
+.cover-canvas[data-composition="quietleft"] .cover-copy{left:80px!important;top:140px!important;width:480px!important;text-align:left!important}
+.cover-canvas[data-composition="quietleft"]{--layout-art-scale:.6;--layout-art-opacity:.8}
+.cover-canvas[data-composition="quietcenter"] .cover-copy{left:180px!important;top:105px!important;width:640px!important;text-align:center!important}
+.cover-canvas[data-composition="quietcenter"]{--layout-art-scale:.4;--layout-art-y:140px;--layout-art-opacity:.55}
+.cover-canvas[data-composition="quiettop"] .cover-copy{left:80px!important;top:85px!important;width:840px!important;text-align:left!important}
+.cover-canvas[data-composition="quiettop"]{--layout-art-scale:.55;--layout-art-y:110px;--layout-art-opacity:.6}
+.cover-canvas[data-composition^="quiet"] .cover-rule{display:none}

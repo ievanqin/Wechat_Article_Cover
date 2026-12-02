@@ -39,9 +39,10 @@ function readDraft(): Design {
       v.composition === "legacy"
     )
       d.composition = v.composition;
-    if (["theme", "solid", "linear", "radial", "mesh"].includes(v.fillMode))
+    if (["theme", "solid", "linear", "radial", "mesh", "split"].includes(v.fillMode))
       d.fillMode = v.fillMode;
-    for (const k of ["fillColor", "gradientColor", "watermarkColor"] as const)
+    for(const key of ["splitLeftGradient","splitRightGradient"] as const) if(typeof v[key]==="boolean") d[key]=v[key];
+    for (const k of ["fillColor", "gradientColor", "watermarkColor", "splitLeftEnd", "splitRightEnd"] as const)
       if (typeof v[k] === "string" && /^#[0-9a-f]{6}$/i.test(v[k])) d[k] = v[k];
     if (WATERMARKS.some((w) => w.id === v.watermark)) d.watermark = v.watermark;
     for (const [k, min, max] of [
@@ -967,7 +968,7 @@ function App() {
                       ["solid", "纯色"],
                       ["linear", "线性渐变"],
                       ["radial", "中心渐变"],
-                      ["mesh", "柔光渐变"],
+                      ["mesh", "柔光渐变"], ["split", "左右拼色"],
                     ] as const
                   ).map(([id, name]) => (
                     <button
@@ -983,6 +984,7 @@ function App() {
                   ))}
                 </div>
                 {!["solid","theme"].includes(d.fillMode)&&<><div className="section-label">一键渐变搭配<span>同时设置两种颜色</span></div><div className="composition-filters" aria-label="渐变配色分类">{["深色","浅色","山海","霓虹","暖色","书卷"].map(g=><button key={g} aria-pressed={gradientGroup===g} onClick={()=>setGradientGroup(g)}>{g}</button>)}</div><div className="gradient-preset-grid">{GRADIENT_PRESETS.filter(g=>g.group===gradientGroup).map(g=><button key={g.name} aria-label={g.name+"渐变"} aria-pressed={d.fillColor===g.start&&d.gradientColor===g.end} onClick={()=>update({fillColor:g.start,gradientColor:g.end,palette:["浅色","书卷"].includes(g.group)?"new-0":"new-12"})}><span style={{background:`linear-gradient(${d.gradientAngle}deg,${g.start},${g.end})`}}/><small>{g.name}</small></button>)}</div><div className="quiet-note">选一张配色卡即可同时应用两种颜色；下方可继续自定义。</div></>}
+                {d.fillMode==="split"&&<><div className="quiet-note">底色对应左半边，渐变颜色对应右半边；每侧可独立开启渐变。</div>{(["Left","Right"] as const).map(side=><div className="field" key={side}><label><input type="checkbox" checked={d[`split${side}Gradient`]} onChange={e=>update({[`split${side}Gradient`]:e.target.checked})}/>{side==="Left"?"左侧渐变":"右侧渐变"}</label>{d[`split${side}Gradient`]&&<label>渐变终点<input type="color" value={d[`split${side}End`]} onChange={e=>update({[`split${side}End`]:e.target.value})}/></label>}</div>)}</>}
                 <div className="composition-filters color-targets" aria-label="配色作用位置"><button aria-pressed={colorTarget==="base"||["solid","theme"].includes(d.fillMode)} onClick={()=>setColorTarget("base")}>选择底色</button>{!["solid","theme"].includes(d.fillMode)&&<><button aria-pressed={colorTarget==="gradient"} onClick={()=>setColorTarget("gradient")}>选择渐变颜色</button><button onClick={()=>update({fillColor:d.gradientColor,gradientColor:d.fillColor||palette.bg})}>交换两色 ⇄</button></>}</div>
                 <div className="quiet-note">下面的色卡将应用到{colorTarget==="gradient"&&!["solid","theme"].includes(d.fillMode)?"渐变颜色":"底色"}，其它颜色保持不变。</div>
                 <div className="fill-colors">
@@ -1017,7 +1019,7 @@ function App() {
                     </label>
                   )}
                 </div>
-                {d.fillMode === "linear" && (
+                {["linear","split"].includes(d.fillMode) && (
                   <>
                     <label className="catalog-select">
                       渐变方向
@@ -1252,7 +1254,7 @@ function App() {
                     <option value="landscape">山水、水墨与雪山</option>
                     <option value="books">图书与图书馆</option>
                     <option value="space">科幻与太空</option>
-                    <option value="ascent">上升与突破</option><option value="story">电影与推理新素材</option><option value="brain">大脑与意识</option><option value="ancient">读书人物与古代主体</option><option value="classic">原版经典</option>
+                    <option value="ascent">上升与突破</option><option value="story">电影与推理新素材</option><option value="invest">投资与财富</option><option value="brain">大脑与意识</option><option value="ancient">读书人物与古代主体</option><option value="classic">原版经典</option>
                     <option value="emoji">Emoji</option>
                   </select>
                 </label>

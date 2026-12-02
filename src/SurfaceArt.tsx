@@ -3,6 +3,11 @@ import type { Design } from "./catalog";
 export function coverFill(d: Design, fallback: string): string | undefined {
   const a = d.fillColor || fallback,
     b = d.gradientColor;
+  if(d.fillMode === "split") {
+    const left=d.splitLeftGradient?`linear-gradient(${d.gradientAngle}deg,${a},${d.splitLeftEnd})`:`linear-gradient(${a},${a})`;
+    const right=d.splitRightGradient?`linear-gradient(${d.gradientAngle}deg,${b},${d.splitRightEnd})`:`linear-gradient(${b},${b})`;
+    return `${left} left / 50% 100% no-repeat,${right} right / 50% 100% no-repeat`;
+  }
   if (d.fillMode === "theme") return undefined;
   if (d.fillMode === "solid") return a;
   if (d.fillMode === "linear")
