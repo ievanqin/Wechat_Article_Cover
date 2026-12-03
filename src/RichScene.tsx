@@ -1,3 +1,5 @@
+import { EpicSpaceArt } from "./EpicSpaceArt";
+import { EPIC_SPACE_SCENES } from "./catalog";
 import { InvestmentArt } from "./InvestmentArt";
 import { INVEST_SCENES } from "./catalog";
 import { CinemaMysteryArt } from "./CinemaMysteryArt";
@@ -71,6 +73,8 @@ export function RichScene({
   if(story)return <CinemaMysteryArt kind={story} accent={accent} thumbnail={thumbnail}/>;
   const invest=INVEST_SCENES[originalFamily];
   if(invest)return <InvestmentArt kind={invest} accent={accent} thumbnail={thumbnail}/>;
+  const epicspace=EPIC_SPACE_SCENES[originalFamily];
+  if(epicspace)return <EpicSpaceArt kind={epicspace} accent={accent} thumbnail={thumbnail}/>;
   const brain=BRAIN_SCENES[originalFamily as keyof typeof BRAIN_SCENES];
   if(brain)return <BrainArt kind={brain} accent={accent} thumbnail={thumbnail}/>;
   const ancient=DARK_ANCIENT_SCENES[originalFamily as keyof typeof DARK_ANCIENT_SCENES];

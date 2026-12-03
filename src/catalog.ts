@@ -544,6 +544,12 @@ export const FAMILIES = [
 {"id": "investleverage", "name": "支点与杠杆", "en": "INVESTLEVERAGE", "desc": "立体支点 · 杠杆与平衡", "color": "#141e2d"},
 {"id": "investstocks", "name": "趋势向上", "en": "INVESTSTOCKS", "desc": "股票蜡烛图 · 趋势与波动", "color": "#0c2426"},
 {"id": "investcoins", "name": "复利金阶", "en": "INVESTCOINS", "desc": "层叠金币 · 长期积累", "color": "#211c27"},
+{"id": "epicufo", "name": "天幕来客", "en": "EPICUFO", "desc": "巨型飞碟 · 山脊上空的降临", "color": "#10192e"},
+{"id": "epicfleet", "name": "群星舰队", "en": "EPICFLEET", "desc": "行星尺度 · 星际编队", "color": "#12182b"},
+{"id": "epicwormhole", "name": "时空褶皱", "en": "EPICWORMHOLE", "desc": "旋转虫洞 · 引力透镜", "color": "#19142d"},
+{"id": "epicrobot", "name": "机械神祇", "en": "EPICROBOT", "desc": "巨型机器人 · 冷光装甲", "color": "#11232c"},
+{"id": "epicjump", "name": "越过光年", "en": "EPICJUMP", "desc": "径向星轨 · 飞船跃迁", "color": "#1b1531"},
+{"id": "epicstation", "name": "星环巨构", "en": "EPICSTATION", "desc": "环形空间站 · 轨道文明", "color": "#0d202a"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -670,6 +676,12 @@ const newColors: [string, string, string, string, Family][] = [
 ["支点与杠杆", "#141e2d", "#f2f6ff", "#e3bf77", "investleverage"],
 ["趋势向上", "#0c2426", "#f2f6ff", "#83e3bc", "investstocks"],
 ["复利金阶", "#211c27", "#f2f6ff", "#eecb7e", "investcoins"],
+["天幕来客", "#10192e", "#f2f6ff", "#9cebd8", "epicufo"],
+["群星舰队", "#12182b", "#f2f6ff", "#b3cafa", "epicfleet"],
+["时空褶皱", "#19142d", "#f2f6ff", "#d3a0ff", "epicwormhole"],
+["机械神祇", "#11232c", "#f2f6ff", "#8bdedc", "epicrobot"],
+["越过光年", "#1b1531", "#f2f6ff", "#d8b1ff", "epicjump"],
+["星环巨构", "#0d202a", "#f2f6ff", "#9cdde7", "epicstation"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -692,6 +704,13 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+epicufo:["天幕来客 · 侧场", "天幕来客 · 对开", "天幕来客 · 中轴"],
+epicfleet:["群星舰队 · 侧场", "群星舰队 · 对开", "群星舰队 · 中轴"],
+epicwormhole:["时空褶皱 · 侧场", "时空褶皱 · 对开", "时空褶皱 · 中轴"],
+epicrobot:["机械神祇 · 侧场", "机械神祇 · 对开", "机械神祇 · 中轴"],
+epicjump:["越过光年 · 侧场", "越过光年 · 对开", "越过光年 · 中轴"],
+epicstation:["星环巨构 · 侧场", "星环巨构 · 对开", "星环巨构 · 中轴"],
+
 investleverage:["支点与杠杆 · 侧场", "支点与杠杆 · 对开", "支点与杠杆 · 中轴"],
 investstocks:["趋势向上 · 侧场", "趋势向上 · 对开", "趋势向上 · 中轴"],
 investcoins:["复利金阶 · 侧场", "复利金阶 · 对开", "复利金阶 · 中轴"],
@@ -1366,6 +1385,12 @@ enigmafog:{palette:PALETTES.find(p=>p.family==="enigmafog")!.id,font:"sans",visu
 investleverage:{palette:PALETTES.find(p=>p.family==="investleverage")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 investstocks:{palette:PALETTES.find(p=>p.family==="investstocks")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 investcoins:{palette:PALETTES.find(p=>p.family==="investcoins")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+epicufo:{palette:PALETTES.find(p=>p.family==="epicufo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+epicfleet:{palette:PALETTES.find(p=>p.family==="epicfleet")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+epicwormhole:{palette:PALETTES.find(p=>p.family==="epicwormhole")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+epicrobot:{palette:PALETTES.find(p=>p.family==="epicrobot")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+epicjump:{palette:PALETTES.find(p=>p.family==="epicjump")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+epicstation:{palette:PALETTES.find(p=>p.family==="epicstation")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainholo:{palette:PALETTES.find(p=>p.family==="brainholo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainnetwork:{palette:PALETTES.find(p=>p.family==="brainnetwork")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainchrome:{palette:PALETTES.find(p=>p.family==="brainchrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2174,6 +2199,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id": "epic-space", "name": "宏大科幻", "families": ["epicufo", "epicfleet", "epicwormhole", "epicrobot", "epicjump", "epicstation"]},
 {"id": "investment", "name": "投资与财富", "families": ["investleverage", "investstocks", "investcoins"]},
 {"id": "cinema-series", "name": "电影光影", "families": ["cineaction", "cinereel", "cineprojector"]},
 {"id": "mystery-fantasy", "name": "推理与玄幻", "families": ["enigmakaleido", "enigmadoor", "enigmalens", "enigmafog"]},
@@ -2493,3 +2519,6 @@ MOTIFS.push(...[["slate", "开机时刻", "cineaction"], ["reel", "银幕胶卷"
 
 export const INVEST_SCENES: Partial<Record<Family,string>> = {"investleverage": "leverage", "investstocks": "stocks", "investcoins": "coins"};
 MOTIFS.push(...[["leverage", "支点与杠杆", "investleverage"], ["stocks", "趋势向上", "investstocks"], ["coins", "复利金阶", "investcoins"]].map(([id,name,family])=>({id:"invest:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
+
+export const EPIC_SPACE_SCENES: Partial<Record<Family,string>> = {"epicufo": "ufo", "epicfleet": "fleet", "epicwormhole": "wormhole", "epicrobot": "robot", "epicjump": "jump", "epicstation": "station"};
+MOTIFS.push(...[["ufo", "天幕来客", "epicufo"], ["fleet", "群星舰队", "epicfleet"], ["wormhole", "时空褶皱", "epicwormhole"], ["robot", "机械神祇", "epicrobot"], ["jump", "越过光年", "epicjump"], ["station", "星环巨构", "epicstation"]].map(([id,name,family])=>({id:"epicspace:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
