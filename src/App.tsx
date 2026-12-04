@@ -194,11 +194,18 @@ function readDraft(): Design {
       );
     for(const key of ['horizontalComposition','portraitComposition'] as const)if(v[key]==='legacy'||COMPOSITIONS.some(c=>c.id===v[key]))d[key]=v[key];
     if(d.format!=='wechat'&&!d.composition.startsWith('p-')){d.horizontalComposition=d.composition;d.composition=d.portraitComposition||'p-editorial';}
+    if(v.formatSettings&&typeof v.formatSettings==='object'){
+      d.formatSettings={};for(const mode of ['wechat','portrait'] as const){const saved=v.formatSettings[mode];if(!saved||typeof saved!=='object')continue;
+        d.formatSettings[mode]={...formatSnapshot(d),titleSize:Number.isFinite(saved.titleSize)?Math.max(18,Math.min(96,saved.titleSize)):d.titleSize,textSizes:Object.fromEntries(Object.entries(saved.textSizes||{}).filter(([,n])=>typeof n==='number'&&n>=6&&n<=96)) as Record<string,number>,font:FONT_SETS.some(f=>f.id===saved.font)?saved.font:d.font,artScale:Number.isFinite(saved.artScale)?Math.max(40,Math.min(160,saved.artScale)):d.artScale,layerTransforms:Object.fromEntries(Object.entries(saved.layerTransforms||{}).filter(([,t])=>t&&typeof t==='object'&&['x','y','scale'].every(k=>Number.isFinite((t as Record<string,number>)[k])))) as Design['layerTransforms']};
+      }
+    }else if(d.format!=='wechat'){const old=formatSnapshot(d);const next={...portraitDefaults(d),layerTransforms:old.layerTransforms};Object.assign(d,next);d.formatSettings={wechat:old,portrait:next};}
     return d;
   } catch {
     return INITIAL;
   }
 }
+function formatSnapshot(d:Design){return {titleSize:d.titleSize,textSizes:{...d.textSizes},font:d.font,artScale:d.artScale,layerTransforms:{...d.layerTransforms}};}
+function portraitDefaults(d:Design){return {...formatSnapshot(d),titleSize:Math.min(96,Math.round(d.titleSize*1.3)),textSizes:{...d.textSizes,subtitle:Math.max(20,d.textSizes.subtitle||0),eyebrow:Math.max(14,d.textSizes.eyebrow||0),author:Math.max(17,d.textSizes.author||0),issue:Math.max(14,d.textSizes.issue||0),brand:Math.max(20,d.textSizes.brand||0),footerText:Math.max(14,d.textSizes.footerText||0),quote:Math.max(23,d.textSizes.quote||0)},layerTransforms:{}};}
 const TABS = [
   { id: "copy", name: "文案", icon: "T", hint: "写下你的故事" },
   {
@@ -1384,7 +1391,7 @@ function App() {
           <div className="preview-top">
             <div>
               <h2>
-                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖图 · 小红书 / 公众号贴图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id||(id==="portrait"&&d.format==="square")} onClick={()=>{if(id===d.format)return;setCrop(false);setLayoutGroup('全部');update({format:id,composition:id==='wechat'?(d.horizontalComposition||'left'):(d.portraitComposition||'p-editorial'),...(d.format==='wechat'?{horizontalComposition:d.composition}:{portraitComposition:d.composition})});}}>{name}</button>)}</div>
+                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖图 · 小红书 / 公众号贴图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id||(id==="portrait"&&d.format==="square")} onClick={()=>{if(id===d.format)return;setCrop(false);setLayoutGroup('全部');update({...((d.formatSettings?.[id])||(id==='portrait'?portraitDefaults(d):formatSnapshot(INITIAL))),format:id,formatSettings:{...d.formatSettings,[d.format==='wechat'?'wechat':'portrait']:formatSnapshot(d)},composition:id==='wechat'?(d.horizontalComposition||'left'):(d.portraitComposition||'p-editorial'),...(d.format==='wechat'?{horizontalComposition:d.composition}:{portraitComposition:d.composition})});}}>{name}</button>)}</div>
             </div>
             <div className="history-actions">
               <button

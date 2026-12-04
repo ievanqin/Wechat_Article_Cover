@@ -1324,6 +1324,7 @@ export interface Design {
   composition: CompositionId;
   horizontalComposition?:CompositionId;
   portraitComposition?:CompositionId;
+  formatSettings?:Partial<Record<'wechat'|'portrait',Pick<Design,'titleSize'|'textSizes'|'font'|'artScale'|'layerTransforms'>>>;
   format: "wechat" | "portrait" | "square";
   splitBlend:number;
   fillMode: "theme" | "solid" | "linear" | "radial" | "mesh" | "split";

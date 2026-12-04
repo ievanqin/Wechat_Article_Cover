@@ -4935,3 +4935,23 @@ body,
 .cover-canvas[data-composition="p-hero"]{--layout-art-scale:1.8;--layout-art-opacity:.75}
 .cover-canvas[data-composition="p-hero"] .artwork-layer{top:170px!important;height:600px!important}
 .cover-canvas[data-composition="p-hero"] .cover-copy{top:950px!important;height:270px!important}
+
+/* Portrait metadata uses readable sizes and fixed safe insets. */
+.cover-canvas[data-composition^="p-"] .cover-topline{top:64px!important;left:72px!important;right:72px!important;letter-spacing:.12em!important}
+.cover-canvas[data-composition^="p-"] .cover-topline>span:last-child{max-width:230px;overflow-wrap:anywhere;text-align:right}
+.cover-canvas[data-composition^="p-"] .cover-bottomline{left:72px!important;right:72px!important;bottom:55px!important;letter-spacing:.14em!important;line-height:1.5!important}
+.cover-canvas[data-composition^="p-"] .cover-bottomline>span:last-child{max-width:65%;overflow-wrap:anywhere;text-align:right}
+.cover-canvas[data-composition^="p-"] .brand-layer>[data-brand-theme]{max-width:350px;padding:9px 18px 9px 9px!important;gap:12px!important;top:64px!important;bottom:auto!important;left:72px!important;right:auto!important}
+.cover-canvas[data-composition^="p-"].brand-top-right .brand-layer>[data-brand-theme]{left:auto!important;right:72px!important}
+.cover-canvas[data-composition^="p-"].brand-bottom-left .brand-layer>[data-brand-theme]{top:auto!important;bottom:55px!important}
+.cover-canvas[data-composition^="p-"] .brand-layer>[data-brand-theme]>div:first-child{width:44px!important;height:44px!important}
+.cover-canvas[data-composition^="p-"] .brand-layer svg{width:24px!important;height:24px!important}
+.cover-canvas[data-composition^="p-"] .brand-layer .font-serif-sc{font-size:var(--text-brand,20px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+.cover-canvas[data-composition^="p-"] .brand-layer .font-cinzel{font-size:11px!important;letter-spacing:.12em!important}
+.cover-canvas[data-composition^="p-"] .cover-eyebrow{max-width:100%;overflow-wrap:anywhere;line-height:1.5!important;letter-spacing:.12em!important}
+.cover-canvas[data-composition^="p-"] .cover-title{overflow-wrap:anywhere}
+.cover-canvas[data-composition^="p-"] .cover-subtitle{overflow-wrap:anywhere}
+.cover-canvas[data-composition^="p-"] .cover-copy{max-height:390px}
+
+.cover-canvas[data-composition^="p-"].brand-top-right .cover-topline{top:150px!important}
+.cover-canvas[data-composition^="p-"].brand-bottom-left .cover-bottomline>span:last-child{max-width:420px!important;margin-left:auto}
