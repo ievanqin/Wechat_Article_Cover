@@ -31,6 +31,8 @@ function readDraft(): Design {
     if (!v || typeof v !== "object") return INITIAL;
     const d = { ...INITIAL };
     if(typeof v.autoEyebrow==="boolean")d.autoEyebrow=v.autoEyebrow;
+    if(Number.isFinite(v.titleLineHeight))d.titleLineHeight=Math.max(1,Math.min(1.8,v.titleLineHeight));
+    if(Number.isFinite(v.textGap))d.textGap=Math.max(0,Math.min(48,v.textGap));
     if(v.textSizes&&typeof v.textSizes==="object")d.textSizes=Object.fromEntries(Object.entries(v.textSizes).filter(([k,n])=>["subtitle","eyebrow","author","issue","brand","quote","footerText"].includes(k)&&typeof n==="number"&&n>=6&&n<=96)) as Record<string,number>;
 
     if(typeof v.showBackground === "boolean") d.showBackground=v.showBackground;
@@ -196,7 +198,7 @@ function readDraft(): Design {
     if(d.format!=='wechat'&&!d.composition.startsWith('p-')){d.horizontalComposition=d.composition;d.composition=d.portraitComposition||'p-editorial';}
     if(v.formatSettings&&typeof v.formatSettings==='object'){
       d.formatSettings={};for(const mode of ['wechat','portrait'] as const){const saved=v.formatSettings[mode];if(!saved||typeof saved!=='object')continue;
-        d.formatSettings[mode]={...formatSnapshot(d),titleSize:Number.isFinite(saved.titleSize)?Math.max(18,Math.min(96,saved.titleSize)):d.titleSize,textSizes:Object.fromEntries(Object.entries(saved.textSizes||{}).filter(([,n])=>typeof n==='number'&&n>=6&&n<=96)) as Record<string,number>,font:FONT_SETS.some(f=>f.id===saved.font)?saved.font:d.font,artScale:Number.isFinite(saved.artScale)?Math.max(40,Math.min(160,saved.artScale)):d.artScale,layerTransforms:Object.fromEntries(Object.entries(saved.layerTransforms||{}).filter(([,t])=>t&&typeof t==='object'&&['x','y','scale'].every(k=>Number.isFinite((t as Record<string,number>)[k])))) as Design['layerTransforms']};
+        d.formatSettings[mode]={...formatSnapshot(d),titleLineHeight:Number.isFinite(saved.titleLineHeight)?Math.max(1,Math.min(1.8,saved.titleLineHeight)):undefined,textGap:Number.isFinite(saved.textGap)?Math.max(0,Math.min(48,saved.textGap)):undefined,titleSize:Number.isFinite(saved.titleSize)?Math.max(18,Math.min(96,saved.titleSize)):d.titleSize,textSizes:Object.fromEntries(Object.entries(saved.textSizes||{}).filter(([,n])=>typeof n==='number'&&n>=6&&n<=96)) as Record<string,number>,font:FONT_SETS.some(f=>f.id===saved.font)?saved.font:d.font,artScale:Number.isFinite(saved.artScale)?Math.max(40,Math.min(160,saved.artScale)):d.artScale,layerTransforms:Object.fromEntries(Object.entries(saved.layerTransforms||{}).filter(([,t])=>t&&typeof t==='object'&&['x','y','scale'].every(k=>Number.isFinite((t as Record<string,number>)[k])))) as Design['layerTransforms']};
       }
     }else if(d.format!=='wechat'){const old=formatSnapshot(d);const next={...portraitDefaults(d),layerTransforms:old.layerTransforms};Object.assign(d,next);d.formatSettings={wechat:old,portrait:next};}
     return d;
@@ -204,7 +206,7 @@ function readDraft(): Design {
     return INITIAL;
   }
 }
-function formatSnapshot(d:Design){return {titleSize:d.titleSize,textSizes:{...d.textSizes},font:d.font,artScale:d.artScale,layerTransforms:{...d.layerTransforms}};}
+function formatSnapshot(d:Design){return {titleLineHeight:d.titleLineHeight,textGap:d.textGap,titleSize:d.titleSize,textSizes:{...d.textSizes},font:d.font,artScale:d.artScale,layerTransforms:{...d.layerTransforms}};}
 function portraitDefaults(d:Design){return {...formatSnapshot(d),titleSize:Math.min(96,Math.round(d.titleSize*1.3)),textSizes:{...d.textSizes,subtitle:Math.max(20,d.textSizes.subtitle||0),eyebrow:Math.max(14,d.textSizes.eyebrow||0),author:Math.max(17,d.textSizes.author||0),issue:Math.max(14,d.textSizes.issue||0),brand:Math.max(20,d.textSizes.brand||0),footerText:Math.max(14,d.textSizes.footerText||0),quote:Math.max(23,d.textSizes.quote||0)},layerTransforms:{}};}
 const TABS = [
   { id: "copy", name: "文案", icon: "T", hint: "写下你的故事" },
@@ -644,6 +646,7 @@ function App() {
                 </div>
                 <label className="ornament-toggle"><input type="checkbox" checked={d.autoEyebrow} onChange={e=>update({autoEyebrow:e.target.checked})}/>主标题自动翻译为大写英文</label><p className="quiet-note">{translationStatus} · 自动翻译会将主标题发送至 MyMemory；手动编辑眉题会暂停同步。</p>
 
+                <label className="field"><span>标题行距 <small>{(d.titleLineHeight??1.25).toFixed(2)}</small></span><input aria-label="标题行距" type="range" min="1" max="1.8" step=".05" value={d.titleLineHeight??1.25} onChange={e=>update({titleLineHeight:Number(e.target.value)})}/></label><label className="field"><span>段落间距 <small>{d.textGap??22}px</small></span><input aria-label="段落间距" type="range" min="0" max="48" value={d.textGap??22} onChange={e=>update({textGap:Number(e.target.value)})}/></label><p className="quiet-note">字体为系统组合，实际字形随设备字体变化；调整行距与段落间距不会改变标题字距。</p>
                 {range("tracking", "标题字距", -2, 12, "px")}
                 <div className="section-label">
                   品牌标识
@@ -1007,6 +1010,31 @@ function App() {
                 {["linear","radial","mesh"].includes(d.fillMode)&&<><div className="section-label">一键渐变搭配<span>同时设置两种颜色</span></div><div className="composition-filters" aria-label="渐变配色分类">{["深色","浅色","山海","霓虹","暖色","书卷"].map(g=><button key={g} aria-pressed={gradientGroup===g} onClick={()=>setGradientGroup(g)}>{g}</button>)}</div><div className="gradient-preset-grid">{GRADIENT_PRESETS.filter(g=>g.group===gradientGroup).map(g=><button key={g.name} aria-label={g.name+"渐变"} aria-pressed={d.fillColor===g.start&&d.gradientColor===g.end} onClick={()=>update({fillColor:g.start,gradientColor:g.end,palette:["浅色","书卷"].includes(g.group)?"new-0":"new-12"})}><span style={{background:`linear-gradient(${d.gradientAngle}deg,${g.start},${g.end})`}}/><small>{g.name}</small></button>)}</div><div className="quiet-note">选一张配色卡即可同时应用两种颜色；下方可继续自定义。</div></>}
                 {d.fillMode==="split"&&<><div className="section-label">左右渐变拼色<span>两侧独立渐变 · 一键应用</span></div><div className="gradient-preset-grid">{[
 ["冰与火","#061d48","#59cced","#5c1029","#ffab59"],
+["极夜橙光", "#091227", "#344578", "#572313", "#ef9a41"],
+["冰川石榴", "#123752", "#77afc4", "#42152e", "#b84c72"],
+["墨蓝藤紫", "#0f203b", "#456e96", "#352544", "#9f76b7"],
+["青柠电紫", "#153428", "#8fba54", "#271343", "#9062ce"],
+["冷萃焦糖", "#122e35", "#588987", "#43291b", "#bb824d"],
+["赤铜松石", "#49271e", "#c18a5b", "#0d3d43", "#58a5aa"],
+["月白朱红", "#b5cbd9", "#f0f6fa", "#6a1e2b", "#cb6869"],
+["樱雪靛蓝", "#d6becb", "#fff0ee", "#1f315d", "#7299c3"],
+["青玉胭脂", "#6a9e95", "#d3ead6", "#824351", "#e6b4b3"],
+["鸢尾杏黄", "#675785", "#c3b2da", "#b3874c", "#ffe1a5"],
+["夜航珊瑚", "#0b293c", "#397ca1", "#602d36", "#e4937e"],
+["竹影霞金", "#254637", "#82aa79", "#745037", "#dfbf87"],
+["紫砂湖绿", "#582f38", "#aa7873", "#164941", "#6bad96"],
+["银蓝冷粉", "#465c77", "#c1d4e5", "#a26e8b", "#f5d9e5"],
+["玛瑙青金", "#193a4e", "#588a9a", "#5b1739", "#b86e96"],
+["深紫熔岩", "#241238", "#714b9c", "#5c1f15", "#ea7941"],
+["烟灰薄荷", "#29343f", "#8696a7", "#32645e", "#ace2cb"],
+["海雾杏花", "#82a9b4", "#d5edf0", "#c69f87", "#ffe4cf"],
+["金棕夜蓝", "#66502d", "#c8ad76", "#111c3a", "#536fa6"],
+["水墨桃红", "#1d333b", "#7e9d9e", "#7a2e4b", "#d493ad"],
+["星尘海盐", "#312b52", "#a292c6", "#668e9a", "#d8f0ee"],
+["翡翠丁香", "#164339", "#71b29c", "#695381", "#cfb8dc"],
+["黄昏海湾", "#57433d", "#d1a27a", "#143b50", "#6599b6"],
+["黑莓香草", "#3c2342", "#946a98", "#c7b697", "#fff1d4"],
+
 ["深空赤焰", "#040f2a", "#3955a4", "#390d20", "#ef673b"],
 ["钴蓝香槟", "#102758", "#637fc3", "#665137", "#e5cf9b"],
 ["紫电青焰", "#251048", "#9c61df", "#073d45", "#6ee3ce"],
@@ -1039,7 +1067,7 @@ function App() {
 ["月光银砂","#172334","#a1bacb","#42382e","#e6cfaa"],
 ["黑金霓虹","#0d152b","#4f5fc2","#24152e","#d780b1"],
 ["松林赤霞","#102f2b","#609789","#4d1c29","#d77d72"]
-].map(([name,l,le,r,re])=><button key={name} aria-pressed={d.fillColor===l&&d.splitLeftEnd===le&&d.gradientColor===r&&d.splitRightEnd===re&&d.splitLeftGradient&&d.splitRightGradient} aria-label={name+"左右渐变拼色"} onClick={()=>update({fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135,palette:"new-12"})}><span style={{background:coverFill({...d,fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135},palette.bg)}}/><small>{name}</small></button>)}</div>
+].map(([name,l,le,r,re])=><button key={name} aria-pressed={d.fillColor===l&&d.splitLeftEnd===le&&d.gradientColor===r&&d.splitRightEnd===re&&d.splitLeftGradient&&d.splitRightGradient} aria-label={name+"左右渐变拼色"} onClick={()=>update({fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135,palette:[l,le,r,re].reduce((sum,c)=>sum+(parseInt(c.slice(1,3),16)*.2126+parseInt(c.slice(3,5),16)*.7152+parseInt(c.slice(5,7),16)*.0722),0)/4>160?"new-0":"new-12"})}><span style={{background:coverFill({...d,fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135},palette.bg)}}/><small>{name}</small></button>)}</div>
                 </>}
                 {d.fillMode==="split"&&<><label className="field">交接融合<input aria-label="交接融合" type="range" min="0" max="100" value={d.splitBlend??40} onChange={e=>update({splitBlend:Number(e.target.value)})}/><span>{d.splitBlend??40}%</span></label><div className="quiet-note">底色对应左半边，渐变颜色对应右半边；每侧可独立开启渐变。</div>{(["Left","Right"] as const).map(side=><div className="field" key={side}><label><input type="checkbox" checked={d[`split${side}Gradient`]} onChange={e=>update({[`split${side}Gradient`]:e.target.checked})}/>{side==="Left"?"左侧渐变":"右侧渐变"}</label>{d[`split${side}Gradient`]&&<label>渐变终点<input type="color" value={d[`split${side}End`]} onChange={e=>update({[`split${side}End`]:e.target.value})}/></label>}</div>)}</>}
                 <div className="composition-filters color-targets" aria-label="配色作用位置"><button aria-pressed={colorTarget==="base"||["solid","theme"].includes(d.fillMode)} onClick={()=>setColorTarget("base")}>{d.fillMode==="split"?"选择左侧颜色":"选择底色"}</button>{!["solid","theme"].includes(d.fillMode)&&<><button aria-pressed={colorTarget==="gradient"} onClick={()=>setColorTarget("gradient")}>{d.fillMode==="split"?"选择右侧颜色":"选择渐变颜色"}</button><button onClick={()=>update({fillColor:d.gradientColor,gradientColor:d.fillColor||palette.bg,...(d.fillMode==="split"?{splitLeftEnd:d.splitRightEnd,splitRightEnd:d.splitLeftEnd,splitLeftGradient:d.splitRightGradient,splitRightGradient:d.splitLeftGradient}:{})})}>交换两色 ⇄</button></>}</div>

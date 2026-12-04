@@ -4921,8 +4921,8 @@ body,
 .cover-canvas[data-composition="p-bottom"] .artwork-layer{top:180px!important;height:550px!important}
 .cover-canvas[data-composition="p-bottom"] .cover-copy{top:900px!important;height:300px!important}
 .cover-canvas[data-composition="p-band"]{--layout-art-scale:1.2}
-.cover-canvas[data-composition="p-band"] .artwork-layer{top:140px!important;height:460px!important}
-.cover-canvas[data-composition="p-band"] .cover-copy{top:710px!important;height:360px!important;padding:40px!important;background:var(--paper);border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);text-align:center!important}
+.cover-canvas[data-composition="p-band"] .artwork-layer{top:150px!important;height:330px!important}
+.cover-canvas[data-composition="p-band"] .cover-copy{top:570px!important;height:360px!important;padding:0!important;background:transparent!important;border:0!important;text-align:center!important}
 .cover-canvas[data-composition="p-frame"]:after{content:"";position:absolute;inset:44px;border:1px solid var(--accent);opacity:.5;pointer-events:none}
 .cover-canvas[data-composition="p-frame"] .cover-copy{left:125px!important;width:750px!important;top:200px!important}
 .cover-canvas[data-composition="p-frame"] .artwork-layer{top:650px!important;height:480px!important}
@@ -4955,3 +4955,31 @@ body,
 
 .cover-canvas[data-composition^="p-"].brand-top-right .cover-topline{top:150px!important}
 .cover-canvas[data-composition^="p-"].brand-bottom-left .cover-bottomline>span:last-child{max-width:420px!important;margin-left:auto}
+
+.cover-canvas[data-composition="p-band"] .cover-rule{margin:26px auto!important}
+
+.font-demo.font-newsprint,.cover-canvas.font-newsprint .cover-copy,.cover-canvas.font-newsprint .classic-canvas-scene .font-serif-sc{font-family:"Songti SC","STSong",Georgia,serif!important}
+.cover-canvas.font-newsprint .cover-title,.cover-canvas.font-newsprint .classic-canvas-scene .font-black,.font-demo.font-newsprint{font-weight:700!important;font-style:normal!important}
+
+.font-demo.font-geometric,.cover-canvas.font-geometric .cover-copy,.cover-canvas.font-geometric .classic-canvas-scene .font-serif-sc{font-family:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif!important}
+.cover-canvas.font-geometric .cover-title,.cover-canvas.font-geometric .classic-canvas-scene .font-black,.font-demo.font-geometric{font-weight:650!important;font-style:normal!important}
+
+.font-demo.font-handletter,.cover-canvas.font-handletter .cover-copy,.cover-canvas.font-handletter .classic-canvas-scene .font-serif-sc{font-family:"Kaiti SC","STKaiti","KaiTi",cursive!important}
+.cover-canvas.font-handletter .cover-title,.cover-canvas.font-handletter .classic-canvas-scene .font-black,.font-demo.font-handletter{font-weight:400!important;font-style:normal!important}
+
+.font-demo.font-bookish,.cover-canvas.font-bookish .cover-copy,.cover-canvas.font-bookish .classic-canvas-scene .font-serif-sc{font-family:"STSong","Songti SC","SimSun",serif!important}
+.cover-canvas.font-bookish .cover-title,.cover-canvas.font-bookish .classic-canvas-scene .font-black,.font-demo.font-bookish{font-weight:400!important;font-style:normal!important}
+
+.font-demo.font-humanist,.cover-canvas.font-humanist .cover-copy,.cover-canvas.font-humanist .classic-canvas-scene .font-serif-sc{font-family:Optima,"PingFang SC","Microsoft YaHei",sans-serif!important}
+.cover-canvas.font-humanist .cover-title,.cover-canvas.font-humanist .classic-canvas-scene .font-black,.font-demo.font-humanist{font-weight:500!important;font-style:normal!important}
+
+.font-demo.font-terminal,.cover-canvas.font-terminal .cover-copy,.cover-canvas.font-terminal .classic-canvas-scene .font-serif-sc{font-family:Menlo,Consolas,"PingFang SC",monospace!important}
+.cover-canvas.font-terminal .cover-title,.cover-canvas.font-terminal .classic-canvas-scene .font-black,.font-demo.font-terminal{font-weight:600!important;font-style:normal!important}
+
+.font-demo.font-impact,.cover-canvas.font-impact .cover-copy,.cover-canvas.font-impact .classic-canvas-scene .font-serif-sc{font-family:Impact,"Arial Black","Heiti SC","Microsoft YaHei",sans-serif!important}
+.cover-canvas.font-impact .cover-title,.cover-canvas.font-impact .classic-canvas-scene .font-black,.font-demo.font-impact{font-weight:900!important;font-style:normal!important}
+
+.font-demo.font-inkbrush,.cover-canvas.font-inkbrush .cover-copy,.cover-canvas.font-inkbrush .classic-canvas-scene .font-serif-sc{font-family:"STKaiti","Kaiti SC","KaiTi",serif!important}
+.cover-canvas.font-inkbrush .cover-title,.cover-canvas.font-inkbrush .classic-canvas-scene .font-black,.font-demo.font-inkbrush{font-weight:700!important;font-style:italic!important}
+
+.cover-canvas .cover-title,.cover-canvas .classic-canvas-scene .font-black{letter-spacing:var(--tracking)!important}

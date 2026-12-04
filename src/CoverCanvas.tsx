@@ -22,10 +22,14 @@ export const CoverCanvas = forwardRef<
   const drag=useRef<{id:string;clientX:number;clientY:number;x:number;y:number;scale:number;ratio:number;resize:boolean;node:HTMLDivElement;value:{x:number;y:number;scale:number}}|null>(null);
   useLayoutEffect(() => {
     for(const [key,value] of Object.entries(d.textSizes)){const text=String(d[key as keyof Design]||"").trim();if(text)rootRef.current?.querySelectorAll<HTMLElement>(".classic-canvas-scene *").forEach(node=>{if(!node.childElementCount&&node.textContent?.trim()===text)node.style.setProperty("font-size",value+"px","important");});}
+    rootRef.current?.querySelectorAll<HTMLElement>('.classic-canvas-scene .font-black').forEach(n=>{if(d.titleLineHeight!==undefined)n.style.setProperty('line-height',String(d.titleLineHeight),'important');else n.style.removeProperty('line-height');});
+    rootRef.current?.querySelectorAll<HTMLElement>('.classic-canvas-scene .font-medium').forEach(n=>{if(d.textGap!==undefined)n.style.setProperty('margin-top',d.textGap+'px','important');else n.style.removeProperty('margin-top');});
     const copy = copyRef.current;
     const title = copy?.querySelector<HTMLElement>(".cover-title");
     for(const [key,selector] of Object.entries({subtitle:".cover-subtitle",eyebrow:".cover-eyebrow",author:".cover-author"})){const node=copy?.querySelector<HTMLElement>(selector);if(node&&d.textSizes[key])node.style.setProperty("font-size",d.textSizes[key]+"px","important");}
 
+    if(title){if(d.titleLineHeight!==undefined)title.style.setProperty('line-height',String(d.titleLineHeight),'important');else title.style.removeProperty('line-height');}
+    copy?.querySelectorAll<HTMLElement>('.cover-subtitle,.cover-author').forEach(n=>{if(d.textGap!==undefined)n.style.setProperty('margin-top',d.textGap+'px','important');else n.style.removeProperty('margin-top');});
     if (!copy || !title) {
       onOverflow?.(false);
       return;

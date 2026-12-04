@@ -7,6 +7,14 @@ export const FONT_SETS = [
   { id: "mono", name: "等宽终端", sample: "READ_未来" },
   { id: "elegant", name: "细宋时装", sample: "字间有呼吸" },
   { id: "condensed", name: "窄体先锋", sample: "超越边界" },
+{"id": "newsprint", "name": "报刊书宋", "sample": "思想值得被看见"},
+{"id": "geometric", "name": "几何无衬线", "sample": "秩序与想象"},
+{"id": "handletter", "name": "手写书札", "sample": "把日子写成诗"},
+{"id": "bookish", "name": "典藏书页", "sample": "纸上自有远方"},
+{"id": "humanist", "name": "人文雅黑", "sample": "温柔而有力量"},
+{"id": "terminal", "name": "机能代码", "sample": "THINK_FUTURE"},
+{"id": "impact", "name": "冲击海报", "sample": "打开新的世界"},
+{"id": "inkbrush", "name": "行楷墨迹", "sample": "落笔见山河"},
 ] as const;
 export type FontId = (typeof FONT_SETS)[number]["id"];
 import { BACKGROUND_TEMPLATES as CLASSIC_BACKGROUNDS } from "./classicBackgrounds";
@@ -1155,7 +1163,7 @@ export const COMPOSITIONS = [
 {"id": "p-editorial", "name": "竖版杂志", "group": "上下", "hint": "左排标题与下方大主视觉"},
 {"id": "p-stage", "name": "中轴主视觉", "group": "居中", "hint": "居中标题与下半部视觉中心"},
 {"id": "p-bottom", "name": "上图下文", "group": "上下", "hint": "上方大图，下方标题与摘要"},
-{"id": "p-band", "name": "中央题签", "group": "居中", "hint": "主视觉上移，中央独立文字卡片"},
+{"id": "p-band", "name": "中央题签", "group": "居中", "hint": "上方轻主视觉，中央文字题签"},
 {"id": "p-frame", "name": "细框书封", "group": "居中", "hint": "留边细框与居中的书封结构"},
 {"id": "p-minimal", "name": "轻盈留白", "group": "居中", "hint": "短标题、宽留白与小型视觉"},
 {"id": "p-split", "name": "上下分区", "group": "上下", "hint": "文字与主视觉分区，细线分隔"},
@@ -1320,11 +1328,13 @@ export const WATERMARKS = [
 ] as const;
 export interface Design {
  textSizes: Record<string,number>;
+ titleLineHeight?:number;
+ textGap?:number;
  autoEyebrow:boolean;
   composition: CompositionId;
   horizontalComposition?:CompositionId;
   portraitComposition?:CompositionId;
-  formatSettings?:Partial<Record<'wechat'|'portrait',Pick<Design,'titleSize'|'textSizes'|'font'|'artScale'|'layerTransforms'>>>;
+  formatSettings?:Partial<Record<'wechat'|'portrait',Pick<Design,'titleSize'|'textSizes'|'font'|'artScale'|'layerTransforms'|'titleLineHeight'|'textGap'>>>;
   format: "wechat" | "portrait" | "square";
   splitBlend:number;
   fillMode: "theme" | "solid" | "linear" | "radial" | "mesh" | "split";
