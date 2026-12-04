@@ -2579,8 +2579,8 @@ MOTIFS.push(...[["0", "子鼠", "zodiac0"], ["1", "丑牛", "zodiac1"], ["2", "�
 MOTIFS.push(...FAMILIES.map(f=>({id:"emojiscene:"+f.id,name:f.name+" · Emoji 场景",category:"center" as const,family:f.id,shape:-12})));
 
 MOTIFS.push(...[
-['library-painted','云山书院 · 手绘插画','academynight'],
-['space-realistic','轨道文明 · 写实空间站','epicstation'],
-['mystery-painted','镜中谜廊 · 手绘插画','enigmakaleido'],
-['cinema-realistic','胶片之夜 · 写实电影','cinereel']
+['library-painted','古典书阁 · 透明插画','academynight'],
+['space-realistic','环形空间站 · 透明写实','epicstation'],
+['mystery-painted','古铜放大镜 · 透明插画','enigmakaleido'],
+['cinema-realistic','金属胶卷 · 透明写实','cinereel']
 ].map(([id,name,family])=>({id:'raster:'+id,name,family:family as Family,category:'center' as const,shape:-13})));

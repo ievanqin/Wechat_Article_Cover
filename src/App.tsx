@@ -926,7 +926,7 @@ function App() {
                   </div>
                 )}
                 <div className="section-label">主题图案版本<span>保留原版 · 可自由切换</span></div><div className="segmented"><button onClick={()=>update({elements:["scene:"+d.family],showThemeArtwork:true})}>原版图案</button><button onClick={()=>update({elements:["emojiscene:"+d.family],showThemeArtwork:true})}>Emoji 场景版</button></div><p className="quiet-note">替换当前主题图层；也可在元素中单独添加 Emoji 场景。Emoji 外观随系统字体变化。</p>
-                <div className="segmented">{RASTER_ART.filter(a=>a.family===d.family).map(a=><button key={a.id} onClick={()=>update({elements:["raster:"+a.id],showThemeArtwork:true,artOpacity:100})}>{a.style}图片版</button>)}</div>
+                <div className="segmented">{RASTER_ART.filter(a=>a.family===d.family).map(a=><button key={a.id} onClick={()=>update({elements:["raster:"+a.id],showThemeArtwork:true,artOpacity:100})}>{a.style}透明元素</button>)}</div>
                 <div className="section-label">
                   元素效果<span>颜色、阴影与发光</span>
                 </div>
@@ -980,14 +980,14 @@ function App() {
                         d.fillMode === id ||
                         (id === "solid" && d.fillMode === "theme")
                       }
-                      onClick={() => update({ fillMode: id })}
+                      onClick={() => {setColorTarget("base");update({ fillMode: id });}}
                     >
                       {name}
                     </button>
                   ))}
                 </div>
-                {!["solid","theme"].includes(d.fillMode)&&<><div className="section-label">一键渐变搭配<span>同时设置两种颜色</span></div><div className="composition-filters" aria-label="渐变配色分类">{["深色","浅色","山海","霓虹","暖色","书卷"].map(g=><button key={g} aria-pressed={gradientGroup===g} onClick={()=>setGradientGroup(g)}>{g}</button>)}</div><div className="gradient-preset-grid">{GRADIENT_PRESETS.filter(g=>g.group===gradientGroup).map(g=><button key={g.name} aria-label={g.name+"渐变"} aria-pressed={d.fillColor===g.start&&d.gradientColor===g.end} onClick={()=>update({fillColor:g.start,gradientColor:g.end,palette:["浅色","书卷"].includes(g.group)?"new-0":"new-12"})}><span style={{background:`linear-gradient(${d.gradientAngle}deg,${g.start},${g.end})`}}/><small>{g.name}</small></button>)}</div><div className="quiet-note">选一张配色卡即可同时应用两种颜色；下方可继续自定义。</div></>}
-                <div className="section-label">左右渐变拼色<span>两侧独立渐变 · 一键应用</span></div><div className="gradient-preset-grid">{[
+                {["linear","radial","mesh"].includes(d.fillMode)&&<><div className="section-label">一键渐变搭配<span>同时设置两种颜色</span></div><div className="composition-filters" aria-label="渐变配色分类">{["深色","浅色","山海","霓虹","暖色","书卷"].map(g=><button key={g} aria-pressed={gradientGroup===g} onClick={()=>setGradientGroup(g)}>{g}</button>)}</div><div className="gradient-preset-grid">{GRADIENT_PRESETS.filter(g=>g.group===gradientGroup).map(g=><button key={g.name} aria-label={g.name+"渐变"} aria-pressed={d.fillColor===g.start&&d.gradientColor===g.end} onClick={()=>update({fillColor:g.start,gradientColor:g.end,palette:["浅色","书卷"].includes(g.group)?"new-0":"new-12"})}><span style={{background:`linear-gradient(${d.gradientAngle}deg,${g.start},${g.end})`}}/><small>{g.name}</small></button>)}</div><div className="quiet-note">选一张配色卡即可同时应用两种颜色；下方可继续自定义。</div></>}
+                {d.fillMode==="split"&&<><div className="section-label">左右渐变拼色<span>两侧独立渐变 · 一键应用</span></div><div className="gradient-preset-grid">{[
 ["冰与火","#061d48","#59cced","#5c1029","#ffab59"],
 ["深空赤焰", "#040f2a", "#3955a4", "#390d20", "#ef673b"],
 ["钴蓝香槟", "#102758", "#637fc3", "#665137", "#e5cf9b"],
@@ -1021,15 +1021,16 @@ function App() {
 ["月光银砂","#172334","#a1bacb","#42382e","#e6cfaa"],
 ["黑金霓虹","#0d152b","#4f5fc2","#24152e","#d780b1"],
 ["松林赤霞","#102f2b","#609789","#4d1c29","#d77d72"]
-].map(([name,l,le,r,re])=><button key={name} aria-label={name+"左右渐变拼色"} onClick={()=>update({fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135,palette:"new-12"})}><span style={{background:`linear-gradient(135deg,${l},${le}) left/50% 100% no-repeat,linear-gradient(135deg,${r},${re}) right/50% 100% no-repeat`}}/><small>{name}</small></button>)}</div>
+].map(([name,l,le,r,re])=><button key={name} aria-pressed={d.fillColor===l&&d.splitLeftEnd===le&&d.gradientColor===r&&d.splitRightEnd===re&&d.splitLeftGradient&&d.splitRightGradient} aria-label={name+"左右渐变拼色"} onClick={()=>update({fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135,palette:"new-12"})}><span style={{background:`linear-gradient(135deg,${l},${le}) left/50% 100% no-repeat,linear-gradient(135deg,${r},${re}) right/50% 100% no-repeat`}}/><small>{name}</small></button>)}</div>
+                </>}
                 {d.fillMode==="split"&&<><div className="quiet-note">底色对应左半边，渐变颜色对应右半边；每侧可独立开启渐变。</div>{(["Left","Right"] as const).map(side=><div className="field" key={side}><label><input type="checkbox" checked={d[`split${side}Gradient`]} onChange={e=>update({[`split${side}Gradient`]:e.target.checked})}/>{side==="Left"?"左侧渐变":"右侧渐变"}</label>{d[`split${side}Gradient`]&&<label>渐变终点<input type="color" value={d[`split${side}End`]} onChange={e=>update({[`split${side}End`]:e.target.value})}/></label>}</div>)}</>}
-                <div className="composition-filters color-targets" aria-label="配色作用位置"><button aria-pressed={colorTarget==="base"||["solid","theme"].includes(d.fillMode)} onClick={()=>setColorTarget("base")}>选择底色</button>{!["solid","theme"].includes(d.fillMode)&&<><button aria-pressed={colorTarget==="gradient"} onClick={()=>setColorTarget("gradient")}>选择渐变颜色</button><button onClick={()=>update({fillColor:d.gradientColor,gradientColor:d.fillColor||palette.bg})}>交换两色 ⇄</button></>}</div>
-                <div className="quiet-note">下面的色卡将应用到{colorTarget==="gradient"&&!["solid","theme"].includes(d.fillMode)?"渐变颜色":"底色"}，其它颜色保持不变。</div>
+                <div className="composition-filters color-targets" aria-label="配色作用位置"><button aria-pressed={colorTarget==="base"||["solid","theme"].includes(d.fillMode)} onClick={()=>setColorTarget("base")}>{d.fillMode==="split"?"选择左侧颜色":"选择底色"}</button>{!["solid","theme"].includes(d.fillMode)&&<><button aria-pressed={colorTarget==="gradient"} onClick={()=>setColorTarget("gradient")}>{d.fillMode==="split"?"选择右侧颜色":"选择渐变颜色"}</button><button onClick={()=>update({fillColor:d.gradientColor,gradientColor:d.fillColor||palette.bg,...(d.fillMode==="split"?{splitLeftEnd:d.splitRightEnd,splitRightEnd:d.splitLeftEnd,splitLeftGradient:d.splitRightGradient,splitRightGradient:d.splitLeftGradient}:{})})}>交换两色 ⇄</button></>}</div>
+                <div className="quiet-note">下面的色卡将应用到{d.fillMode==="split"?(colorTarget==="gradient"?"右侧颜色":"左侧颜色"):colorTarget==="gradient"&&!["solid","theme"].includes(d.fillMode)?"渐变颜色":"底色"}，其它颜色保持不变。</div>
                 <div className="fill-colors">
                   <label>
-                    底色
+                    {d.fillMode==="split"?"左侧颜色":"底色"}
                     <input
-                      aria-label="底色"
+                      aria-label={d.fillMode==="split"?"左侧颜色":"底色"}
                       onFocus={()=>setColorTarget("base")} onPointerDown={()=>setColorTarget("base")}
                       type="color"
                       value={d.fillColor || palette.bg}
@@ -1044,9 +1045,9 @@ function App() {
                   </label>
                   {!["theme", "solid"].includes(d.fillMode) && (
                     <label>
-                      渐变颜色
+                      {d.fillMode==="split"?"右侧颜色":"渐变颜色"}
                       <input
-                        aria-label="渐变颜色"
+                        aria-label={d.fillMode==="split"?"右侧颜色":"渐变颜色"}
                         onFocus={()=>setColorTarget("gradient")} onPointerDown={()=>setColorTarget("gradient")}
                         type="color"
                         value={d.gradientColor}
@@ -1087,7 +1088,7 @@ function App() {
                   </>
                 )}
                 <div className="section-label">
-                  配色方案<span>同时搭配文字与元素颜色</span>
+                  背景色卡<span>应用到当前选中的背景颜色</span>
                 </div>
                 <div className="palette-grid">
                   {(showAllPalettes
@@ -1286,7 +1287,7 @@ function App() {
                       setCategory("center");
                     }}
                   >
-                    <option value="all">全部素材</option><option value="raster">插画与写实图片</option>
+                    <option value="all">全部素材</option><option value="raster">透明插画与写实元素</option>
                     <option value="3d">3D 与立体材质</option>
                     <option value="water">水纹与海洋</option>
                     <option value="landscape">山水、水墨与雪山</option>
