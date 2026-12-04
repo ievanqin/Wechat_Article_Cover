@@ -15,10 +15,11 @@ import { MotifArt } from "./Artwork";
 
 export const CoverCanvas = forwardRef<
   HTMLDivElement,
-  { design: Design; preview?: boolean; onOverflow?: (value: boolean) => void }
->(function CoverCanvas({ design: d, preview = false, onOverflow }, ref) {
+  { design: Design; preview?: boolean; onOverflow?: (value: boolean) => void; editable?:boolean; onSelectLayer?:(id:string)=>void; onTransform?:(id:string,t:{x:number;y:number;scale:number})=>void }
+>(function CoverCanvas({ design: d, preview = false, onOverflow,editable=false,onSelectLayer,onTransform }, ref) {
   const copyRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const drag=useRef<{id:string;clientX:number;clientY:number;x:number;y:number;scale:number;ratio:number;resize:boolean;node:HTMLDivElement;value:{x:number;y:number;scale:number}}|null>(null);
   useLayoutEffect(() => {
     for(const [key,value] of Object.entries(d.textSizes)){const text=String(d[key as keyof Design]||"").trim();if(text)rootRef.current?.querySelectorAll<HTMLElement>(".classic-canvas-scene *").forEach(node=>{if(!node.childElementCount&&node.textContent?.trim()===text)node.style.setProperty("font-size",value+"px","important");});}
     const copy = copyRef.current;
@@ -77,6 +78,7 @@ export const CoverCanvas = forwardRef<
     <div
       data-composition={d.composition}
       data-fill-mode={d.fillMode}
+      data-editable={editable}
       data-background-visible={d.showBackground}
       data-decoration-visible={d.showTemplateArt && d.ornament}
       ref={node=>{rootRef.current=node;if(typeof ref==="function")ref(node);else if(ref)ref.current=node;}}
@@ -170,7 +172,11 @@ export const CoverCanvas = forwardRef<
             .filter((id) => !d.hiddenElements.includes(id))
             .map((id) => (
               <div
-                className="editable-art-layer"
+                className={editable?"editable-art-layer can-drag":"editable-art-layer"}
+                onPointerDown={e=>{if(!editable||e.button!==0)return;e.preventDefault();e.stopPropagation();onSelectLayer?.(id);const node=e.currentTarget;node.setPointerCapture(e.pointerId);const t=d.layerTransforms[id]||{x:0,y:0,scale:100};drag.current={id,clientX:e.clientX,clientY:e.clientY,...t,ratio:(node.parentElement!.getBoundingClientRect().width/1000)||1,resize:e.shiftKey,node,value:t};}}
+                onPointerMove={e=>{const r=drag.current;if(!r||r.id!==id)return;const dx=(e.clientX-r.clientX)/r.ratio,dy=(e.clientY-r.clientY)/r.ratio;const value=r.resize?{x:r.x,y:r.y,scale:Math.max(10,Math.min(300,r.scale+dx*.5))}:{x:Math.max(-1000,Math.min(1000,Math.round(r.x+dx))),y:Math.max(-426,Math.min(426,Math.round(r.y+dy))),scale:r.scale};r.value=value;r.node.style.transform=`translate(${value.x}px,${value.y}px) scale(${value.scale/100})`;}}
+                onPointerUp={e=>{const r=drag.current;if(!r)return;drag.current=null;onTransform?.(r.id,r.value);if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}
+                onPointerCancel={()=>{const r=drag.current;if(r)r.node.style.transform=`translate(${r.x}px,${r.y}px) scale(${r.scale/100})`;drag.current=null;}}
                 data-layer-id={id}
                 key={id}
                 style={{

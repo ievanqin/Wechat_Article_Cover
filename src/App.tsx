@@ -93,7 +93,7 @@ function readDraft(): Design {
       d.brandPosition = v.brandPosition;
     if (
       [
-        "gold-dark",
+        "acid-splash","comic-burst","mega-type","chrome-flare","retro-ribbon","gold-dark",
         "ivory-crimson",
         "frosted-glass",
         "ruby-seal",
@@ -182,9 +182,9 @@ function readDraft(): Design {
             return [
               id,
               {
-                x: Math.max(-400, Math.min(400, v.x)),
-                y: Math.max(-180, Math.min(180, v.y)),
-                scale: Math.max(40, Math.min(160, v.scale)),
+                x: Math.max(-1000, Math.min(1000, v.x)),
+                y: Math.max(-426, Math.min(426, v.y)),
+                scale: Math.max(10, Math.min(300, v.scale)),
               },
             ];
           }),
@@ -268,7 +268,7 @@ function App() {
   const [showAllPalettes, setShowAllPalettes] = useState(false);
   const [familyFilter, setFamilyFilter] = useState<Family | "all">("all");
   const [category, setCategory] =
-    useState<(typeof categories)[number]["id"]>("center");
+    useState<(typeof categories)[number]["id"] | "all">("all");
   const [themeFilter, setThemeFilter] =
     useState<(typeof THEME_GROUPS)[number]["id"]>("featured");
   const [themeSearch, setThemeSearch] = useState("");
@@ -282,6 +282,8 @@ function App() {
   const [mobilePanel, setMobilePanel] = useState(false);
   const [scale, setScale] = useState(0.7);
   const [crop, setCrop] = useState(false);
+  const [moveElements,setMoveElements]=useState(false);
+  const [selectedElement,setSelectedElement]=useState("");
   const canvasRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const exporting = useRef(false);
@@ -290,7 +292,7 @@ function App() {
     setMobilePanel(true);
     setQuery("");
     setAssetGroup("all");
-    setCategory("center");
+    setCategory("all");
     setAssetRequest((v) => v + 1);
   };
   useEffect(() => {
@@ -445,31 +447,29 @@ function App() {
       exporting.current = false;
     }
   }
-  const matchesAsset = (m: (typeof MOTIFS)[number]) =>
-    assetGroup === "all" ||
-    (assetGroup==="raster"?m.id.startsWith("raster:"):assetGroup==="ascent"?m.id.startsWith("ascent:"):assetGroup==="brain"?m.id.startsWith("brain:")||/脑|神经|意识/.test(m.name):assetGroup==="ancient"?m.id.startsWith("ancient:"):assetGroup === "3d"
-      ? m.id.startsWith("virtual:") ||
-        m.id.startsWith("sculpt:") ||
-        [
-          "crystalwater",
-          "papercanyon",
-          "ceramicwave",
-          "bookarchitecture",
-        ].includes(m.family)
-      : assetGroup === "water"
-        ? /水|海|浪|湖|涟漪|倒影/.test(m.name)
-        : assetGroup === "landscape"
-          ? /山|墨|松|雪|岚|竹/.test(m.name)
-          : assetGroup === "books"
-            ? /书|图书馆|藏书|纸页/.test(m.name)
-            : assetGroup === "space"
-              ? /星|宇宙|太空|深空|际|飞碟|轨道/.test(m.name)
-              : assetGroup === "classic"
-                ? m.id.startsWith("original:")
-                : m.id.startsWith("emoji:"));
+  const assetGroups=[['all','全部'],['raster','透明插画 / 写实'],['books','书籍与阅读'],['ancient','古风与人物'],['space','太空与科幻'],['movie','电影'],['mystery','推理与谜境'],['invest','投资与财富'],['zodiac','十二生肖'],['brain','大脑与意识'],['ascent','上升与突破'],['water','海洋与水纹'],['landscape','山水与自然'],['3d','立体与抽象'],['emoji','Emoji 场景'],['classic','原版经典'],['other','装饰与其他']];
+  const assetCategory=(m:(typeof MOTIFS)[number])=>{
+    if(m.id.startsWith('raster:'))return 'raster';
+    if(m.id.startsWith('original:'))return 'classic';
+    if(m.id.startsWith('emoji:')||m.id.startsWith('emojiscene:'))return 'emoji';
+    if(m.family.startsWith('zodiac'))return 'zodiac';
+    if(/电影|开机|胶卷|放映/.test(m.name)||m.family.startsWith('cine'))return 'movie';
+    if(m.family.startsWith('enigma')||/悬疑|谜|线索|迷雾/.test(m.name))return 'mystery';
+    if(m.family.startsWith('invest')||/金币|股票|杠杆|金融/.test(m.name))return 'invest';
+    if(m.id.startsWith('brain:')||/脑|神经|意识/.test(m.name))return 'brain';
+    if(m.id.startsWith('ascent:'))return 'ascent';
+    if(m.id.startsWith('ancient:')||/宫阙|楼阁|水墨|古卷|书院/.test(m.name))return 'ancient';
+    if(m.id.startsWith('epicspace:')||/星|宇宙|太空|飞碟|轨道|机器人|飞船|时空/.test(m.name))return 'space';
+    if(/书|图书馆|藏书|纸页|阅读/.test(m.name))return 'books';
+    if(/水|海|浪|湖|涟漪|倒影/.test(m.name))return 'water';
+    if(/山|墨|松|雪|岚|竹|花|叶/.test(m.name))return 'landscape';
+    if(m.id.startsWith('virtual:')||m.id.startsWith('sculpt:')||/玻璃|软胶|全息|曲面|金属|几何/.test(m.name))return '3d';
+    return 'other';
+  };
+  const matchesAsset=(m:(typeof MOTIFS)[number])=>assetGroup==='all'||assetCategory(m)===assetGroup;
   const shownMotifs = MOTIFS.filter(
     (m) =>
-      m.category === category &&
+      (category === "all" || m.category === category) &&
       matchesAsset(m) &&
       (!query ||
         `${m.name} ${m.tag || ""} ${FAMILIES.find((f) => f.id === m.family)?.name}`.includes(
@@ -669,6 +669,11 @@ function App() {
                     <div className="segmented">
                       {(
                         [
+                          ["acid-splash","酸性撞色"],
+                          ["comic-burst","漫画爆贴"],
+                          ["mega-type","巨字宣言"],
+                          ["chrome-flare","液态铬光"],
+                          ["retro-ribbon","复古飘带"],
                           ["gold-dark", "曜石黑金"],
                           ["ivory-crimson", "象牙朱砂"],
                           ["frosted-glass", "磨砂琉璃"],
@@ -1277,27 +1282,8 @@ function App() {
                     </button>
                   )}
                 </label>
-                <label className="asset-filter">
-                  素材类别
-                  <select
-                    aria-label="素材类别"
-                    value={assetGroup}
-                    onChange={(e) => {
-                      setAssetGroup(e.target.value);
-                      setCategory("center");
-                    }}
-                  >
-                    <option value="all">全部素材</option><option value="raster">透明插画与写实元素</option>
-                    <option value="3d">3D 与立体材质</option>
-                    <option value="water">水纹与海洋</option>
-                    <option value="landscape">山水、水墨与雪山</option>
-                    <option value="books">图书与图书馆</option>
-                    <option value="space">科幻与太空</option>
-                    <option value="ascent">上升与突破</option><option value="story">电影与推理新素材</option><option value="invest">投资与财富</option><option value="epicspace">宏大科幻</option><option value="zodiac">十二生肖</option><option value="brain">大脑与意识</option><option value="ancient">读书人物与古代主体</option><option value="classic">原版经典</option>
-                    <option value="emoji">Emoji</option>
-                  </select>
-                </label>
-                <div className="category-tabs">
+                <div className="asset-group-grid" aria-label="元素分类">{assetGroups.map(([id,name])=><button key={id} aria-pressed={assetGroup===id} onClick={()=>{setAssetGroup(id);setCategory('all');setQuery('');}}>{name}<small>{MOTIFS.filter(m=>id==='all'||assetCategory(m)===id).length}</small></button>)}</div>
+                <div className="category-tabs"><button aria-pressed={category==="all"} onClick={()=>setCategory("all")}>全部位置<small>{MOTIFS.filter(matchesAsset).length}</small></button>
                   {categories.map((c) => (
                     <button
                       key={c.id}
@@ -1427,6 +1413,7 @@ function App() {
               </span>
               <span>公众号头图 · 2.35 : 1</span>
             </div>
+            <div className="element-move-toolbar"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>移动元素</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击图案或选择元素</option>{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&d.elements.includes(selectedElement)&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}<span>拖动图案移动；按住 Shift 拖动可缩放</span></>}</div>
             <div
               className="scaled-canvas"
               style={{ width: 1000 * scale, height: 426 * scale }}
@@ -1443,6 +1430,9 @@ function App() {
                   ref={canvasRef}
                   design={d}
                   onOverflow={setHasOverflow}
+                  editable={moveElements&&!busy}
+                  onSelectLayer={setSelectedElement}
+                  onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:t}})}
                 />
               </div>
               {crop && (

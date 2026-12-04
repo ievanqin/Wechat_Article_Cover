@@ -2584,3 +2584,5 @@ MOTIFS.push(...[
 ['mystery-painted','古铜放大镜 · 透明插画','enigmakaleido'],
 ['cinema-realistic','金属胶卷 · 透明写实','cinereel']
 ].map(([id,name,family])=>({id:'raster:'+id,name,family:family as Family,category:'center' as const,shape:-13})));
+
+MOTIFS.push(...[["glass-planet", "玻璃环星 · 透明元素", "epicstation"], ["clay-rocket", "软陶火箭 · 透明元素", "epicjump"], ["flying-books", "飞页书堆 · 透明元素", "library"]].map(([id,name,family])=>({id:"raster:"+id,name,family:family as Family,category:"center" as const,shape:-13})));

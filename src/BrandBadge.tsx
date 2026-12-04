@@ -1,5 +1,6 @@
 export type BrandPosition = "top-left" | "top-right" | "bottom-left";
 export type BrandTheme =
+  | "acid-splash" | "comic-burst" | "mega-type" | "chrome-flare" | "retro-ribbon"
   | "gold-dark"
   | "ivory-crimson"
   | "frosted-glass"
@@ -39,6 +40,11 @@ export function AidouBrandBadge({
       sub: string;
     }
   > = {
+    "acid-splash":{wrapper:"brand-bold brand-acid-splash",iconBg:"brand-bold-icon",title:"brand-bold-title",sub:"brand-bold-sub"},
+    "comic-burst":{wrapper:"brand-bold brand-comic-burst",iconBg:"brand-bold-icon",title:"brand-bold-title",sub:"brand-bold-sub"},
+    "mega-type":{wrapper:"brand-bold brand-mega-type",iconBg:"brand-bold-icon",title:"brand-bold-title",sub:"brand-bold-sub"},
+    "chrome-flare":{wrapper:"brand-bold brand-chrome-flare",iconBg:"brand-bold-icon",title:"brand-bold-title",sub:"brand-bold-sub"},
+    "retro-ribbon":{wrapper:"brand-bold brand-retro-ribbon",iconBg:"brand-bold-icon",title:"brand-bold-title",sub:"brand-bold-sub"},
     "gold-dark": {
       wrapper:
         "bg-[#0b0e14]/95 border border-[#e5a93c]/60 shadow-[0_8px_28px_rgba(0,0,0,0.65)]",

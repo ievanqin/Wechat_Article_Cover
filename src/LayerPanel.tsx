@@ -161,9 +161,9 @@ export function LayerPanel({
             <div className="layer-transform">
               {(
                 [
-                  ["x", "水平位置", -400, 400],
-                  ["y", "垂直位置", -180, 180],
-                  ["scale", "图层大小", 40, 160],
+                  ["x", "水平位置", -1000, 1000],
+                  ["y", "垂直位置", -426, 426],
+                  ["scale", "图层大小", 10, 300],
                 ] as const
               ).map(([key, label, min, max]) => (
                 <label key={key}>
