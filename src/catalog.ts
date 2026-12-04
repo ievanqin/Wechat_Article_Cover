@@ -2577,3 +2577,10 @@ export const ZODIAC_SCENES: Partial<Record<Family,string>> = {"zodiac0": "0", "z
 MOTIFS.push(...[["0", "子鼠", "zodiac0"], ["1", "丑牛", "zodiac1"], ["2", "寅虎", "zodiac2"], ["3", "卯兔", "zodiac3"], ["4", "辰龙", "zodiac4"], ["5", "巳蛇", "zodiac5"], ["6", "午马", "zodiac6"], ["7", "未羊", "zodiac7"], ["8", "申猴", "zodiac8"], ["9", "酉鸡", "zodiac9"], ["10", "戌狗", "zodiac10"], ["11", "亥猪", "zodiac11"]].map(([id,name,family])=>({id:"zodiac:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
 
 MOTIFS.push(...FAMILIES.map(f=>({id:"emojiscene:"+f.id,name:f.name+" · Emoji 场景",category:"center" as const,family:f.id,shape:-12})));
+
+MOTIFS.push(...[
+['library-painted','云山书院 · 手绘插画','academynight'],
+['space-realistic','轨道文明 · 写实空间站','epicstation'],
+['mystery-painted','镜中谜廊 · 手绘插画','enigmakaleido'],
+['cinema-realistic','胶片之夜 · 写实电影','cinereel']
+].map(([id,name,family])=>({id:'raster:'+id,name,family:family as Family,category:'center' as const,shape:-13})));

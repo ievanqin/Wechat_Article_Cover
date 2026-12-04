@@ -1,3 +1,4 @@
+import {RASTER_ART} from "./RasterArt";
 import { GRADIENT_PRESETS } from "./gradients";
 import { SurfacePattern } from "./SurfaceArt";
 import { COMPOSITIONS, WATERMARKS, FONT_SETS, THEME_GROUPS } from "./catalog";
@@ -446,7 +447,7 @@ function App() {
   }
   const matchesAsset = (m: (typeof MOTIFS)[number]) =>
     assetGroup === "all" ||
-    (assetGroup==="ascent"?m.id.startsWith("ascent:"):assetGroup==="brain"?m.id.startsWith("brain:")||/脑|神经|意识/.test(m.name):assetGroup==="ancient"?m.id.startsWith("ancient:"):assetGroup === "3d"
+    (assetGroup==="raster"?m.id.startsWith("raster:"):assetGroup==="ascent"?m.id.startsWith("ascent:"):assetGroup==="brain"?m.id.startsWith("brain:")||/脑|神经|意识/.test(m.name):assetGroup==="ancient"?m.id.startsWith("ancient:"):assetGroup === "3d"
       ? m.id.startsWith("virtual:") ||
         m.id.startsWith("sculpt:") ||
         [
@@ -925,6 +926,7 @@ function App() {
                   </div>
                 )}
                 <div className="section-label">主题图案版本<span>保留原版 · 可自由切换</span></div><div className="segmented"><button onClick={()=>update({elements:["scene:"+d.family],showThemeArtwork:true})}>原版图案</button><button onClick={()=>update({elements:["emojiscene:"+d.family],showThemeArtwork:true})}>Emoji 场景版</button></div><p className="quiet-note">替换当前主题图层；也可在元素中单独添加 Emoji 场景。Emoji 外观随系统字体变化。</p>
+                <div className="segmented">{RASTER_ART.filter(a=>a.family===d.family).map(a=><button key={a.id} onClick={()=>update({elements:["raster:"+a.id],showThemeArtwork:true,artOpacity:100})}>{a.style}图片版</button>)}</div>
                 <div className="section-label">
                   元素效果<span>颜色、阴影与发光</span>
                 </div>
@@ -987,6 +989,31 @@ function App() {
                 {!["solid","theme"].includes(d.fillMode)&&<><div className="section-label">一键渐变搭配<span>同时设置两种颜色</span></div><div className="composition-filters" aria-label="渐变配色分类">{["深色","浅色","山海","霓虹","暖色","书卷"].map(g=><button key={g} aria-pressed={gradientGroup===g} onClick={()=>setGradientGroup(g)}>{g}</button>)}</div><div className="gradient-preset-grid">{GRADIENT_PRESETS.filter(g=>g.group===gradientGroup).map(g=><button key={g.name} aria-label={g.name+"渐变"} aria-pressed={d.fillColor===g.start&&d.gradientColor===g.end} onClick={()=>update({fillColor:g.start,gradientColor:g.end,palette:["浅色","书卷"].includes(g.group)?"new-0":"new-12"})}><span style={{background:`linear-gradient(${d.gradientAngle}deg,${g.start},${g.end})`}}/><small>{g.name}</small></button>)}</div><div className="quiet-note">选一张配色卡即可同时应用两种颜色；下方可继续自定义。</div></>}
                 <div className="section-label">左右渐变拼色<span>两侧独立渐变 · 一键应用</span></div><div className="gradient-preset-grid">{[
 ["冰与火","#061d48","#59cced","#5c1029","#ffab59"],
+["深空赤焰", "#040f2a", "#3955a4", "#390d20", "#ef673b"],
+["钴蓝香槟", "#102758", "#637fc3", "#665137", "#e5cf9b"],
+["紫电青焰", "#251048", "#9c61df", "#073d45", "#6ee3ce"],
+["墨绿琥珀", "#0c2822", "#4b8670", "#4f2c15", "#e6a251"],
+["黑曜玫瑰", "#101624", "#394459", "#452137", "#d795ae"],
+["海盐桃夭", "#c3e3e8", "#eef8f8", "#eab3ab", "#fff0d3"],
+["薰衣草奶油", "#c5bae3", "#f0e9ff", "#e8d4a0", "#fff8df"],
+["浅滩珊瑚", "#91cacb", "#dbf4e7", "#e69d90", "#ffdec2"],
+["粉蓝云朵", "#afc8ec", "#f1f6ff", "#dbb1d9", "#ffe5ec"],
+["抹茶杏仁", "#b6c6a2", "#e8eed9", "#d6b898", "#f8ead6"],
+["雾紫冰川", "#282d52", "#869ac5", "#194853", "#8dc9ce"],
+["孔雀晚霞", "#0b3443", "#378d9c", "#68273c", "#e28a76"],
+["朱砂玄青", "#3d1722", "#ad4944", "#102c35", "#497e83"],
+["青铜月白", "#293e34", "#a5af83", "#3b4252", "#c3d0df"],
+["暗夜荧光", "#11142d", "#5652b9", "#193025", "#a3d66e"],
+["莓果日光", "#3a1539", "#c461a0", "#5a301a", "#ffc36f"],
+["北境炉火", "#142b43", "#76acc7", "#45251c", "#c97e46"],
+["海军酒红", "#111d3a", "#566c9a", "#381728", "#a85c73"],
+["星尘铬银", "#1e2142", "#7971ab", "#252e3b", "#bac8d2"],
+["松针金砂", "#102f2a", "#57796b", "#493b23", "#c8ad70"],
+["樱花薄荷", "#d99fac", "#ffe1e7", "#9bcab6", "#e9f7d9"],
+["蓝莓柠檬", "#6977b0", "#c4cbed", "#d4ba61", "#fff1b7"],
+["暖沙湖蓝", "#b98e65", "#f7d9b3", "#3d7b8a", "#a4dbdc"],
+["银灰杏粉", "#8e9daa", "#e2e9ec", "#c0908c", "#f5d8c9"],
+
 ["极光暮紫","#052f36","#73d9bd","#28194a","#cb9bfb"],
 ["深海熔金","#08172e","#326fa1","#3a2919","#dcb66c"],
 ["薄荷莓果","#123c38","#a1dac7","#512942","#eeb1ce"],
@@ -1259,7 +1286,7 @@ function App() {
                       setCategory("center");
                     }}
                   >
-                    <option value="all">全部素材</option>
+                    <option value="all">全部素材</option><option value="raster">插画与写实图片</option>
                     <option value="3d">3D 与立体材质</option>
                     <option value="water">水纹与海洋</option>
                     <option value="landscape">山水、水墨与雪山</option>

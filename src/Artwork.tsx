@@ -1,3 +1,4 @@
+import {RasterArt} from "./RasterArt";
 import {EmojiScene} from "./EmojiScene";
 import { ZodiacArt } from "./ZodiacArt";
 import { EpicSpaceArt } from "./EpicSpaceArt";
@@ -132,6 +133,7 @@ export function MotifArt({
 }) {
   const motif = MOTIFS.find((m) => m.id === id);
   if (!motif) return null;
+  if(id.startsWith("raster:"))return <RasterArt id={id.slice(7)} thumbnail={thumbnail}/>;
   if(id.startsWith("emojiscene:"))return <EmojiScene family={motif.family} accent={color} thumbnail={thumbnail}/>;
   if (id.startsWith("original:"))
     return (
