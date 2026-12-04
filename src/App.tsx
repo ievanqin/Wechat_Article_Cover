@@ -1,3 +1,5 @@
+import {lazy,Suspense} from "react";
+const MarkdownStudio=lazy(()=>import("./MarkdownStudio").then(m=>({default:m.MarkdownStudio})));
 import {coverFill} from "./SurfaceArt";
 import {RASTER_ART} from "./RasterArt";
 import { GRADIENT_PRESETS } from "./gradients";
@@ -296,6 +298,7 @@ function App() {
   const [mobilePanel, setMobilePanel] = useState(false);
   const [scale, setScale] = useState(0.7);
   const canvasHeight=d.format==="portrait"?4000/3:d.format==="square"?4000/3:426;
+  const [bodyMode,setBodyMode]=useState(false);
   const [crop, setCrop] = useState(false);
   const [moveElements,setMoveElements]=useState(true);
   const [selectedElement,setSelectedElement]=useState("");
@@ -576,8 +579,8 @@ function App() {
             <i />
             {saving}
           </span>
-          <button className="export-button" onClick={download} disabled={busy}>
-            {busy ? "正在导出…" : "↗ 导出封面"}
+          <button className="export-button" onClick={()=>bodyMode?window.dispatchEvent(new Event("export-markdown-page")):download()} disabled={busy}>
+            {busy ? "正在导出…" : bodyMode?"↗ 导出正文当前页":"↗ 导出封面"}
           </button>
         </div>
       </header>
@@ -1415,11 +1418,11 @@ function App() {
             </button>
           </footer>
         </aside>
-        <main className="preview-area">
+        <main className={`preview-area ${bodyMode?"body-mode":""}`}>
           <div className="preview-top">
             <div>
               <h2>
-                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖图 · 小红书 / 公众号贴图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id||(id==="portrait"&&d.format==="square")} onClick={()=>{if(id===d.format)return;setCrop(false);setLayoutGroup('全部');update({...((d.formatSettings?.[id])||(id==='portrait'?portraitDefaults(d):formatSnapshot(INITIAL))),format:id,formatSettings:{...d.formatSettings,[d.format==='wechat'?'wechat':'portrait']:formatSnapshot(d)},composition:id==='wechat'?(d.horizontalComposition||'left'):(d.portraitComposition||'p-editorial'),...(d.format==='wechat'?{horizontalComposition:d.composition}:{portraitComposition:d.composition})});}}>{name}</button>)}</div>
+                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖版图文封面']] as const).map(([id,name])=><button key={id} aria-pressed={!bodyMode&&(d.format===id||(id==="portrait"&&d.format==="square"))} onClick={()=>{setBodyMode(false);if(id===d.format)return;setCrop(false);setLayoutGroup('全部');update({...((d.formatSettings?.[id])||(id==='portrait'?portraitDefaults(d):formatSnapshot(INITIAL))),format:id,formatSettings:{...d.formatSettings,[d.format==='wechat'?'wechat':'portrait']:formatSnapshot(d)},composition:id==='wechat'?(d.horizontalComposition||'left'):(d.portraitComposition||'p-editorial'),...(d.format==='wechat'?{horizontalComposition:d.composition}:{portraitComposition:d.composition})});}}>{name}</button>)}<button aria-pressed={bodyMode} onClick={()=>setBodyMode(true)}>竖版正文</button></div>
             </div>
             <div className="history-actions">
               <button
@@ -1440,7 +1443,8 @@ function App() {
               </button>
             </div>
           </div>
-          {hasOverflow && (
+          {bodyMode&&<Suspense fallback={<p>正在打开正文工作台…</p>}><MarkdownStudio/></Suspense>}
+          {!bodyMode&&hasOverflow && (
             <p className="overflow-notice" role="status">
               文案超出安全区域，请精简文字、减少换行或调小字号。
             </p>
