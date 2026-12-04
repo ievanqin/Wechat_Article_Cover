@@ -1,3 +1,5 @@
+import { AiTechArt } from "./AiTechArt";
+import { AI_TECH_SCENES } from "./catalog";
 import { ZodiacArt } from "./ZodiacArt";
 import { ZODIAC_SCENES } from "./catalog";
 import { EpicSpaceArt } from "./EpicSpaceArt";
@@ -79,6 +81,8 @@ export function RichScene({
   if(epicspace)return <EpicSpaceArt kind={epicspace} accent={accent} thumbnail={thumbnail}/>;
   const zodiac=ZODIAC_SCENES[originalFamily];
   if(zodiac)return <ZodiacArt kind={zodiac} accent={accent} thumbnail={thumbnail}/>;
+  const aitech=AI_TECH_SCENES[originalFamily];
+  if(aitech)return <AiTechArt kind={aitech} accent={accent} thumbnail={thumbnail}/>;
   const brain=BRAIN_SCENES[originalFamily as keyof typeof BRAIN_SCENES];
   if(brain)return <BrainArt kind={brain} accent={accent} thumbnail={thumbnail}/>;
   const ancient=DARK_ANCIENT_SCENES[originalFamily as keyof typeof DARK_ANCIENT_SCENES];

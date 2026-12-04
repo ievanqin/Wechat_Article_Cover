@@ -562,6 +562,10 @@ export const FAMILIES = [
 {"id": "zodiac9", "name": "酉鸡", "en": "ZODIAC9", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
 {"id": "zodiac10", "name": "戌狗", "en": "ZODIAC10", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
 {"id": "zodiac11", "name": "亥猪", "en": "ZODIAC11", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "aichipnew", "name": "量子芯片", "en": "AICHIPNEW", "desc": "悬浮处理器与神经电路", "color": "#081b2b"},
+{"id": "aineuralnew", "name": "意识脑图", "en": "AINEURALNEW", "desc": "立体连接节点与意识中心", "color": "#17152d"},
+{"id": "aisoftnew", "name": "软胶智核", "en": "AISOFTNEW", "desc": "交织软胶环与发光核心", "color": "#172436"},
+{"id": "aiflownew", "name": "开放智能", "en": "AIFLOWNEW", "desc": "参数曲面与开放流体", "color": "#18142c"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -706,6 +710,10 @@ const newColors: [string, string, string, string, Family][] = [
 ["酉鸡", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac9"],
 ["戌狗", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac10"],
 ["亥猪", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac11"],
+["量子芯片", "#081b2b", "#f2f6ff", "#7de8f5", "aichipnew"],
+["意识脑图", "#17152d", "#f2f6ff", "#b8a2ff", "aineuralnew"],
+["软胶智核", "#172436", "#f2f6ff", "#91f3da", "aisoftnew"],
+["开放智能", "#18142c", "#f2f6ff", "#dbb1ff", "aiflownew"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -728,6 +736,11 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+aichipnew:["量子芯片 · 侧场", "量子芯片 · 对开", "量子芯片 · 中轴"],
+aineuralnew:["意识脑图 · 侧场", "意识脑图 · 对开", "意识脑图 · 中轴"],
+aisoftnew:["软胶智核 · 侧场", "软胶智核 · 对开", "软胶智核 · 中轴"],
+aiflownew:["开放智能 · 侧场", "开放智能 · 对开", "开放智能 · 中轴"],
+
 zodiac0:["子鼠 · 侧场", "子鼠 · 对开", "子鼠 · 中轴"],
 zodiac1:["丑牛 · 侧场", "丑牛 · 对开", "丑牛 · 中轴"],
 zodiac2:["寅虎 · 侧场", "寅虎 · 对开", "寅虎 · 中轴"],
@@ -1300,6 +1313,8 @@ export interface Design {
  textSizes: Record<string,number>;
  autoEyebrow:boolean;
   composition: CompositionId;
+  format: "wechat" | "portrait" | "square";
+  splitBlend:number;
   fillMode: "theme" | "solid" | "linear" | "radial" | "mesh" | "split";
   fillColor: string;
   splitLeftGradient: boolean;
@@ -1357,6 +1372,7 @@ export const INITIAL: Design = {
  textSizes:{},autoEyebrow:true,
  showBackground:true,
   composition: "legacy",
+  format:"wechat",splitBlend:40,
   fillMode: "theme",
   fillColor: "",
   splitLeftGradient:false, splitRightGradient:false, splitLeftEnd:"#314e78",splitRightEnd:"#d5b9e5",
@@ -1440,6 +1456,10 @@ zodiac8:{palette:PALETTES.find(p=>p.family==="zodiac8")!.id,font:"sans",visualMo
 zodiac9:{palette:PALETTES.find(p=>p.family==="zodiac9")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 zodiac10:{palette:PALETTES.find(p=>p.family==="zodiac10")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 zodiac11:{palette:PALETTES.find(p=>p.family==="zodiac11")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+aichipnew:{palette:PALETTES.find(p=>p.family==="aichipnew")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+aineuralnew:{palette:PALETTES.find(p=>p.family==="aineuralnew")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+aisoftnew:{palette:PALETTES.find(p=>p.family==="aisoftnew")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+aiflownew:{palette:PALETTES.find(p=>p.family==="aiflownew")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainholo:{palette:PALETTES.find(p=>p.family==="brainholo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainnetwork:{palette:PALETTES.find(p=>p.family==="brainnetwork")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainchrome:{palette:PALETTES.find(p=>p.family==="brainchrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2254,7 +2274,7 @@ export const THEME_GROUPS = [
 {"id": "cinema-series", "name": "电影光影", "families": ["cineaction", "cinereel", "cineprojector"]},
 {"id": "mystery-fantasy", "name": "推理与玄幻", "families": ["enigmakaleido", "enigmadoor", "enigmalens", "enigmafog"]},
 {"id": "ascent-series", "name": "上升与突破", "families": ["risestairs", "risesoft", "riseportal", "risestream", "risechrome", "risepeaks"]},
-{id:"brain-series",name:"大脑与意识",families:["brainholo", "brainnetwork", "brainchrome", "brainwave", "brainquantum", "mind", "aicore"]},
+{id:"brain-series",name:"大脑与 AI 科技",families:["aichipnew","aineuralnew","aisoftnew","aiflownew","tech","brainholo", "brainnetwork", "brainchrome", "brainwave", "brainquantum", "mind", "aicore"]},
 
 {id:"dark-oriental",name:"深色古风",families:["imperialnight", "academynight", "inkmountnight", "moonpavilion", "changannight", "bronzescroll", "history", "song", "libraryhall"]},
 
@@ -2586,3 +2606,8 @@ MOTIFS.push(...[
 ].map(([id,name,family])=>({id:'raster:'+id,name,family:family as Family,category:'center' as const,shape:-13})));
 
 MOTIFS.push(...[["glass-planet", "玻璃环星 · 透明元素", "epicstation"], ["clay-rocket", "软陶火箭 · 透明元素", "epicjump"], ["flying-books", "飞页书堆 · 透明元素", "library"]].map(([id,name,family])=>({id:"raster:"+id,name,family:family as Family,category:"center" as const,shape:-13})));
+
+export const AI_TECH_SCENES: Partial<Record<Family,string>> = {"aichipnew": "chip", "aineuralnew": "neural", "aisoftnew": "softcore", "aiflownew": "flow"};
+MOTIFS.push(...[["chip", "量子芯片", "aichipnew"], ["neural", "意识脑图", "aineuralnew"], ["softcore", "软胶智核", "aisoftnew"], ["flow", "开放智能", "aiflownew"]].map(([id,name,family])=>({id:"aitech:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
+
+MOTIFS.push({id:'raster:ai-chip',name:'光子神经芯片 · 透明立体',family:'aichipnew',category:'center',shape:-13});

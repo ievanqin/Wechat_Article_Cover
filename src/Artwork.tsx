@@ -1,3 +1,4 @@
+import { AiTechArt } from "./AiTechArt";
 import {RasterArt} from "./RasterArt";
 import {EmojiScene} from "./EmojiScene";
 import { ZodiacArt } from "./ZodiacArt";
@@ -178,6 +179,7 @@ export function MotifArt({
   if(id.startsWith("invest:")) return <InvestmentArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("epicspace:")) return <EpicSpaceArt kind={id.slice(10)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("zodiac:")) return <ZodiacArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
+  if(id.startsWith("aitech:")) return <AiTechArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("brain:")) return <BrainArt kind={id.slice(6)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("ancient:")) return <AncientArt kind={id.slice(8)} accent={color} thumbnail={thumbnail}/>;
   if (id.startsWith("ink:"))

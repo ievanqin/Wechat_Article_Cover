@@ -76,6 +76,7 @@ export const CoverCanvas = forwardRef<
     : layout.variant % (layout.family === "classic" ? 12 : 6);
   return (
     <div
+      data-format={d.format||"wechat"}
       data-composition={d.composition}
       data-fill-mode={d.fillMode}
       data-editable={editable}
@@ -95,6 +96,7 @@ export const CoverCanvas = forwardRef<
           "--tracking": `${d.tracking}px`,
           "--art-opacity": d.artOpacity / 100,
           "--art-scale": d.artScale / 100,
+          height:d.format==="portrait"?4000/3:d.format==="square"?1000:426,
           backgroundColor: p.bg,
           background: fill || p.bg,
           color: p.ink,

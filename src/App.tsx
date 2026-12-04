@@ -1,3 +1,4 @@
+import {coverFill} from "./SurfaceArt";
 import {RASTER_ART} from "./RasterArt";
 import { GRADIENT_PRESETS } from "./gradients";
 import { SurfacePattern } from "./SurfaceArt";
@@ -165,6 +166,8 @@ function readDraft(): Design {
       } else if (d.visualMode !== "line")
         d.elements = [...new Set(["scene:" + d.family, ...d.elements])];
     }
+    if(["wechat","portrait","square"].includes(v.format))d.format=v.format;
+    if(Number.isFinite(v.splitBlend))d.splitBlend=Math.max(0,Math.min(100,v.splitBlend));
     if (v.layerTransforms && typeof v.layerTransforms === "object")
       d.layerTransforms = Object.fromEntries(
         Object.entries(v.layerTransforms)
@@ -232,14 +235,14 @@ function LayoutPreview({ design }: { design: Design }) {
     <div
       ref={host}
       className="live-layout-thumb"
-      style={{ height: width * 0.426 }}
+      style={{ height: width * (design.format==="portrait"?4/3:design.format==="square"?1:.426) }}
     >
       <div
         style={{
           transform: `scale(${width / 1000})`,
           transformOrigin: "top left",
           width: 1000,
-          height: 426,
+          height: design.format==="portrait"?4000/3:design.format==="square"?1000:426,
         }}
       >
         <CoverCanvas design={design} preview />
@@ -281,6 +284,7 @@ function App() {
   const [message, setMessage] = useState("");
   const [mobilePanel, setMobilePanel] = useState(false);
   const [scale, setScale] = useState(0.7);
+  const canvasHeight=d.format==="portrait"?4000/3:d.format==="square"?1000:426;
   const [crop, setCrop] = useState(false);
   const [moveElements,setMoveElements]=useState(false);
   const [selectedElement,setSelectedElement]=useState("");
@@ -360,11 +364,11 @@ function App() {
     const node = stageRef.current;
     if (!node) return;
     const ro = new ResizeObserver(() =>
-      setScale(Math.min(1, (node.clientWidth - 48) / 1000)),
+      setScale(Math.min(1, (node.clientWidth - 48) / 1000,780/canvasHeight)),
     );
     ro.observe(node);
     return () => ro.disconnect();
-  }, []);
+  }, [canvasHeight]);
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
@@ -426,8 +430,8 @@ function App() {
       await document.fonts.ready;
       const url = await domToPng(canvasRef.current, {
         width: 1000,
-        height: 426,
-        scale: 2,
+        height: canvasHeight,
+        scale: d.format==="wechat"?2:1.08,
         backgroundColor: palette.bg,
         style: { transform: "none", margin: "0" },
         filter: (node) =>
@@ -436,10 +440,10 @@ function App() {
           ),
       });
       const a = document.createElement("a");
-      a.download = `${d.title.replace(/[\\/:*?"<>|\n]/g, "_").slice(0, 60) || "我的封面"}_2000x852.png`;
+      a.download = `${d.title.replace(/[\\/:*?"<>|\n]/g, "_").slice(0, 60) || "我的封面"}_${d.format==="wechat"?"2000x852":d.format==="portrait"?"1080x1440":"1080x1080"}.png`;
       a.href = url;
       a.click();
-      setMessage("封面已导出 · 2000 × 852 PNG");
+      setMessage("图片已导出");
     } catch {
       setMessage("导出失败，请稍后重试。也可刷新页面恢复已保存的草稿。");
     } finally {
@@ -447,7 +451,7 @@ function App() {
       exporting.current = false;
     }
   }
-  const assetGroups=[['all','全部'],['raster','透明插画 / 写实'],['books','书籍与阅读'],['ancient','古风与人物'],['space','太空与科幻'],['movie','电影'],['mystery','推理与谜境'],['invest','投资与财富'],['zodiac','十二生肖'],['brain','大脑与意识'],['ascent','上升与突破'],['water','海洋与水纹'],['landscape','山水与自然'],['3d','立体与抽象'],['emoji','Emoji 场景'],['classic','原版经典'],['other','装饰与其他']];
+  const assetGroups=[['all','全部'],['raster','透明插画 / 写实'],['books','书籍与阅读'],['ancient','古风与人物'],['space','太空与科幻'],['movie','电影'],['mystery','推理与谜境'],['invest','投资与财富'],['zodiac','十二生肖'],['brain','大脑与 AI 科技'],['ascent','上升与突破'],['water','海洋与水纹'],['landscape','山水与自然'],['3d','立体与抽象'],['emoji','Emoji 场景'],['classic','原版经典'],['other','装饰与其他']];
   const assetCategory=(m:(typeof MOTIFS)[number])=>{
     if(m.id.startsWith('raster:'))return 'raster';
     if(m.id.startsWith('original:'))return 'classic';
@@ -456,7 +460,7 @@ function App() {
     if(/电影|开机|胶卷|放映/.test(m.name)||m.family.startsWith('cine'))return 'movie';
     if(m.family.startsWith('enigma')||/悬疑|谜|线索|迷雾/.test(m.name))return 'mystery';
     if(m.family.startsWith('invest')||/金币|股票|杠杆|金融/.test(m.name))return 'invest';
-    if(m.id.startsWith('brain:')||/脑|神经|意识/.test(m.name))return 'brain';
+    if(m.id.startsWith('aitech:')||m.family.startsWith('ai')||m.id.startsWith('brain:')||/脑|神经|意识/.test(m.name))return 'brain';
     if(m.id.startsWith('ascent:'))return 'ascent';
     if(m.id.startsWith('ancient:')||/宫阙|楼阁|水墨|古卷|书院/.test(m.name))return 'ancient';
     if(m.id.startsWith('epicspace:')||/星|宇宙|太空|飞碟|轨道|机器人|飞船|时空/.test(m.name))return 'space';
@@ -1026,9 +1030,9 @@ function App() {
 ["月光银砂","#172334","#a1bacb","#42382e","#e6cfaa"],
 ["黑金霓虹","#0d152b","#4f5fc2","#24152e","#d780b1"],
 ["松林赤霞","#102f2b","#609789","#4d1c29","#d77d72"]
-].map(([name,l,le,r,re])=><button key={name} aria-pressed={d.fillColor===l&&d.splitLeftEnd===le&&d.gradientColor===r&&d.splitRightEnd===re&&d.splitLeftGradient&&d.splitRightGradient} aria-label={name+"左右渐变拼色"} onClick={()=>update({fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135,palette:"new-12"})}><span style={{background:`linear-gradient(135deg,${l},${le}) left/50% 100% no-repeat,linear-gradient(135deg,${r},${re}) right/50% 100% no-repeat`}}/><small>{name}</small></button>)}</div>
+].map(([name,l,le,r,re])=><button key={name} aria-pressed={d.fillColor===l&&d.splitLeftEnd===le&&d.gradientColor===r&&d.splitRightEnd===re&&d.splitLeftGradient&&d.splitRightGradient} aria-label={name+"左右渐变拼色"} onClick={()=>update({fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135,palette:"new-12"})}><span style={{background:coverFill({...d,fillMode:"split",fillColor:l,splitLeftEnd:le,gradientColor:r,splitRightEnd:re,splitLeftGradient:true,splitRightGradient:true,gradientAngle:135},palette.bg)}}/><small>{name}</small></button>)}</div>
                 </>}
-                {d.fillMode==="split"&&<><div className="quiet-note">底色对应左半边，渐变颜色对应右半边；每侧可独立开启渐变。</div>{(["Left","Right"] as const).map(side=><div className="field" key={side}><label><input type="checkbox" checked={d[`split${side}Gradient`]} onChange={e=>update({[`split${side}Gradient`]:e.target.checked})}/>{side==="Left"?"左侧渐变":"右侧渐变"}</label>{d[`split${side}Gradient`]&&<label>渐变终点<input type="color" value={d[`split${side}End`]} onChange={e=>update({[`split${side}End`]:e.target.value})}/></label>}</div>)}</>}
+                {d.fillMode==="split"&&<><label className="field">交接融合<input aria-label="交接融合" type="range" min="0" max="100" value={d.splitBlend??40} onChange={e=>update({splitBlend:Number(e.target.value)})}/><span>{d.splitBlend??40}%</span></label><div className="quiet-note">底色对应左半边，渐变颜色对应右半边；每侧可独立开启渐变。</div>{(["Left","Right"] as const).map(side=><div className="field" key={side}><label><input type="checkbox" checked={d[`split${side}Gradient`]} onChange={e=>update({[`split${side}Gradient`]:e.target.checked})}/>{side==="Left"?"左侧渐变":"右侧渐变"}</label>{d[`split${side}Gradient`]&&<label>渐变终点<input type="color" value={d[`split${side}End`]} onChange={e=>update({[`split${side}End`]:e.target.value})}/></label>}</div>)}</>}
                 <div className="composition-filters color-targets" aria-label="配色作用位置"><button aria-pressed={colorTarget==="base"||["solid","theme"].includes(d.fillMode)} onClick={()=>setColorTarget("base")}>{d.fillMode==="split"?"选择左侧颜色":"选择底色"}</button>{!["solid","theme"].includes(d.fillMode)&&<><button aria-pressed={colorTarget==="gradient"} onClick={()=>setColorTarget("gradient")}>{d.fillMode==="split"?"选择右侧颜色":"选择渐变颜色"}</button><button onClick={()=>update({fillColor:d.gradientColor,gradientColor:d.fillColor||palette.bg,...(d.fillMode==="split"?{splitLeftEnd:d.splitRightEnd,splitRightEnd:d.splitLeftEnd,splitLeftGradient:d.splitRightGradient,splitRightGradient:d.splitLeftGradient}:{})})}>交换两色 ⇄</button></>}</div>
                 <div className="quiet-note">下面的色卡将应用到{d.fillMode==="split"?(colorTarget==="gradient"?"右侧颜色":"左侧颜色"):colorTarget==="gradient"&&!["solid","theme"].includes(d.fillMode)?"渐变颜色":"底色"}，其它颜色保持不变。</div>
                 <div className="fill-colors">
@@ -1378,7 +1382,7 @@ function App() {
           <div className="preview-top">
             <div>
               <h2>
-                让灵感，慢慢成形<span>实时预览</span>
+                让灵感，慢慢成形<span>实时预览</span><div className="segmented" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','小红书竖图'],['square','微信方图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id} onClick={()=>{setCrop(false);update({format:id,composition:d.composition==='legacy'&&id!=='wechat'?'center':d.composition});}}>{name}</button>)}</div>
               </h2>
             </div>
             <div className="history-actions">
@@ -1411,17 +1415,17 @@ function App() {
                 {COMPOSITIONS.find((c) => c.id === d.composition)?.name ||
                   activeLayout.name}
               </span>
-              <span>公众号头图 · 2.35 : 1</span>
+              <span>{d.format==="portrait"?"小红书竖图 · 3:4":d.format==="square"?"方图 · 1:1":"公众号头图 · 2.35:1"}</span>
             </div>
             <div className="element-move-toolbar"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>移动元素</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击图案或选择元素</option>{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&d.elements.includes(selectedElement)&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}<span>拖动图案移动；按住 Shift 拖动可缩放</span></>}</div>
             <div
               className="scaled-canvas"
-              style={{ width: 1000 * scale, height: 426 * scale }}
+              style={{ width: 1000 * scale, height: canvasHeight * scale }}
             >
               <div
                 style={{
                   width: 1000,
-                  height: 426,
+                  height: canvasHeight,
                   transform: `scale(${scale})`,
                   transformOrigin: "top left",
                 }}
@@ -1435,14 +1439,14 @@ function App() {
                   onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:t}})}
                 />
               </div>
-              {crop && (
+              {crop && d.format==="wechat" && (
                 <div className="square-crop" aria-label="方图裁切区域" />
               )}
             </div>
             <div className="canvas-toolbar">
               <span>
                 {Math.round(scale * 100)}%<i />
-                2000 × 852 px · PNG
+                {d.format==="portrait"?"1080 × 1440":d.format==="square"?"1080 × 1080":"2000 × 852"} px · PNG
               </span>
               <label>
                 <input
