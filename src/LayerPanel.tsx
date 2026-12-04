@@ -85,9 +85,8 @@ export function LayerPanel({
   );
   return (
     <div className="layer-controls">
-      <div className="bulk-layer-actions"><button onClick={()=>onChange({layerTransforms:{}})}>全部复原位置</button><button onClick={()=>onChange({showBrand:false,ornament:false,showBook:false,showTemplateArt:false,showThemeArtwork:false,showBackground:false,watermarkVisible:false,hiddenElements:[...d.elements]})}>一键隐藏全部</button><button onClick={()=>onChange({showBrand:true,ornament:true,showBook:true,showTemplateArt:true,showThemeArtwork:true,showBackground:true,watermarkVisible:true,hiddenElements:[]})}>显示全部</button></div>
+      <div className="bulk-layer-actions"><button onClick={()=>onChange({showBrand:false,ornament:false,showBook:false,showTemplateArt:false,showThemeArtwork:false,showBackground:false,watermarkVisible:false,hiddenElements:[...d.elements]})}>一键隐藏全部</button><button onClick={()=>onChange({showBrand:true,ornament:true,showBook:true,showTemplateArt:true,showThemeArtwork:true,showBackground:true,watermarkVisible:true,hiddenElements:[]})}>显示全部</button></div>
       <p className="layer-hint">控制装饰图层；正文和底色保留。</p>
-      <div className="layer-section-title">文字与品牌位置</div>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><div className="layer-row text-position-row is-visible" key={key}><span>{name}</span><button aria-label={'恢复原位置'+name} onClick={()=>{const transforms={...d.layerTransforms};delete transforms['text:'+key];onChange({layerTransforms:transforms});}}>恢复原位置</button></div>)}
       <div className="layer-section-title">主题与插画</div>
       <div className="current-theme">
         <strong>{FAMILIES.find((f) => f.id === d.family)?.name}</strong>

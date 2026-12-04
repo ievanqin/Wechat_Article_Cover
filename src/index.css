@@ -4908,3 +4908,5 @@ body,
 .format-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:min(520px,100%);gap:6px!important;margin-top:12px}.format-tabs button{white-space:nowrap;font-size:12px!important;min-width:0!important;padding:10px 6px!important}.cover-canvas[data-editable="true"] [data-text-layer],.cover-canvas[data-editable="true"] [data-text-layer] *{pointer-events:auto!important;cursor:move}.cover-canvas[data-format="square"] .artwork-layer{top:430px!important;height:650px!important}
 
 .preview-top>div:first-child{flex:1;min-width:0}.text-position-row>span{color:#dbe7ed;font-size:12px}.format-tabs{font-family:inherit;letter-spacing:normal}.preview-top h2{white-space:nowrap}
+
+.format-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:min(520px,100%)}.element-move-toolbar .reset-all-layers{border-color:#c6a65d;color:#f0d58c;background:#3b3527}

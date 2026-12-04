@@ -166,7 +166,7 @@ function readDraft(): Design {
       } else if (d.visualMode !== "line")
         d.elements = [...new Set(["scene:" + d.family, ...d.elements])];
     }
-    if(["wechat","portrait","square"].includes(v.format))d.format=v.format;
+    if(["wechat","portrait","square"].includes(v.format))d.format=v.format==="square"?"portrait":v.format;
     if(Number.isFinite(v.splitBlend))d.splitBlend=Math.max(0,Math.min(100,v.splitBlend));
     if (v.layerTransforms && typeof v.layerTransforms === "object")
       d.layerTransforms = Object.fromEntries(
@@ -1382,7 +1382,7 @@ function App() {
           <div className="preview-top">
             <div>
               <h2>
-                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','小红书竖图'],['square','公众号贴图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id} onClick={()=>{setCrop(false);update({format:id,composition:d.composition==='legacy'&&id!=='wechat'?'center':d.composition});}}>{name}</button>)}</div>
+                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖图 · 小红书 / 公众号贴图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id||(id==="portrait"&&d.format==="square")} onClick={()=>{setCrop(false);update({format:id,composition:d.composition==='legacy'&&id!=='wechat'?'center':d.composition});}}>{name}</button>)}</div>
             </div>
             <div className="history-actions">
               <button
@@ -1414,9 +1414,9 @@ function App() {
                 {COMPOSITIONS.find((c) => c.id === d.composition)?.name ||
                   activeLayout.name}
               </span>
-              <span>{d.format==="portrait"?"小红书竖图 · 3:4":d.format==="square"?"公众号贴图 · 3:4":"公众号头图 · 2.35:1"}</span>
+              <span>{d.format==="portrait"?"小红书 / 公众号贴图 · 3:4":d.format==="square"?"公众号贴图 · 3:4":"公众号头图 · 2.35:1"}</span>
             </div>
-            <div className="element-move-toolbar"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}<span>拖动图案移动；按住 Shift 拖动可缩放</span></>}</div>
+            <div className="element-move-toolbar"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
             <div
               className="scaled-canvas"
               style={{ width: 1000 * scale, height: canvasHeight * scale }}
