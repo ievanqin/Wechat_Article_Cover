@@ -550,6 +550,18 @@ export const FAMILIES = [
 {"id": "epicrobot", "name": "机械神祇", "en": "EPICROBOT", "desc": "巨型机器人 · 冷光装甲", "color": "#11232c"},
 {"id": "epicjump", "name": "越过光年", "en": "EPICJUMP", "desc": "径向星轨 · 飞船跃迁", "color": "#1b1531"},
 {"id": "epicstation", "name": "星环巨构", "en": "EPICSTATION", "desc": "环形空间站 · 轨道文明", "color": "#0d202a"},
+{"id": "zodiac0", "name": "子鼠", "en": "ZODIAC0", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac1", "name": "丑牛", "en": "ZODIAC1", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac2", "name": "寅虎", "en": "ZODIAC2", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac3", "name": "卯兔", "en": "ZODIAC3", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac4", "name": "辰龙", "en": "ZODIAC4", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac5", "name": "巳蛇", "en": "ZODIAC5", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac6", "name": "午马", "en": "ZODIAC6", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac7", "name": "未羊", "en": "ZODIAC7", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac8", "name": "申猴", "en": "ZODIAC8", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac9", "name": "酉鸡", "en": "ZODIAC9", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac10", "name": "戌狗", "en": "ZODIAC10", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
+{"id": "zodiac11", "name": "亥猪", "en": "ZODIAC11", "desc": "十二生肖 · Emoji 趣味图章", "color": "#241a2b"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -682,6 +694,18 @@ const newColors: [string, string, string, string, Family][] = [
 ["机械神祇", "#11232c", "#f2f6ff", "#8bdedc", "epicrobot"],
 ["越过光年", "#1b1531", "#f2f6ff", "#d8b1ff", "epicjump"],
 ["星环巨构", "#0d202a", "#f2f6ff", "#9cdde7", "epicstation"],
+["子鼠", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac0"],
+["丑牛", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac1"],
+["寅虎", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac2"],
+["卯兔", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac3"],
+["辰龙", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac4"],
+["巳蛇", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac5"],
+["午马", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac6"],
+["未羊", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac7"],
+["申猴", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac8"],
+["酉鸡", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac9"],
+["戌狗", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac10"],
+["亥猪", "#241a2b", "#f2f6ff", "#ebc58b", "zodiac11"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -704,6 +728,19 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+zodiac0:["子鼠 · 侧场", "子鼠 · 对开", "子鼠 · 中轴"],
+zodiac1:["丑牛 · 侧场", "丑牛 · 对开", "丑牛 · 中轴"],
+zodiac2:["寅虎 · 侧场", "寅虎 · 对开", "寅虎 · 中轴"],
+zodiac3:["卯兔 · 侧场", "卯兔 · 对开", "卯兔 · 中轴"],
+zodiac4:["辰龙 · 侧场", "辰龙 · 对开", "辰龙 · 中轴"],
+zodiac5:["巳蛇 · 侧场", "巳蛇 · 对开", "巳蛇 · 中轴"],
+zodiac6:["午马 · 侧场", "午马 · 对开", "午马 · 中轴"],
+zodiac7:["未羊 · 侧场", "未羊 · 对开", "未羊 · 中轴"],
+zodiac8:["申猴 · 侧场", "申猴 · 对开", "申猴 · 中轴"],
+zodiac9:["酉鸡 · 侧场", "酉鸡 · 对开", "酉鸡 · 中轴"],
+zodiac10:["戌狗 · 侧场", "戌狗 · 对开", "戌狗 · 中轴"],
+zodiac11:["亥猪 · 侧场", "亥猪 · 对开", "亥猪 · 中轴"],
+
 epicufo:["天幕来客 · 侧场", "天幕来客 · 对开", "天幕来客 · 中轴"],
 epicfleet:["群星舰队 · 侧场", "群星舰队 · 对开", "群星舰队 · 中轴"],
 epicwormhole:["时空褶皱 · 侧场", "时空褶皱 · 对开", "时空褶皱 · 中轴"],
@@ -1391,6 +1428,18 @@ epicwormhole:{palette:PALETTES.find(p=>p.family==="epicwormhole")!.id,font:"sans
 epicrobot:{palette:PALETTES.find(p=>p.family==="epicrobot")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 epicjump:{palette:PALETTES.find(p=>p.family==="epicjump")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 epicstation:{palette:PALETTES.find(p=>p.family==="epicstation")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac0:{palette:PALETTES.find(p=>p.family==="zodiac0")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac1:{palette:PALETTES.find(p=>p.family==="zodiac1")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac2:{palette:PALETTES.find(p=>p.family==="zodiac2")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac3:{palette:PALETTES.find(p=>p.family==="zodiac3")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac4:{palette:PALETTES.find(p=>p.family==="zodiac4")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac5:{palette:PALETTES.find(p=>p.family==="zodiac5")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac6:{palette:PALETTES.find(p=>p.family==="zodiac6")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac7:{palette:PALETTES.find(p=>p.family==="zodiac7")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac8:{palette:PALETTES.find(p=>p.family==="zodiac8")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac9:{palette:PALETTES.find(p=>p.family==="zodiac9")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac10:{palette:PALETTES.find(p=>p.family==="zodiac10")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+zodiac11:{palette:PALETTES.find(p=>p.family==="zodiac11")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainholo:{palette:PALETTES.find(p=>p.family==="brainholo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainnetwork:{palette:PALETTES.find(p=>p.family==="brainnetwork")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainchrome:{palette:PALETTES.find(p=>p.family==="brainchrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2199,6 +2248,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id": "zodiac", "name": "十二生肖", "families": ["zodiac0", "zodiac1", "zodiac2", "zodiac3", "zodiac4", "zodiac5", "zodiac6", "zodiac7", "zodiac8", "zodiac9", "zodiac10", "zodiac11"]},
 {"id": "epic-space", "name": "宏大科幻", "families": ["epicufo", "epicfleet", "epicwormhole", "epicrobot", "epicjump", "epicstation"]},
 {"id": "investment", "name": "投资与财富", "families": ["investleverage", "investstocks", "investcoins"]},
 {"id": "cinema-series", "name": "电影光影", "families": ["cineaction", "cinereel", "cineprojector"]},
@@ -2522,3 +2572,8 @@ MOTIFS.push(...[["leverage", "支点与杠杆", "investleverage"], ["stocks", "�
 
 export const EPIC_SPACE_SCENES: Partial<Record<Family,string>> = {"epicufo": "ufo", "epicfleet": "fleet", "epicwormhole": "wormhole", "epicrobot": "robot", "epicjump": "jump", "epicstation": "station"};
 MOTIFS.push(...[["ufo", "天幕来客", "epicufo"], ["fleet", "群星舰队", "epicfleet"], ["wormhole", "时空褶皱", "epicwormhole"], ["robot", "机械神祇", "epicrobot"], ["jump", "越过光年", "epicjump"], ["station", "星环巨构", "epicstation"]].map(([id,name,family])=>({id:"epicspace:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
+
+export const ZODIAC_SCENES: Partial<Record<Family,string>> = {"zodiac0": "0", "zodiac1": "1", "zodiac2": "2", "zodiac3": "3", "zodiac4": "4", "zodiac5": "5", "zodiac6": "6", "zodiac7": "7", "zodiac8": "8", "zodiac9": "9", "zodiac10": "10", "zodiac11": "11"};
+MOTIFS.push(...[["0", "子鼠", "zodiac0"], ["1", "丑牛", "zodiac1"], ["2", "寅虎", "zodiac2"], ["3", "卯兔", "zodiac3"], ["4", "辰龙", "zodiac4"], ["5", "巳蛇", "zodiac5"], ["6", "午马", "zodiac6"], ["7", "未羊", "zodiac7"], ["8", "申猴", "zodiac8"], ["9", "酉鸡", "zodiac9"], ["10", "戌狗", "zodiac10"], ["11", "亥猪", "zodiac11"]].map(([id,name,family])=>({id:"zodiac:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
+
+MOTIFS.push(...FAMILIES.map(f=>({id:"emojiscene:"+f.id,name:f.name+" · Emoji 场景",category:"center" as const,family:f.id,shape:-12})));
