@@ -64,6 +64,19 @@ export const CoverCanvas = forwardRef<
       node.style.transform=`translateX(${(target-(left+right)/2)/(width/1000)}px)`;
     });
   },[d]);
+  useLayoutEffect(()=>{
+    const root=rootRef.current;if(!root)return;
+    const selectors:Record<string,string>={title:'.cover-title',subtitle:'.cover-subtitle',eyebrow:'.cover-eyebrow',author:'.cover-author',issue:'.cover-topline span:last-child',footerText:'.cover-bottomline span:last-child',brand:'.brand-layer>div'};
+    const keys=['title','subtitle','eyebrow','author','issue','footerText','quote','brand'] as const;
+    for(const key of keys){
+      const value=String(d[key]||'').trim();if(!value)continue;
+      const nodes=new Set<HTMLElement>();
+      if(selectors[key])root.querySelectorAll<HTMLElement>(selectors[key]).forEach(n=>nodes.add(n));
+      if(!nodes.size)root.querySelectorAll<HTMLElement>('.classic-canvas-scene *').forEach(n=>{if(n.textContent?.replace(/\s/g,'')===value.replace(/\s/g,'')&&!Array.from(n.children).some(c=>c.textContent?.replace(/\s/g,'')===value.replace(/\s/g,'')))nodes.add(n);});
+      for(const node of nodes){node.dataset.textLayer='text:'+key;const t=d.layerTransforms['text:'+key]||{x:0,y:0,scale:100};node.style.translate=`${t.x}px ${t.y}px`;node.style.scale=String(t.scale/100);node.style.touchAction='none';}
+    }
+  },[d,editable]);
+  const textDrag=useRef<{node:HTMLElement;id:string;x:number;y:number;scale:number;cx:number;cy:number;ratio:number}|null>(null);
   const p = PALETTES.find((p) => p.id === d.palette) || PALETTES[0];
   const layout = LAYOUTS.find((l) => l.id === d.layout) || LAYOUTS[0];
   const bg = BACKGROUNDS.find((b) => b.id === d.background) || BACKGROUNDS[0];
@@ -76,6 +89,10 @@ export const CoverCanvas = forwardRef<
     : layout.variant % (layout.family === "classic" ? 12 : 6);
   return (
     <div
+      onPointerDownCapture={e=>{if(!editable||e.button!==0)return;const node=(e.target as HTMLElement).closest<HTMLElement>('[data-text-layer]');if(!node)return;e.preventDefault();e.stopPropagation();const id=node.dataset.textLayer!;onSelectLayer?.(id);const t=d.layerTransforms[id]||{x:0,y:0,scale:100};textDrag.current={node,id,...t,cx:e.clientX,cy:e.clientY,ratio:rootRef.current!.getBoundingClientRect().width/1000};e.currentTarget.setPointerCapture(e.pointerId);}}
+      onPointerMove={e=>{const r=textDrag.current;if(!r)return;const x=r.x+(e.clientX-r.cx)/r.ratio,y=r.y+(e.clientY-r.cy)/r.ratio;r.node.style.translate=`${x}px ${y}px`;}}
+      onPointerUp={e=>{const r=textDrag.current;if(!r)return;textDrag.current=null;onTransform?.(r.id,{x:Math.round(r.x+(e.clientX-r.cx)/r.ratio),y:Math.round(r.y+(e.clientY-r.cy)/r.ratio),scale:r.scale});if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}
+      onPointerCancel={()=>{const r=textDrag.current;if(r)r.node.style.translate=`${r.x}px ${r.y}px`;textDrag.current=null;}}
       data-format={d.format||"wechat"}
       data-composition={d.composition}
       data-fill-mode={d.fillMode}
@@ -96,7 +113,7 @@ export const CoverCanvas = forwardRef<
           "--tracking": `${d.tracking}px`,
           "--art-opacity": d.artOpacity / 100,
           "--art-scale": d.artScale / 100,
-          height:d.format==="portrait"?4000/3:d.format==="square"?1000:426,
+          height:d.format==="portrait"?4000/3:d.format==="square"?4000/3:426,
           backgroundColor: p.bg,
           background: fill || p.bg,
           color: p.ink,
@@ -176,7 +193,7 @@ export const CoverCanvas = forwardRef<
               <div
                 className={editable?"editable-art-layer can-drag":"editable-art-layer"}
                 onPointerDown={e=>{if(!editable||e.button!==0)return;e.preventDefault();e.stopPropagation();onSelectLayer?.(id);const node=e.currentTarget;node.setPointerCapture(e.pointerId);const t=d.layerTransforms[id]||{x:0,y:0,scale:100};drag.current={id,clientX:e.clientX,clientY:e.clientY,...t,ratio:(node.parentElement!.getBoundingClientRect().width/1000)||1,resize:e.shiftKey,node,value:t};}}
-                onPointerMove={e=>{const r=drag.current;if(!r||r.id!==id)return;const dx=(e.clientX-r.clientX)/r.ratio,dy=(e.clientY-r.clientY)/r.ratio;const value=r.resize?{x:r.x,y:r.y,scale:Math.max(10,Math.min(300,r.scale+dx*.5))}:{x:Math.max(-1000,Math.min(1000,Math.round(r.x+dx))),y:Math.max(-426,Math.min(426,Math.round(r.y+dy))),scale:r.scale};r.value=value;r.node.style.transform=`translate(${value.x}px,${value.y}px) scale(${value.scale/100})`;}}
+                onPointerMove={e=>{const r=drag.current;if(!r||r.id!==id)return;const dx=(e.clientX-r.clientX)/r.ratio,dy=(e.clientY-r.clientY)/r.ratio;const value=r.resize?{x:r.x,y:r.y,scale:Math.max(10,Math.min(300,r.scale+dx*.5))}:{x:Math.max(-2000,Math.min(2000,Math.round(r.x+dx))),y:Math.max(-2000,Math.min(2000,Math.round(r.y+dy))),scale:r.scale};r.value=value;r.node.style.transform=`translate(${value.x}px,${value.y}px) scale(${value.scale/100})`;}}
                 onPointerUp={e=>{const r=drag.current;if(!r)return;drag.current=null;onTransform?.(r.id,r.value);if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}
                 onPointerCancel={()=>{const r=drag.current;if(r)r.node.style.transform=`translate(${r.x}px,${r.y}px) scale(${r.scale/100})`;drag.current=null;}}
                 data-layer-id={id}

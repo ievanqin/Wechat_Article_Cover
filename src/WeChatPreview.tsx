@@ -28,7 +28,7 @@ export function WeChatPreview({
       <CoverCanvas design={d} preview />
     </div>
   );
-  if(d.format&&d.format!=="wechat")return <section className="wechat-preview"><h3>{d.format==="portrait"?"小红书竖图预览":"微信方图预览"}</h3><div style={{width:300,height:d.format==="portrait"?400:300,overflow:"hidden",position:"relative",borderRadius:12}}><div style={{transform:"scale(.3)",transformOrigin:"top left",width:1000}}><CoverCanvas design={d} preview/></div></div><p className="quiet-note">完整画幅预览；平台可能按实际发布入口裁切。</p></section>;
+  if(d.format&&d.format!=="wechat")return <section className="wechat-preview"><h3>{d.format==="portrait"?"小红书竖图预览":"公众号贴图预览"}</h3><div style={{width:300,height:400,overflow:"hidden",position:"relative",borderRadius:12}}><div style={{transform:"scale(.3)",transformOrigin:"top left",width:1000}}><CoverCanvas design={d} preview/></div></div><p className="quiet-note">完整画幅预览；平台可能按实际发布入口裁切。</p></section>;
   return (
     <section className="wechat-preview">
       <h3>微信公众号预览</h3>
