@@ -4901,12 +4901,37 @@ body,
 .cover-canvas[data-editable="true"] .can-drag svg *{pointer-events:visiblePainted!important}
 .brand-bold .brand-bold-icon{background:rgba(255,255,255,.7)!important;color:#171d32!important}
 
-.cover-canvas[data-format="portrait"] .cover-copy,.cover-canvas[data-format="square"] .cover-copy{left:90px!important;top:130px!important;width:820px!important;text-align:center!important}.cover-canvas[data-format="portrait"] .artwork-layer{top:430px!important;height:650px!important}.cover-canvas[data-format="square"] .artwork-layer{top:310px!important;height:500px!important}.cover-canvas[data-format="portrait"] .cover-title,.cover-canvas[data-format="square"] .cover-title{font-size:calc(var(--title-size)*1.35)!important;line-height:1.28!important}.cover-canvas[data-format="portrait"] .cover-rule,.cover-canvas[data-format="square"] .cover-rule{margin:24px auto!important}.cover-canvas[data-format="portrait"] .cover-footer,.cover-canvas[data-format="square"] .cover-footer{bottom:50px!important}.cover-canvas:not([data-format="wechat"]) .classic-canvas-scene{height:100%}
-
-.cover-canvas[data-format="portrait"],.cover-canvas[data-format="square"]{--layout-art-opacity:.9!important}.cover-canvas[data-format="portrait"][data-composition="bottom"] .cover-copy{top:930px!important}.cover-canvas[data-format="portrait"][data-composition="bottom"] .artwork-layer{top:140px!important}.cover-canvas[data-format="square"][data-composition="bottom"] .cover-copy{top:680px!important}.cover-canvas[data-format="square"][data-composition="bottom"] .artwork-layer{top:90px!important}.cover-canvas:not([data-format="wechat"])[data-composition="left"] .cover-copy{text-align:left!important}.cover-canvas:not([data-format="wechat"])[data-composition="right"] .cover-copy{text-align:right!important}
-
-.format-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:min(520px,100%);gap:6px!important;margin-top:12px}.format-tabs button{white-space:nowrap;font-size:12px!important;min-width:0!important;padding:10px 6px!important}.cover-canvas[data-editable="true"] [data-text-layer],.cover-canvas[data-editable="true"] [data-text-layer] *{pointer-events:auto!important;cursor:move}.cover-canvas[data-format="square"] .artwork-layer{top:430px!important;height:650px!important}
+.format-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:min(520px,100%);gap:6px!important;margin-top:12px}.format-tabs button{white-space:nowrap;font-size:12px!important;min-width:0!important;padding:10px 6px!important}.cover-canvas[data-editable="true"] [data-text-layer],.cover-canvas[data-editable="true"] [data-text-layer] *{pointer-events:auto!important;cursor:move}
 
 .preview-top>div:first-child{flex:1;min-width:0}.text-position-row>span{color:#dbe7ed;font-size:12px}.format-tabs{font-family:inherit;letter-spacing:normal}.preview-top h2{white-space:nowrap}
 
 .format-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:min(520px,100%)}.element-move-toolbar .reset-all-layers{border-color:#c6a65d;color:#f0d58c;background:#3b3527}
+
+/* Portrait compositions have independent, measured text and artwork zones. */
+.cover-canvas[data-composition^="p-"]{--layout-art-x:0px;--layout-art-y:0px;--layout-art-scale:1.45;--layout-art-opacity:1}
+.cover-canvas[data-composition^="p-"] .cover-copy{left:90px!important;top:180px!important;width:820px!important;height:320px!important;text-align:left!important;z-index:4}
+.cover-canvas[data-composition^="p-"] .artwork-layer{top:610px!important;bottom:auto!important;height:560px!important;transform-origin:50% 50%!important}
+.cover-canvas[data-composition^="p-"] .cover-title{line-height:1.25!important;max-height:none!important}
+.cover-canvas[data-composition^="p-"] .cover-subtitle{max-width:100%!important;margin-top:22px!important;line-height:1.7!important}
+.cover-canvas[data-composition^="p-"] .cover-rule{margin:24px 0!important}
+.cover-canvas[data-composition^="p-"] .cover-author{margin-top:22px!important}
+.cover-canvas[data-composition^="p-"] .cover-bottomline{bottom:48px!important}
+.cover-canvas[data-composition="p-stage"] .cover-copy,.cover-canvas[data-composition="p-frame"] .cover-copy,.cover-canvas[data-composition="p-minimal"] .cover-copy{text-align:center!important}
+.cover-canvas[data-composition="p-stage"] .cover-rule,.cover-canvas[data-composition="p-frame"] .cover-rule,.cover-canvas[data-composition="p-minimal"] .cover-rule{margin:24px auto!important}
+.cover-canvas[data-composition="p-bottom"] .artwork-layer{top:180px!important;height:550px!important}
+.cover-canvas[data-composition="p-bottom"] .cover-copy{top:900px!important;height:300px!important}
+.cover-canvas[data-composition="p-band"]{--layout-art-scale:1.2}
+.cover-canvas[data-composition="p-band"] .artwork-layer{top:140px!important;height:460px!important}
+.cover-canvas[data-composition="p-band"] .cover-copy{top:710px!important;height:360px!important;padding:40px!important;background:var(--paper);border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);text-align:center!important}
+.cover-canvas[data-composition="p-frame"]:after{content:"";position:absolute;inset:44px;border:1px solid var(--accent);opacity:.5;pointer-events:none}
+.cover-canvas[data-composition="p-frame"] .cover-copy{left:125px!important;width:750px!important;top:200px!important}
+.cover-canvas[data-composition="p-frame"] .artwork-layer{top:650px!important;height:480px!important}
+.cover-canvas[data-composition="p-minimal"]{--layout-art-scale:.85}
+.cover-canvas[data-composition="p-minimal"] .cover-copy{top:250px!important}
+.cover-canvas[data-composition="p-minimal"] .artwork-layer{top:790px!important;height:330px!important}
+.cover-canvas[data-composition="p-split"] .cover-copy{top:170px!important}
+.cover-canvas[data-composition="p-split"] .artwork-layer{top:720px!important;height:420px!important}
+.cover-canvas[data-composition="p-split"]:after{content:"";position:absolute;left:90px;right:90px;top:590px;height:1px;background:var(--accent);opacity:.5}
+.cover-canvas[data-composition="p-hero"]{--layout-art-scale:1.8;--layout-art-opacity:.75}
+.cover-canvas[data-composition="p-hero"] .artwork-layer{top:170px!important;height:600px!important}
+.cover-canvas[data-composition="p-hero"] .cover-copy{top:950px!important;height:270px!important}

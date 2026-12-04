@@ -1152,6 +1152,15 @@ MOTIFS.push(
   })),
 );
 export const COMPOSITIONS = [
+{"id": "p-editorial", "name": "竖版杂志", "group": "上下", "hint": "左排标题与下方大主视觉"},
+{"id": "p-stage", "name": "中轴主视觉", "group": "居中", "hint": "居中标题与下半部视觉中心"},
+{"id": "p-bottom", "name": "上图下文", "group": "上下", "hint": "上方大图，下方标题与摘要"},
+{"id": "p-band", "name": "中央题签", "group": "居中", "hint": "主视觉上移，中央独立文字卡片"},
+{"id": "p-frame", "name": "细框书封", "group": "居中", "hint": "留边细框与居中的书封结构"},
+{"id": "p-minimal", "name": "轻盈留白", "group": "居中", "hint": "短标题、宽留白与小型视觉"},
+{"id": "p-split", "name": "上下分区", "group": "上下", "hint": "文字与主视觉分区，细线分隔"},
+{"id": "p-hero", "name": "沉浸海报", "group": "上下", "hint": "上方大主视觉与底部标题"},
+
 {id:"quietleft",name:"留白左排",group:"左右",hint:"窄幅文字与右侧小图"},
 {id:"quietcenter",name:"极简中轴",group:"居中",hint:"居中短标题与底部小图"},
 {id:"quiettop",name:"顶部题签",group:"上下",hint:"顶部横排标题与下方留白"},
@@ -1313,6 +1322,8 @@ export interface Design {
  textSizes: Record<string,number>;
  autoEyebrow:boolean;
   composition: CompositionId;
+  horizontalComposition?:CompositionId;
+  portraitComposition?:CompositionId;
   format: "wechat" | "portrait" | "square";
   splitBlend:number;
   fillMode: "theme" | "solid" | "linear" | "radial" | "mesh" | "split";

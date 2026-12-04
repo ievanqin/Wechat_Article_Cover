@@ -192,6 +192,8 @@ function readDraft(): Design {
             ];
           }),
       );
+    for(const key of ['horizontalComposition','portraitComposition'] as const)if(v[key]==='legacy'||COMPOSITIONS.some(c=>c.id===v[key]))d[key]=v[key];
+    if(d.format!=='wechat'&&!d.composition.startsWith('p-')){d.horizontalComposition=d.composition;d.composition=d.portraitComposition||'p-editorial';}
     return d;
   } catch {
     return INITIAL;
@@ -721,7 +723,7 @@ function App() {
                   排版方式<span>只调整文字与图形的位置</span>
                 </div>
                 <div className="composition-filters" aria-label="构图分类">
-                  {["全部", "左右", "上下", "居中"].map((g) => (
+                  {(d.format==="wechat"?["全部", "左右", "上下", "居中"]:["全部", "上下", "居中"]).map((g) => (
                     <button
                       key={g}
                       aria-pressed={layoutGroup === g}
@@ -733,14 +735,14 @@ function App() {
                 </div>
                 <div className="layout-grid live-layout-grid">
                   {COMPOSITIONS.filter(
-                    (c) => layoutGroup === "全部" || c.group === layoutGroup,
+                    (c) => (c.id.startsWith("p-")===(d.format!=="wechat"))&&(layoutGroup === "全部" || c.group === layoutGroup),
                   ).map((c) => (
                     <button
                       key={c.id}
                       aria-label={c.name}
                       aria-pressed={d.composition === c.id}
                       className={`layout-card ${d.composition === c.id ? "selected" : ""}`}
-                      onClick={() => update({ composition: c.id })}
+                      onClick={() => update({ composition: c.id,...(d.format==="wechat"?{horizontalComposition:c.id}:{portraitComposition:c.id}) })}
                     >
                       <LayoutPreview design={{ ...d, composition: c.id }} />
                       <span>
@@ -751,7 +753,7 @@ function App() {
                     </button>
                   ))}
                 </div>
-                <details className="legacy-layouts">
+                {d.format==="wechat"&&<details className="legacy-layouts">
                   <summary>经典模板排版 · 保留原版</summary>
                   <div className="layout-grid live-layout-grid">
                     {LAYOUTS.filter((l) => l.family === "classic").map((l) => (
@@ -769,7 +771,7 @@ function App() {
                       </button>
                     ))}
                   </div>
-                </details>
+                </details>}
                 <div className="quiet-note">
                   缩略图使用当前文案、颜色和元素实时绘制。切换主题会保留所选排版。
                 </div>
@@ -1382,7 +1384,7 @@ function App() {
           <div className="preview-top">
             <div>
               <h2>
-                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖图 · 小红书 / 公众号贴图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id||(id==="portrait"&&d.format==="square")} onClick={()=>{setCrop(false);update({format:id,composition:d.composition==='legacy'&&id!=='wechat'?'center':d.composition});}}>{name}</button>)}</div>
+                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖图 · 小红书 / 公众号贴图']] as const).map(([id,name])=><button key={id} aria-pressed={d.format===id||(id==="portrait"&&d.format==="square")} onClick={()=>{if(id===d.format)return;setCrop(false);setLayoutGroup('全部');update({format:id,composition:id==='wechat'?(d.horizontalComposition||'left'):(d.portraitComposition||'p-editorial'),...(d.format==='wechat'?{horizontalComposition:d.composition}:{portraitComposition:d.composition})});}}>{name}</button>)}</div>
             </div>
             <div className="history-actions">
               <button

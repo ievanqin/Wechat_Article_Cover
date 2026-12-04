@@ -48,9 +48,9 @@ export const CoverCanvas = forwardRef<
   }, [d, onOverflow]);
   useLayoutEffect(()=>{
     const root=rootRef.current;if(!root)return;
-    const centered=COMPOSITIONS.some(c=>c.id===d.composition&&c.group==="居中");
+    const centered=d.composition.startsWith("p-")||COMPOSITIONS.some(c=>c.id===d.composition&&c.group==="居中");
     root.querySelectorAll<HTMLElement>(".art-center-normalizer").forEach(node=>{
-      node.style.transform="none";
+      node.style.transform="none";node.style.transformOrigin="0 0";
       if(!centered)return;
       const layer=node.parentElement!;const width=layer.getBoundingClientRect().width;if(!width)return;
       const points:DOMPoint[]=[];
@@ -61,7 +61,17 @@ export const CoverCanvas = forwardRef<
       const scale=(d.layerTransforms[id]?.scale||100)/100;
       const parentScale=width/1000/scale;
       const target=box.left+box.width/2+(d.layerTransforms[id]?.x||0)*parentScale;
-      node.style.transform=`translateX(${(target-(left+right)/2)/(width/1000)}px)`;
+      if(d.composition.startsWith('p-')){
+        const top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y));
+        const rootScale=box.width/1000,manualScale=(d.layerTransforms[id]?.scale||100)/100,globalScale=d.artScale/100;
+        const maxWidth=(d.composition==='p-hero'?900:760)*rootScale*manualScale*globalScale;
+        const maxHeight=layer.offsetHeight*.85*rootScale*manualScale*globalScale;
+        const fit=Math.min(maxWidth/(right-left),maxHeight/Math.max(1,bottom-top));
+        const origin=node.getBoundingClientRect(),area=layer.getBoundingClientRect(),combined=width/1000;
+        const tx=(target-origin.left-fit*((left+right)/2-origin.left))/combined;
+        const ty=(area.top+area.height/2-origin.top-fit*((top+bottom)/2-origin.top))/combined;
+        node.style.transform=`translate(${tx}px,${ty}px) scale(${fit})`;
+      }else node.style.transform=`translateX(${(target-(left+right)/2)/(width/1000)}px)`;
     });
   },[d]);
   useLayoutEffect(()=>{
