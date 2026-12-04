@@ -585,14 +585,15 @@ function App() {
         </div>
       </header>
       <div className="workspace">
-        <aside className={`editor ${mobilePanel ? "mobile-visible" : ""}`}>
+        <aside className={`editor ${mobilePanel ? "mobile-visible" : ""} ${bodyMode?"body-editor "+(tab==="surface"?"body-background":"body-content"):""}`}>
           <div className="editor-heading">
             <span>创作工作台</span>
           </div>
           <nav className="editor-tabs" aria-label="编辑步骤">
-            {TABS.map((t) => (
+            {TABS.filter(t=>!bodyMode||t.id==="copy"||t.id==="surface").map((t) => (
               <button
                 key={t.id}
+                aria-label={bodyMode&&t.id==="copy"?"正文":t.name}
                 aria-pressed={tab === t.id}
                 onClick={() => {
                   setTab(t.id);
@@ -600,10 +601,11 @@ function App() {
                 }}
               >
                 <b>{t.icon}</b>
-                {t.name}
+                {bodyMode&&t.id==="copy"?"正文":t.name}
               </button>
             ))}
           </nav>
+          <div id="body-editor-host"/>
           <div className="panel-scroll" ref={panelRef}>
             <div className="panel-heading">
               <h1>{TABS.find((t) => t.id === tab)?.hint}</h1>
@@ -1013,6 +1015,23 @@ function App() {
                 {["linear","radial","mesh"].includes(d.fillMode)&&<><div className="section-label">一键渐变搭配<span>同时设置两种颜色</span></div><div className="composition-filters" aria-label="渐变配色分类">{["深色","浅色","山海","霓虹","暖色","书卷"].map(g=><button key={g} aria-pressed={gradientGroup===g} onClick={()=>setGradientGroup(g)}>{g}</button>)}</div><div className="gradient-preset-grid">{GRADIENT_PRESETS.filter(g=>g.group===gradientGroup).map(g=><button key={g.name} aria-label={g.name+"渐变"} aria-pressed={d.fillColor===g.start&&d.gradientColor===g.end} onClick={()=>update({fillColor:g.start,gradientColor:g.end,palette:["浅色","书卷"].includes(g.group)?"new-0":"new-12"})}><span style={{background:`linear-gradient(${d.gradientAngle}deg,${g.start},${g.end})`}}/><small>{g.name}</small></button>)}</div><div className="quiet-note">选一张配色卡即可同时应用两种颜色；下方可继续自定义。</div></>}
                 {d.fillMode==="split"&&<><div className="section-label">左右渐变拼色<span>两侧独立渐变 · 一键应用</span></div><div className="gradient-preset-grid">{[
 ["冰与火","#061d48","#59cced","#5c1029","#ffab59"],
+["深渊电蓝", "#020916", "#173a6d", "#11102c", "#4b3b88"],
+["墨夜赤铜", "#080f19", "#27384b", "#29120d", "#723d26"],
+["暗海紫曜", "#041a24", "#164552", "#21112f", "#543471"],
+["黑松鎏金", "#071811", "#284f35", "#231c0d", "#6c5425"],
+["冷钢酒渍", "#0c1621", "#33465c", "#2b0c20", "#74334f"],
+["玄青深玫", "#051d25", "#28535c", "#281024", "#62354f"],
+["冥王星尘", "#080b1b", "#303659", "#231130", "#674467"],
+["暗红孔雀", "#240c16", "#603341", "#071e24", "#275b63"],
+["暗夜海港", "#06111e", "#1b3a55", "#17112b", "#493562"],
+["铅灰琥珀", "#10171d", "#3d4b54", "#261809", "#6e4c20"],
+["深空松蓝", "#07151e", "#27455e", "#0b211f", "#31534b"],
+["曜紫焦糖", "#190e26", "#4e315d", "#27180f", "#68452b"],
+["冷翡翠黑金", "#051a1a", "#23534b", "#201b0c", "#62502c"],
+["午夜朱砂", "#050f21", "#253e63", "#2a1014", "#713c35"],
+["深莓靛海", "#240e28", "#58345c", "#071a2c", "#264d73"],
+["墨玉星紫", "#071b17", "#2c5044", "#1b112c", "#59446f"],
+
 ["极夜橙光", "#091227", "#344578", "#572313", "#ef9a41"],
 ["冰川石榴", "#123752", "#77afc4", "#42152e", "#b84c72"],
 ["墨蓝藤紫", "#0f203b", "#456e96", "#352544", "#9f76b7"],
@@ -1422,7 +1441,7 @@ function App() {
           <div className="preview-top">
             <div>
               <h2>
-                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖版图文封面']] as const).map(([id,name])=><button key={id} aria-pressed={!bodyMode&&(d.format===id||(id==="portrait"&&d.format==="square"))} onClick={()=>{setBodyMode(false);if(id===d.format)return;setCrop(false);setLayoutGroup('全部');update({...((d.formatSettings?.[id])||(id==='portrait'?portraitDefaults(d):formatSnapshot(INITIAL))),format:id,formatSettings:{...d.formatSettings,[d.format==='wechat'?'wechat':'portrait']:formatSnapshot(d)},composition:id==='wechat'?(d.horizontalComposition||'left'):(d.portraitComposition||'p-editorial'),...(d.format==='wechat'?{horizontalComposition:d.composition}:{portraitComposition:d.composition})});}}>{name}</button>)}<button aria-pressed={bodyMode} onClick={()=>setBodyMode(true)}>竖版正文</button></div>
+                让灵感，慢慢成形<span>实时预览</span></h2><div className="segmented format-tabs" aria-label="创作画幅">{([['wechat','公众号横图'],['portrait','竖版图文封面']] as const).map(([id,name])=><button key={id} aria-pressed={!bodyMode&&(d.format===id||(id==="portrait"&&d.format==="square"))} onClick={()=>{setBodyMode(false);if(id===d.format)return;setCrop(false);setLayoutGroup('全部');update({...((d.formatSettings?.[id])||(id==='portrait'?portraitDefaults(d):formatSnapshot(INITIAL))),format:id,formatSettings:{...d.formatSettings,[d.format==='wechat'?'wechat':'portrait']:formatSnapshot(d)},composition:id==='wechat'?(d.horizontalComposition||'left'):(d.portraitComposition||'p-editorial'),...(d.format==='wechat'?{horizontalComposition:d.composition}:{portraitComposition:d.composition})});}}>{name}</button>)}<button aria-pressed={bodyMode} onClick={()=>{setBodyMode(true);setTab("copy");}}>竖版正文</button></div>
             </div>
             <div className="history-actions">
               <button
@@ -1443,7 +1462,7 @@ function App() {
               </button>
             </div>
           </div>
-          {bodyMode&&<Suspense fallback={<p>正在打开正文工作台…</p>}><MarkdownStudio/></Suspense>}
+          {bodyMode&&<Suspense fallback={<p>正在打开正文工作台…</p>}><MarkdownStudio design={d}/></Suspense>}
           {!bodyMode&&hasOverflow && (
             <p className="overflow-notice" role="status">
               文案超出安全区域，请精简文字、减少换行或调小字号。
