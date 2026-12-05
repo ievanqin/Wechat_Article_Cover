@@ -1,13 +1,11 @@
 import { CoverCanvas } from './CoverCanvas';
 import type { Design } from './catalog';
-
-/** The right-hand crop shares the artwork and palette, with less copy. */
-export function SquareCover({design:d}:{design:Design}) {
- const visible=d.elements.filter(id=>!d.hiddenElements.includes(id));
- const selected=visible.includes(d.squareElement||'')?d.squareElement!:visible.find(id=>id.startsWith('scene:'))||visible[0];
+export function squareElement(d:Design){const visible=d.elements.filter(id=>!d.hiddenElements.includes(id));return visible.includes(d.squareElement||'')?d.squareElement!:visible.find(id=>id.startsWith('scene:'))||visible[0];}
+export function SquareCover({design:d,editable=false,onSelectLayer,onTransform}:{design:Design;editable?:boolean;onSelectLayer?:(id:string)=>void;onTransform?:(id:string,t:{x:number;y:number;scale:number})=>void}) {
+ const selected=squareElement(d);
  const square:Design={...d,format:'portrait',composition:'p-stage',title:d.squareTitle?.trim()||d.title,
- titleSize:Math.max(58,Math.min(82,d.titleSize*1.5)),subtitle:'',author:'',eyebrow:'',issue:'',quote:'',footerText:'',
- textSizes:{...d.textSizes,brand:22},elements:selected?[selected]:[],hiddenElements:[],layerTransforms:{},artScale:100,
+ titleSize:d.squareTitleSize??72,subtitle:d.squareSubtitle||'',author:'',eyebrow:'',issue:'',quote:'',footerText:'',
+ textSizes:{...d.textSizes,brand:32,subtitle:d.squareSubtitleSize??30},elements:selected?[selected]:[],hiddenElements:[],layerTransforms:d.squareTransforms||{},artScale:100,
  showGuides:false,showTemplateArt:false,ornament:false};
- return <CoverCanvas design={square} square preview/>;
+ return <CoverCanvas design={square} square preview editable={editable} onSelectLayer={onSelectLayer} onTransform={onTransform}/>;
 }

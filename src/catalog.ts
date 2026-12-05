@@ -1367,6 +1367,10 @@ export interface Design {
  wechatCoverMode?:"single"|"dual";
  squareTitle?:string;
  squareElement?:string;
+ squareSubtitle?:string;
+ squareTitleSize?:number;
+ squareSubtitleSize?:number;
+ squareTransforms?:Design["layerTransforms"];
  textSizes: Record<string,number>;
  titleLineHeight?:number;
  textGap?:number;
