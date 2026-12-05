@@ -214,7 +214,7 @@ const TABS = [
   { id: "copy", name: "文案", icon: "T", hint: "写下你的故事" },
   {
     id: "layout",
-    name: "构图",
+    name: "排版",
     icon: "▦",
     hint: "实时预览，独立排版",
   },
@@ -585,12 +585,12 @@ function App() {
         </div>
       </header>
       <div className="workspace">
-        <aside className={`editor ${mobilePanel ? "mobile-visible" : ""} ${bodyMode?"body-editor "+(tab==="surface"?"body-background":"body-content"):""}`}>
+        <aside className={`editor ${mobilePanel ? "mobile-visible" : ""} ${bodyMode?"body-editor "+((tab==="surface"||tab==="theme")?"body-background":"body-content"):""}`}>
           <div className="editor-heading">
             <span>创作工作台</span>
           </div>
           <nav className="editor-tabs" aria-label="编辑步骤">
-            {TABS.filter(t=>!bodyMode||t.id==="copy"||t.id==="surface").map((t) => (
+            {TABS.map((t) => (
               <button
                 key={t.id}
                 aria-label={bodyMode&&t.id==="copy"?"正文":t.name}
@@ -737,7 +737,7 @@ function App() {
                 <div className="section-label">
                   排版方式<span>只调整文字与图形的位置</span>
                 </div>
-                <div className="composition-filters" aria-label="构图分类">
+                <div className="composition-filters" aria-label="排版分类">
                   {(d.format==="wechat"?["全部", "左右", "上下", "居中"]:["全部", "上下", "居中"]).map((g) => (
                     <button
                       key={g}
@@ -1462,7 +1462,7 @@ function App() {
               </button>
             </div>
           </div>
-          {bodyMode&&<Suspense fallback={<p>正在打开正文工作台…</p>}><MarkdownStudio design={d}/></Suspense>}
+          {bodyMode&&<Suspense fallback={<p>正在打开正文工作台…</p>}><MarkdownStudio design={d} panel={tab} onChange={update}/></Suspense>}
           {!bodyMode&&hasOverflow && (
             <p className="overflow-notice" role="status">
               文案超出安全区域，请精简文字、减少换行或调小字号。
