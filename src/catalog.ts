@@ -1392,7 +1392,7 @@ export interface Design {
 
   footerText: string;
   articleTitle: string;
-  layerTransforms: Record<string, { x: number; y: number; scale: number }>;
+  layerTransforms: Record<string, { x: number; y: number; scale: number; opacity?: number }>;
   layerVersion: number;
   hiddenElements: string[];
   showThemeArtwork: boolean;

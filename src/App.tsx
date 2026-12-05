@@ -186,13 +186,14 @@ function readDraft(): Design {
               ),
           )
           .map(([id, t]) => {
-            const v = t as { x: number; y: number; scale: number };
+            const v = t as { x: number; y: number; scale: number; opacity?: number };
             return [
               id,
               {
                 x: Math.max(-2000, Math.min(2000, v.x)),
                 y: Math.max(-2000, Math.min(2000, v.y)),
                 scale: Math.max(10, Math.min(300, v.scale)),
+                opacity: Number.isFinite(v.opacity) ? Math.max(0, Math.min(100, v.opacity!)) : 100,
               },
             ];
           }),
@@ -1480,7 +1481,7 @@ function App() {
               </span>
               <span>{d.format==="portrait"?"小红书 / 公众号贴图 · 3:4":d.format==="square"?"公众号贴图 · 3:4":"公众号头图 · 2.35:1"}</span>
             </div>
-            <div className="element-move-toolbar"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
+            <div className="element-move-toolbar"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><label>透明度<input aria-label="选中元素透明度" type="range" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Number(e.target.value)}}})}/></label><input aria-label="元素透明度百分比" type="number" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Math.max(0,Math.min(100,Number(e.target.value)))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
             <div
               className="scaled-canvas"
               style={{ width: 1000 * scale, height: canvasHeight * scale }}
@@ -1499,7 +1500,7 @@ function App() {
                   onOverflow={setHasOverflow}
                   editable={moveElements&&!busy}
                   onSelectLayer={setSelectedElement}
-                  onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:t}})}
+                  onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:{...d.layerTransforms[id],...t}}})}
                 />
               </div>
               {crop && d.format==="wechat" && (

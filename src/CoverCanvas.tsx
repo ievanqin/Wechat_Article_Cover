@@ -87,7 +87,7 @@ export const CoverCanvas = forwardRef<
       const nodes=new Set<HTMLElement>();
       if(selectors[key])root.querySelectorAll<HTMLElement>(selectors[key]).forEach(n=>nodes.add(n));
       if(!nodes.size)root.querySelectorAll<HTMLElement>('.classic-canvas-scene *').forEach(n=>{if(n.textContent?.replace(/\s/g,'')===value.replace(/\s/g,'')&&!Array.from(n.children).some(c=>c.textContent?.replace(/\s/g,'')===value.replace(/\s/g,'')))nodes.add(n);});
-      for(const node of nodes){node.dataset.textLayer='text:'+key;const t=d.layerTransforms['text:'+key]||{x:0,y:0,scale:100};node.style.translate=`${t.x}px ${t.y}px`;node.style.scale=String(t.scale/100);node.style.touchAction='none';}
+      for(const node of nodes){node.dataset.textLayer='text:'+key;const t=d.layerTransforms['text:'+key]||{x:0,y:0,scale:100};node.style.translate=`${t.x}px ${t.y}px`;node.style.scale=String(t.scale/100);node.style.opacity=String((d.layerTransforms['text:'+key]?.opacity??100)/100);node.style.touchAction='none';}
     }
   },[d,editable]);
   useLayoutEffect(()=>{const root=rootRef.current;if(!root)return;for(const [selector,key,fallback] of [['.cover-eyebrow','eyebrow',d.format==='wechat'?9:18],['.cover-bottomline span:last-child','footerText',d.format==='wechat'?8:14],['.cover-topline span:last-child','issue',d.format==='wechat'?10:14]] as const){const node=root.querySelector<HTMLElement>(selector);if(!node)continue;let size=d.textSizes[key]||fallback;node.style.setProperty('font-size',size+'px','important');while(size>10&&node.scrollWidth>node.clientWidth+1){size-=1;node.style.setProperty('font-size',size+'px','important');}}},[d]);
@@ -217,6 +217,7 @@ export const CoverCanvas = forwardRef<
                 style={{
                   transform: `translate(${d.layerTransforms[id]?.x || 0}px,${d.layerTransforms[id]?.y || 0}px) scale(${(d.layerTransforms[id]?.scale || 100) / 100})`,
                   transformOrigin: "80% 50%",
+                  opacity: (d.layerTransforms[id]?.opacity??100)/100,
                 }}
               >
                 <div className="art-center-normalizer">
