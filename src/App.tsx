@@ -177,6 +177,8 @@ function readDraft(): Design {
     if(typeof v.squareSubtitle==="string")d.squareSubtitle=v.squareSubtitle.slice(0,160);
     for(const key of ["squareTitleSize","squareSubtitleSize"] as const)if(Number.isFinite(v[key]))d[key]=Math.max(key==="squareTitleSize"?24:16,Math.min(key==="squareTitleSize"?120:60,v[key]));
     if(v.squareTransforms&&typeof v.squareTransforms==="object")d.squareTransforms=Object.fromEntries(Object.entries(v.squareTransforms).filter(([,t])=>t&&typeof t==="object"&&["x","y","scale"].every(k=>Number.isFinite((t as Record<string,number>)[k]))).map(([id,t])=>{const n=t as {x:number;y:number;scale:number;opacity?:number};return [id,{x:Math.max(-800,Math.min(800,n.x)),y:Math.max(-800,Math.min(800,n.y)),scale:Math.max(10,Math.min(300,n.scale)),opacity:Number.isFinite(n.opacity)?Math.max(0,Math.min(100,n.opacity!)):100}]}));
+    if(typeof v.squareLayout==="string")d.squareLayout=v.squareLayout;
+    if(Array.isArray(v.squareElements))d.squareElements=[...new Set(v.squareElements.filter((id:unknown)=>typeof id==="string"&&MOTIFS.some(m=>m.id===id)))] as string[];
     if(typeof v.squareElement==="string")d.squareElement=v.squareElement;
     if(typeof v.squareTitle==="string")d.squareTitle=v.squareTitle.slice(0,160);
     if(["wechat","portrait","square"].includes(v.format))d.format=v.format==="square"?"portrait":v.format;
@@ -611,7 +613,7 @@ function App() {
             <span>创作工作台</span>
           </div>
           {dualCover&&!bodyMode&&<div className="dual-edit-target"><button aria-pressed={!squareEditing} onClick={()=>{setDualView("horizontal");setSquareTarget(false);}}>编辑横图</button><button aria-pressed={squareEditing} onClick={()=>{setDualView("square");setSquareTarget(true);}}>编辑方图</button></div>}
-          {squareEditing&&!bodyMode&&<SquareControls design={d} onChange={update} selected={squareSelected} onSelect={setSquareSelected}/>}
+          
           <nav className="editor-tabs" aria-label="编辑步骤">
             {TABS.map((t) => (
               <button
@@ -630,7 +632,9 @@ function App() {
           </nav>
           <div id="body-editor-host"/>
           <div className="panel-scroll" ref={panelRef}>
-            <div className="panel-heading">
+            {squareEditing&&!bodyMode&&["copy","layout","elements"].includes(tab)&&<SquareControls design={d} onChange={update} selected={squareSelected} onSelect={setSquareSelected} panel={tab}/>}
+            {squareEditing&&!bodyMode&&["theme","surface"].includes(tab)&&<p className="square-shared-note">主题与背景同步应用到横图和方图；方图排版、文字和自选元素会保留。</p>}
+            <div className="panel-heading" hidden={squareEditing&&!bodyMode}>
               <h1>{TABS.find((t) => t.id === tab)?.hint}</h1>
               <p>
                 {tab === "copy"
@@ -642,7 +646,7 @@ function App() {
                       : "用一个小小的意象，让画面更有故事。"}
               </p>
             </div>
-            {tab === "copy" && (
+            {tab === "copy" && !squareEditing && (
               <>
                 <div className="section-label">
                   文字内容<span>支持手动换行</span>
@@ -754,7 +758,7 @@ function App() {
                 </div>
               </>
             )}
-            {tab === "layout" && (
+            {tab === "layout" && !squareEditing && (
               <>
                 <div className="section-label">
                   排版方式<span>只调整文字与图形的位置</span>
@@ -1351,7 +1355,7 @@ function App() {
                 </details>
               </>
             )}
-            {tab === "elements" && (
+            {tab === "elements" && !squareEditing && (
               <>
                 <label className="search-field">
                   <span>⌕</span>
@@ -1491,15 +1495,15 @@ function App() {
             </p>
           )}
           <div className="canvas-stage" ref={stageRef}>
-            {d.format==="wechat"&&<section className="dual-cover-settings"><div className="wechat-modes" aria-label="公众号封面模式"><button aria-pressed={!dualCover} onClick={()=>{update({wechatCoverMode:"single"});setDualView("both");}}>标准横图</button><button aria-pressed={dualCover} onClick={()=>{update({wechatCoverMode:"dual"});setCrop(false);}}>横图＋方图</button></div>{dualCover&&<><div className="dual-view-tabs" aria-label="画布查看方式">{([['both','完整拼图'],['horizontal','放大横图'],['square','放大方图']] as const).map(([id,name])=><button key={id} aria-pressed={dualView===id} onClick={()=>{setDualView(id);if(id!=="both")setSquareTarget(id==="square");}}>{name}</button>)}</div><p className="quiet-note">中间留出 80 px 分隔带，裁剪时避开即可。点击“放大方图”编辑文字、徽章与图案；导出始终包含完整双封面。</p></>}</section>}
+            <div className="canvas-topbar">{d.format==="wechat"&&<label className="cover-mode-select"><span>封面</span><select aria-label="公众号封面模式" value={dualCover?'dual':'single'} onChange={e=>{update({wechatCoverMode:e.target.value as 'single'|'dual'});setCrop(false);setDualView('both');setSquareTarget(false);}}><option value="single">标准横图</option><option value="dual">横图＋方图</option></select></label>}{dualCover&&<div className="dual-view-tabs" aria-label="画布查看方式">{([['both','完整拼图'],['horizontal','横图'],['square','方图']] as const).map(([id,name])=><button key={id} aria-pressed={dualView===id} onClick={()=>{setDualView(id);if(id!=="both")setSquareTarget(id==="square");}}>{name}</button>)}</div>}<span className="canvas-top-hint">{dualCover?'横封面裁左侧 · 方封面裁右侧 · 避开分隔带':'实时画布'}</span></div>
             <div className="canvas-meta">
               <span>
-                {COMPOSITIONS.find((c) => c.id === d.composition)?.name ||
+                {squareEditing?"方图专属排版":COMPOSITIONS.find((c) => c.id === d.composition)?.name ||
                   activeLayout.name}
               </span>
               <span>{d.format==="portrait"?"小红书 / 公众号贴图 · 3:4":d.format==="square"?"公众号贴图 · 3:4":dualCover?"左侧横图＋右侧方图":"公众号头图 · 2.35:1"}</span>
             </div>
-            <div className="element-move-toolbar" hidden={squareEditing}><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><label>透明度<input aria-label="选中元素透明度" type="range" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Number(e.target.value)}}})}/></label><input aria-label="元素透明度百分比" type="number" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Math.max(0,Math.min(100,Number(e.target.value)))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
+
             <div
               className="scaled-canvas"
               style={{ width: viewWidth * scale, height: canvasHeight * scale,overflow:"hidden" }}
@@ -1518,17 +1522,19 @@ function App() {
                   design={d}
                   onOverflow={setHasOverflow}
                   editable={moveElements&&!busy}
-                  onSelectLayer={setSelectedElement}
+                  onSelectLayer={id=>{setSelectedElement(id);setSquareTarget(false);}}
                   onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:{...d.layerTransforms[id],...t}}})}
                 />
                 {dualCover&&<div className="dual-separator" aria-label="裁剪分隔带"/>}
-                {dualCover&&<div className="dual-square-panel"><div style={{transform:"scale(.426)",transformOrigin:"top left",width:1000,height:1000}}><SquareCover design={d} editable={moveElements&&!busy} onSelectLayer={id=>{setSquareSelected(id);setSquareTarget(true);}} onTransform={(id,t)=>update({squareTransforms:{...d.squareTransforms,[id]:{...d.squareTransforms?.[id],...t}}})}/></div></div>}
+                {dualCover&&<div className="dual-square-panel"><div style={{transform:"scale(.426)",transformOrigin:"top left",width:1000,height:1000}}><SquareCover design={d} editable={moveElements&&!busy} onSelectLayer={id=>{setSquareSelected(id);setSquareTarget(true);setTab("copy");}} onTransform={(id,t)=>update({squareTransforms:{...d.squareTransforms,[id]:{...d.squareTransforms?.[id],...t}}})}/></div></div>}
                 </div>
               </div>
               {crop && d.format==="wechat" && !dualCover && (
                 <div className="square-crop" aria-label="方图裁切区域" />
               )}
             </div>
+            <div className="element-move-toolbar" hidden={squareEditing}><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><label>透明度<input aria-label="选中元素透明度" type="range" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Number(e.target.value)}}})}/></label><input aria-label="元素透明度百分比" type="number" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Math.max(0,Math.min(100,Number(e.target.value)))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
+            {squareEditing&&<div className="square-canvas-actions"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label><button onClick={()=>update({squareTransforms:{}})}>方图全部复位</button><span>大小、透明度与位置在左侧调整</span></div>}
             <div className="canvas-toolbar">
               <span>
                 {Math.round(scale * 100)}%<i />
@@ -1556,13 +1562,13 @@ function App() {
             <WeChatPreview design={d} onChange={update} />
             <section className="layer-panel">
               <header>
-                <h3>当前主题与图层</h3>
+                <h3>{squareEditing?"方图编辑":"当前主题与图层"}</h3>
                 <button onClick={() => setShowLayers(!showLayers)}>
                   {showLayers ? "收起面板" : "展开面板"}
                 </button>
               </header>
               {showLayers && (
-                <LayerPanel design={d} onChange={update} onAdd={openElements} />
+                <>{squareEditing?<div className="square-layer-summary"><p>方图元素独立管理；选择文字或图案后，可在左侧调整大小、位置和透明度。</p><button onClick={()=>setTab("elements")}>管理方图元素</button><button onClick={()=>setTab("copy")}>调整文字与位置</button></div>:<LayerPanel design={d} onChange={update} onAdd={openElements} />}</>
               )}
             </section>
           </div>

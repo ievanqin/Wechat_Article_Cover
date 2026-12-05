@@ -64,11 +64,11 @@ export const CoverCanvas = forwardRef<
       const box=root.getBoundingClientRect();const id=layer.dataset.layerId||"";
       const scale=(d.layerTransforms[id]?.scale||100)/100;
       const parentScale=width/1000/scale;
-      const target=box.left+box.width/2+(d.layerTransforms[id]?.x||0)*parentScale;
+      const target=(square&&d.squareLayout==="split"?box.left+box.width*.74:square?layer.getBoundingClientRect().left+layer.getBoundingClientRect().width/2:box.left+box.width/2)+(d.layerTransforms[id]?.x||0)*parentScale;
       if(d.composition.startsWith('p-')){
         const top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y));
         const rootScale=box.width/1000,manualScale=(d.layerTransforms[id]?.scale||100)/100,globalScale=d.artScale/100;
-        const maxWidth=(d.composition==='p-hero'?900:760)*rootScale*manualScale*globalScale;
+        const maxWidth=(square?(d.squareLayout==="split"?420:layer.offsetWidth*.85):d.composition==='p-hero'?900:760)*rootScale*manualScale*globalScale;
         const maxHeight=layer.offsetHeight*.85*rootScale*manualScale*globalScale;
         const fit=Math.min(maxWidth/(right-left),maxHeight/Math.max(1,bottom-top));
         const origin=node.getBoundingClientRect(),area=layer.getBoundingClientRect(),combined=width/1000;
@@ -111,6 +111,7 @@ export const CoverCanvas = forwardRef<
       onPointerCancel={()=>{const r=textDrag.current;if(r)r.node.style.translate=`${r.x}px ${r.y}px`;textDrag.current=null;}}
       data-format={d.format||"wechat"}
       data-composition={d.composition}
+      data-square-layout={square?(d.squareLayout||"stage"):undefined}
       data-fill-mode={d.fillMode}
       data-editable={editable}
       data-background-visible={d.showBackground}

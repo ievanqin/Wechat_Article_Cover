@@ -1366,6 +1366,8 @@ export const WATERMARKS = [
 export interface Design {
  wechatCoverMode?:"single"|"dual";
  squareTitle?:string;
+ squareLayout?:string;
+ squareElements?:string[];
  squareElement?:string;
  squareSubtitle?:string;
  squareTitleSize?:number;
