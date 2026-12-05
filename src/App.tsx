@@ -1455,7 +1455,8 @@ function App() {
             <button
               className="text-button"
               onClick={() => {
-                update(INITIAL);
+                setHistory(h=>({past:[...h.past,h.present].slice(-60),present:structuredClone(INITIAL),future:[]}));
+                setSquareTarget(false);setDualView("both");setSelectedElement("");setSquareSelected("text:title");setBodyMode(false);setTab("copy");
                 setMessage("已恢复初始设计，可撤销。");
               }}
             >
