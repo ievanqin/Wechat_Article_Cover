@@ -90,7 +90,8 @@ export const CoverCanvas = forwardRef<
       for(const node of nodes){node.dataset.textLayer='text:'+key;const t=d.layerTransforms['text:'+key]||{x:0,y:0,scale:100};node.style.translate=`${t.x}px ${t.y}px`;node.style.scale=String(t.scale/100);node.style.touchAction='none';}
     }
   },[d,editable]);
-  useLayoutEffect(()=>{const root=rootRef.current;if(!root)return;for(const selector of ['.cover-eyebrow','.cover-bottomline span:last-child','.cover-topline span:last-child']){const node=root.querySelector<HTMLElement>(selector);if(!node)continue;node.style.fontSize='';let size=parseFloat(getComputedStyle(node).fontSize);while(size>10&&node.scrollWidth>node.clientWidth+1){size-=1;node.style.setProperty('font-size',size+'px','important');}}},[d]);
+  useLayoutEffect(()=>{const root=rootRef.current;if(!root)return;for(const [selector,key,fallback] of [['.cover-eyebrow','eyebrow',d.format==='wechat'?9:18],['.cover-bottomline span:last-child','footerText',d.format==='wechat'?8:14],['.cover-topline span:last-child','issue',d.format==='wechat'?10:14]] as const){const node=root.querySelector<HTMLElement>(selector);if(!node)continue;let size=d.textSizes[key]||fallback;node.style.setProperty('font-size',size+'px','important');while(size>10&&node.scrollWidth>node.clientWidth+1){size-=1;node.style.setProperty('font-size',size+'px','important');}}},[d]);
+
   const textDrag=useRef<{node:HTMLElement;id:string;x:number;y:number;scale:number;cx:number;cy:number;ratio:number}|null>(null);
   const p = PALETTES.find((p) => p.id === d.palette) || PALETTES[0];
   const layout = LAYOUTS.find((l) => l.id === d.layout) || LAYOUTS[0];

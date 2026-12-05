@@ -1368,6 +1368,8 @@ export interface Design {
  titleLineHeight?:number;
  textGap?:number;
  autoEyebrow:boolean;
+ englishTypeVersion?:number;
+ translationInteractionVersion?:number;
   composition: CompositionId;
   horizontalComposition?:CompositionId;
   portraitComposition?:CompositionId;
@@ -1428,7 +1430,7 @@ export interface Design {
   font: FontId;
 }
 export const INITIAL: Design = {
- textSizes:{},autoEyebrow:true,
+ textSizes:{},autoEyebrow:true,englishTypeVersion:2,translationInteractionVersion:2,
  showBackground:true,
   composition: "legacy",
   format:"wechat",splitBlend:40,

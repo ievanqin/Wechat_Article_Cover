@@ -32,7 +32,7 @@ function readDraft(): Design {
     const data = JSON.parse(localStorage.getItem(STORAGE) || "null");
     const v = data?.version === 2 ? data.design : null;
     if (!v || typeof v !== "object") return INITIAL;
-    const d = { ...INITIAL };
+    const d = { ...INITIAL,textSizes:{...INITIAL.textSizes},layerTransforms:{...INITIAL.layerTransforms} };
     if(typeof v.autoEyebrow==="boolean")d.autoEyebrow=v.autoEyebrow;
     if(Number.isFinite(v.titleLineHeight))d.titleLineHeight=Math.max(1,Math.min(1.8,v.titleLineHeight));
     if(Number.isFinite(v.textGap))d.textGap=Math.max(0,Math.min(48,v.textGap));
@@ -204,13 +204,15 @@ function readDraft(): Design {
         d.formatSettings[mode]={...formatSnapshot(d),titleLineHeight:Number.isFinite(saved.titleLineHeight)?Math.max(1,Math.min(1.8,saved.titleLineHeight)):undefined,textGap:Number.isFinite(saved.textGap)?Math.max(0,Math.min(48,saved.textGap)):undefined,titleSize:Number.isFinite(saved.titleSize)?Math.max(18,Math.min(96,saved.titleSize)):d.titleSize,textSizes:Object.fromEntries(Object.entries(saved.textSizes||{}).filter(([,n])=>typeof n==='number'&&n>=6&&n<=96)) as Record<string,number>,font:FONT_SETS.some(f=>f.id===saved.font)?saved.font:d.font,artScale:Number.isFinite(saved.artScale)?Math.max(40,Math.min(160,saved.artScale)):d.artScale,layerTransforms:Object.fromEntries(Object.entries(saved.layerTransforms||{}).filter(([,t])=>t&&typeof t==='object'&&['x','y','scale'].every(k=>Number.isFinite((t as Record<string,number>)[k])))) as Design['layerTransforms']};
       }
     }else if(d.format!=='wechat'){const old=formatSnapshot(d);const next={...portraitDefaults(d),layerTransforms:old.layerTransforms};Object.assign(d,next);d.formatSettings={wechat:old,portrait:next};}
+    if(v.translationInteractionVersion!==2)d.autoEyebrow=true;d.translationInteractionVersion=2;
+    if(v.englishTypeVersion!==2){if(d.format!=='wechat'&&(d.textSizes.eyebrow||0)<=14)d.textSizes.eyebrow=18;const portrait=d.formatSettings?.portrait;if(portrait&&(portrait.textSizes.eyebrow||0)<=14)portrait.textSizes.eyebrow=18;}d.englishTypeVersion=2;
     return d;
   } catch {
     return INITIAL;
   }
 }
 function formatSnapshot(d:Design){return {titleLineHeight:d.titleLineHeight,textGap:d.textGap,titleSize:d.titleSize,textSizes:{...d.textSizes},font:d.font,artScale:d.artScale,layerTransforms:{...d.layerTransforms}};}
-function portraitDefaults(d:Design){return {...formatSnapshot(d),titleSize:Math.min(96,Math.round(d.titleSize*1.3)),textSizes:{...d.textSizes,subtitle:Math.max(20,d.textSizes.subtitle||0),eyebrow:Math.max(14,d.textSizes.eyebrow||0),author:Math.max(17,d.textSizes.author||0),issue:Math.max(14,d.textSizes.issue||0),brand:Math.max(20,d.textSizes.brand||0),footerText:Math.max(14,d.textSizes.footerText||0),quote:Math.max(23,d.textSizes.quote||0)},layerTransforms:{}};}
+function portraitDefaults(d:Design){return {...formatSnapshot(d),titleSize:Math.min(96,Math.round(d.titleSize*1.3)),textSizes:{...d.textSizes,subtitle:Math.max(20,d.textSizes.subtitle||0),eyebrow:Math.max(18,d.textSizes.eyebrow||0),author:Math.max(17,d.textSizes.author||0),issue:Math.max(14,d.textSizes.issue||0),brand:Math.max(20,d.textSizes.brand||0),footerText:Math.max(14,d.textSizes.footerText||0),quote:Math.max(23,d.textSizes.quote||0)},layerTransforms:{}};}
 const TABS = [
   { id: "copy", name: "文案", icon: "T", hint: "写下你的故事" },
   {
@@ -523,13 +525,13 @@ function App() {
           rows={key === "title" ? 3 : 2}
           maxLength={key === "title" ? 80 : 160}
           value={d[key]}
-          onChange={(e) => update({ [key]: e.target.value,...(key==="eyebrow"?{autoEyebrow:false}:{}) })}
+          onChange={(e) => update({ [key]: e.target.value })}
         />
       ) : (
         <input
           maxLength={160}
           value={d[key]}
-          onChange={(e) => update({ [key]: e.target.value,...(key==="eyebrow"?{autoEyebrow:false}:{}) })}
+          onChange={(e) => update({ [key]: e.target.value })}
         />
       )}
     </label>
@@ -631,10 +633,9 @@ function App() {
                 {field("subtitle", "副标题", true)}
                 {d.family === "classic" &&
                   field("quote", "原版引言 / 金句", true)}
-                <div className="two-fields">
-                  {field("eyebrow", "眉题 / 英文")}
-                  {field("issue", "期刊 / 编号")}
-                </div>
+                {field("eyebrow", "眉题 / 英文")}
+                <button className="retry-translation" onClick={()=>{update({autoEyebrow:true});setTranslationRequest(n=>n+1);}}>立即翻译</button>
+                {field("issue", "期刊 / 编号")}
                 {field("author", "作者 / 底部署名")}
                 {field("footerText", "右下角角标（留空可隐藏）")}
                 <div className="section-label">字体与节奏</div>
@@ -652,7 +653,7 @@ function App() {
                     </button>
                   ))}
                 </div>
-                <button className="retry-translation" onClick={()=>{update({autoEyebrow:true});setTranslationRequest(n=>n+1);}}>重新翻译主标题</button><label className="ornament-toggle"><input type="checkbox" checked={d.autoEyebrow} onChange={e=>update({autoEyebrow:e.target.checked})}/>主标题自动翻译为大写英文</label><p className="quiet-note">{translationStatus} · 自动翻译会将主标题发送至 MyMemory；手动编辑眉题会暂停同步。</p>
+                <label className="ornament-toggle"><input type="checkbox" checked={d.autoEyebrow} onChange={e=>update({autoEyebrow:e.target.checked})}/>主标题自动翻译为大写英文</label><p className="quiet-note">{translationStatus} · 自动翻译会将主标题发送至 MyMemory；自动开启时，修改中文会更新英文；也可随时点击“立即翻译”。</p>
 
                 <label className="field"><span>标题行距 <small>{(d.titleLineHeight??1.25).toFixed(2)}</small></span><input aria-label="标题行距" type="range" min="1" max="1.8" step=".05" value={d.titleLineHeight??1.25} onChange={e=>update({titleLineHeight:Number(e.target.value)})}/></label><label className="field"><span>段落间距 <small>{d.textGap??22}px</small></span><input aria-label="段落间距" type="range" min="0" max="48" value={d.textGap??22} onChange={e=>update({textGap:Number(e.target.value)})}/></label><p className="quiet-note">字体为系统组合，实际字形随设备字体变化；调整行距与段落间距不会改变标题字距。</p>
                 {range("tracking", "标题字距", -2, 12, "px")}
