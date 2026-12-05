@@ -15,8 +15,8 @@ import { MotifArt } from "./Artwork";
 
 export const CoverCanvas = forwardRef<
   HTMLDivElement,
-  { design: Design; preview?: boolean; onOverflow?: (value: boolean) => void; editable?:boolean; onSelectLayer?:(id:string)=>void; onTransform?:(id:string,t:{x:number;y:number;scale:number})=>void }
->(function CoverCanvas({ design: d, preview = false, onOverflow,editable=false,onSelectLayer,onTransform }, ref) {
+  { design: Design; preview?: boolean; square?:boolean; onOverflow?: (value: boolean) => void; editable?:boolean; onSelectLayer?:(id:string)=>void; onTransform?:(id:string,t:{x:number;y:number;scale:number})=>void }
+>(function CoverCanvas({ design: d, preview = false, square=false, onOverflow,editable=false,onSelectLayer,onTransform }, ref) {
   const copyRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const drag=useRef<{id:string;clientX:number;clientY:number;x:number;y:number;scale:number;ratio:number;resize:boolean;node:HTMLDivElement;value:{x:number;y:number;scale:number}}|null>(null);
@@ -117,7 +117,7 @@ export const CoverCanvas = forwardRef<
       data-decoration-visible={d.showTemplateArt && d.ornament}
       ref={node=>{rootRef.current=node;if(typeof ref==="function")ref(node);else if(ref)ref.current=node;}}
       id={preview ? undefined : "wechat-cover-canvas"}
-      className={`cover-canvas family-${family} composition-${variant} font-${d.font} visual-${d.visualMode} brand-${d.brandPosition} pattern-${bg.pattern} texture-${bg.family}`}
+      className={`cover-canvas ${square?"square-cover":""} family-${family} composition-${variant} font-${d.font} visual-${d.visualMode} brand-${d.brandPosition} pattern-${bg.pattern} texture-${bg.family}`}
       style={
         {
           ...Object.fromEntries(Object.entries(d.textSizes).map(([k,v])=>["--text-"+k,v+"px"])),
@@ -129,7 +129,7 @@ export const CoverCanvas = forwardRef<
           "--tracking": `${d.tracking}px`,
           "--art-opacity": d.artOpacity / 100,
           "--art-scale": d.artScale / 100,
-          height:d.format==="portrait"?4000/3:d.format==="square"?4000/3:426,
+          height:square?1000:d.format==="portrait"?4000/3:d.format==="square"?4000/3:426,
           backgroundColor: p.bg,
           background: fill || p.bg,
           color: p.ink,

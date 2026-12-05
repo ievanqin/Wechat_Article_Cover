@@ -1,3 +1,4 @@
+import {SquareCover} from "./SquareCover";
 import { useState, useRef, useEffect } from "react";
 import { CoverCanvas } from "./CoverCanvas";
 import type { Design } from "./catalog";
@@ -28,6 +29,7 @@ export function WeChatPreview({
       <CoverCanvas design={d} preview />
     </div>
   );
+  const squareCover=d.wechatCoverMode==="dual"?<div className="wechat-dual-square"><SquareCover design={d}/></div>:cover;
   if(d.format&&d.format!=="wechat")return <section className="wechat-preview"><h3>{d.format==="portrait"?"小红书 / 公众号贴图预览":"公众号贴图预览"}</h3><div style={{width:300,height:400,overflow:"hidden",position:"relative",borderRadius:12}}><div style={{transform:"scale(.3)",transformOrigin:"top left",width:1000}}><CoverCanvas design={d} preview/></div></div><p className="quiet-note">完整画幅预览；平台可能按实际发布入口裁切。</p></section>;
   return (
     <section className="wechat-preview">
@@ -90,18 +92,18 @@ export function WeChatPreview({
             </div>
             <div className="wechat-secondary">
               <span>本期延伸阅读：从一本书，读懂一个世界</span>
-              <div className="wechat-square">{cover}</div>
+              <div className="wechat-square">{squareCover}</div>
             </div>
             <div className="wechat-secondary">
               <span>编辑手记：那些值得再次翻开的书页</span>
-              <div className="wechat-square">{cover}</div>
+              <div className="wechat-square">{squareCover}</div>
             </div>
           </div>
         ) : (
           <div className="wechat-message">
             <div className="wechat-secondary">
               <span>{title}</span>
-              <div className="wechat-square">{cover}</div>
+              <div className="wechat-square">{squareCover}</div>
             </div>
           </div>
         )}
@@ -109,7 +111,7 @@ export function WeChatPreview({
           {mode === "multi"
             ? "首条标题叠图，下方模拟次条方形封面"
             : mode === "square"
-              ? "中心方图裁切 · 检查文字与主体是否完整"
+              ? d.wechatCoverMode==="dual"?"右侧方形封面 · 上传后将方图裁剪框移至最右侧":"中心方图裁切 · 检查文字与主体是否完整"
               : "单图文 · 标题置于封面下方"}
         </footer>
       </div>

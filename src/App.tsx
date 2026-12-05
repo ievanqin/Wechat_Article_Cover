@@ -1,3 +1,4 @@
+import {SquareCover} from "./SquareCover";
 import {translateTitle} from "./translateTitle";
 import {lazy,Suspense} from "react";
 const MarkdownStudio=lazy(()=>import("./MarkdownStudio").then(m=>({default:m.MarkdownStudio})));
@@ -171,6 +172,9 @@ function readDraft(): Design {
       } else if (d.visualMode !== "line")
         d.elements = [...new Set(["scene:" + d.family, ...d.elements])];
     }
+    if(v.wechatCoverMode==="dual"||v.wechatCoverMode==="single")d.wechatCoverMode=v.wechatCoverMode;
+    if(typeof v.squareElement==="string")d.squareElement=v.squareElement;
+    if(typeof v.squareTitle==="string")d.squareTitle=v.squareTitle.slice(0,160);
     if(["wechat","portrait","square"].includes(v.format))d.format=v.format==="square"?"portrait":v.format;
     if(Number.isFinite(v.splitBlend))d.splitBlend=Math.max(0,Math.min(100,v.splitBlend));
     if (v.layerTransforms && typeof v.layerTransforms === "object")
@@ -301,6 +305,8 @@ function App() {
   const [message, setMessage] = useState("");
   const [mobilePanel, setMobilePanel] = useState(false);
   const [scale, setScale] = useState(0.7);
+  const dualCover=d.format==="wechat"&&d.wechatCoverMode==="dual";
+  const canvasWidth=dualCover?1426:1000;
   const canvasHeight=d.format==="portrait"?4000/3:d.format==="square"?4000/3:426;
   const [bodyMode,setBodyMode]=useState(false);
   const [crop, setCrop] = useState(false);
@@ -382,11 +388,11 @@ function App() {
     const node = stageRef.current;
     if (!node) return;
     const ro = new ResizeObserver(() =>
-      setScale(Math.min(1, (node.clientWidth - 48) / 1000,780/canvasHeight)),
+      setScale(Math.min(1, (node.clientWidth - 48) / canvasWidth,780/canvasHeight)),
     );
     ro.observe(node);
     return () => ro.disconnect();
-  }, [canvasHeight]);
+  }, [canvasHeight,canvasWidth]);
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
@@ -449,7 +455,7 @@ function App() {
       const { domToPng } = await import("modern-screenshot");
       await document.fonts.ready;
       const url = await domToPng(canvasRef.current, {
-        width: 1000,
+        width: canvasWidth,
         height: canvasHeight,
         scale: d.format==="wechat"?2:1.08,
         backgroundColor: palette.bg,
@@ -460,7 +466,7 @@ function App() {
           ),
       });
       const a = document.createElement("a");
-      a.download = `${d.title.replace(/[\\/:*?"<>|\n]/g, "_").slice(0, 60) || "我的封面"}_${d.format==="wechat"?"2000x852":d.format==="portrait"?"1080x1440":"1080x1440"}.png`;
+      a.download = `${d.title.replace(/[\\/:*?"<>|\n]/g, "_").slice(0, 60) || "我的封面"}_${d.format==="wechat"?(dualCover?"2852x852_横方双封面":"2000x852"):d.format==="portrait"?"1080x1440":"1080x1440"}.png`;
       a.href = url;
       a.click();
       setMessage("图片已导出");
@@ -1474,43 +1480,46 @@ function App() {
             </p>
           )}
           <div className="canvas-stage" ref={stageRef}>
+            {d.format==="wechat"&&<section className="dual-cover-settings"><div className="wechat-modes" aria-label="公众号封面模式"><button aria-pressed={!dualCover} onClick={()=>update({wechatCoverMode:"single"})}>标准横图</button><button aria-pressed={dualCover} onClick={()=>{update({wechatCoverMode:"dual"});setCrop(false);}}>横图＋方图</button></div>{dualCover&&<><label className="field"><span>方图标题（留空跟随主标题）</span><input value={d.squareTitle||""} maxLength={160} placeholder="可精简为几个关键词" onChange={e=>update({squareTitle:e.target.value})}/></label><label className="field"><span>方图主图案</span><select value={d.squareElement||""} onChange={e=>update({squareElement:e.target.value})}><option value="">自动提炼主题图案</option>{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||"主题图案"}</option>)}</select></label><p className="quiet-note">导出一张拼图。上传公众号后，横封面裁左侧，方封面裁右侧；右侧保留一个主图案与主标题。</p></>}</section>}
             <div className="canvas-meta">
               <span>
                 {COMPOSITIONS.find((c) => c.id === d.composition)?.name ||
                   activeLayout.name}
               </span>
-              <span>{d.format==="portrait"?"小红书 / 公众号贴图 · 3:4":d.format==="square"?"公众号贴图 · 3:4":"公众号头图 · 2.35:1"}</span>
+              <span>{d.format==="portrait"?"小红书 / 公众号贴图 · 3:4":d.format==="square"?"公众号贴图 · 3:4":dualCover?"左侧横图＋右侧方图":"公众号头图 · 2.35:1"}</span>
             </div>
             <div className="element-move-toolbar"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><label>透明度<input aria-label="选中元素透明度" type="range" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Number(e.target.value)}}})}/></label><input aria-label="元素透明度百分比" type="number" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Math.max(0,Math.min(100,Number(e.target.value)))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
             <div
               className="scaled-canvas"
-              style={{ width: 1000 * scale, height: canvasHeight * scale }}
+              style={{ width: canvasWidth * scale, height: canvasHeight * scale }}
             >
               <div
                 style={{
-                  width: 1000,
+                  width: canvasWidth,
                   height: canvasHeight,
                   transform: `scale(${scale})`,
                   transformOrigin: "top left",
                 }}
               >
+                <div ref={canvasRef} className="cover-export-sheet" style={{position:"relative",width:canvasWidth,height:canvasHeight}}>
                 <CoverCanvas
-                  ref={canvasRef}
                   design={d}
                   onOverflow={setHasOverflow}
                   editable={moveElements&&!busy}
                   onSelectLayer={setSelectedElement}
                   onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:{...d.layerTransforms[id],...t}}})}
                 />
+                {dualCover&&<div className="dual-square-panel"><div style={{transform:"scale(.426)",transformOrigin:"top left",width:1000,height:1000}}><SquareCover design={d}/></div></div>}
+                </div>
               </div>
-              {crop && d.format==="wechat" && (
+              {crop && d.format==="wechat" && !dualCover && (
                 <div className="square-crop" aria-label="方图裁切区域" />
               )}
             </div>
             <div className="canvas-toolbar">
               <span>
                 {Math.round(scale * 100)}%<i />
-                {d.format==="portrait"?"1080 × 1440":d.format==="square"?"1080 × 1440":"2000 × 852"} px · PNG
+                {d.format==="portrait"?"1080 × 1440":d.format==="square"?"1080 × 1440":dualCover?"2852 × 852":"2000 × 852"} px · PNG
               </span>
               <label>
                 <input
@@ -1520,7 +1529,7 @@ function App() {
                 />
                 安全线
               </label>
-              <label>
+              <label hidden={dualCover||d.format!=="wechat"}>
                 <input
                   type="checkbox"
                   checked={crop}

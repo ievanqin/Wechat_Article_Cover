@@ -1364,6 +1364,9 @@ export const WATERMARKS = [
 {"id": "mix-bookgarden", "name": "书架与藤叶"},
 ] as const;
 export interface Design {
+ wechatCoverMode?:"single"|"dual";
+ squareTitle?:string;
+ squareElement?:string;
  textSizes: Record<string,number>;
  titleLineHeight?:number;
  textGap?:number;
