@@ -80,8 +80,8 @@ export const CoverCanvas = forwardRef<
   },[d]);
   useLayoutEffect(()=>{
     const root=rootRef.current;if(!root)return;
-    const selectors:Record<string,string>={title:'.cover-title',subtitle:'.cover-subtitle',eyebrow:'.cover-eyebrow',author:'.cover-author',issue:'.cover-topline span:last-child',footerText:'.cover-bottomline span:last-child',brand:'.brand-layer>div'};
-    const keys=['title','subtitle','eyebrow','author','issue','footerText','quote','brand'] as const;
+    const selectors:Record<string,string>={title:'.cover-title',subtitle:'.cover-subtitle',eyebrow:'.cover-eyebrow',author:'.cover-author',issue:'.cover-topline span:last-child',footerText:'.cover-bottomline span:last-child',brand:'.brand-layer>div',squareTag:'.square-kicker'};
+    const keys=['title','subtitle','eyebrow','author','issue','footerText','quote','brand','squareTag'] as const;
     for(const key of keys){
       const value=String(d[key]||'').trim();if(!value)continue;
       const nodes=new Set<HTMLElement>();
@@ -137,6 +137,7 @@ export const CoverCanvas = forwardRef<
         } as React.CSSProperties
       }
     >
+      {square&&<div className="square-kicker">{d.squareTag??"精选阅读"}</div>}
       {classic ? (
         <div className="classic-canvas-scene">
           <ClassicScene

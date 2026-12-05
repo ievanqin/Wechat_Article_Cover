@@ -1,3 +1,4 @@
+import {SquareLayers} from "./SquareLayers";
 import {SquareControls} from "./SquareControls";
 import {SquareCover} from "./SquareCover";
 import {translateTitle} from "./translateTitle";
@@ -177,6 +178,9 @@ function readDraft(): Design {
     if(typeof v.squareSubtitle==="string")d.squareSubtitle=v.squareSubtitle.slice(0,160);
     for(const key of ["squareTitleSize","squareSubtitleSize"] as const)if(Number.isFinite(v[key]))d[key]=Math.max(key==="squareTitleSize"?24:16,Math.min(key==="squareTitleSize"?120:60,v[key]));
     if(v.squareTransforms&&typeof v.squareTransforms==="object")d.squareTransforms=Object.fromEntries(Object.entries(v.squareTransforms).filter(([,t])=>t&&typeof t==="object"&&["x","y","scale"].every(k=>Number.isFinite((t as Record<string,number>)[k]))).map(([id,t])=>{const n=t as {x:number;y:number;scale:number;opacity?:number};return [id,{x:Math.max(-800,Math.min(800,n.x)),y:Math.max(-800,Math.min(800,n.y)),scale:Math.max(10,Math.min(300,n.scale)),opacity:Number.isFinite(n.opacity)?Math.max(0,Math.min(100,n.opacity!)):100}]}));
+    if(typeof v.squareTag==="string")d.squareTag=v.squareTag.slice(0,16);
+    if(Array.isArray(v.squareHiddenLayers))d.squareHiddenLayers=v.squareHiddenLayers.filter((id:unknown)=>typeof id==="string");
+    if(v.squareElementRoles&&typeof v.squareElementRoles==="object")d.squareElementRoles=Object.fromEntries(Object.entries(v.squareElementRoles).filter(([,role])=>["accent","watermark","background"].includes(String(role)))) as Design["squareElementRoles"];
     if(typeof v.squareLayout==="string")d.squareLayout=v.squareLayout;
     if(Array.isArray(v.squareElements))d.squareElements=[...new Set(v.squareElements.filter((id:unknown)=>typeof id==="string"&&MOTIFS.some(m=>m.id===id)))] as string[];
     if(typeof v.squareElement==="string")d.squareElement=v.squareElement;
@@ -609,11 +613,7 @@ function App() {
       </header>
       <div className="workspace">
         <aside className={`editor ${squareEditing&&!bodyMode?"square-editing":""} ${mobilePanel ? "mobile-visible" : ""} ${bodyMode?"body-editor "+((tab==="surface"||tab==="theme")?"body-background":"body-content"):""}`}>
-          <div className="editor-heading">
-            <span>创作工作台</span>
-          </div>
-          {dualCover&&!bodyMode&&<div className="dual-edit-target"><button aria-pressed={!squareEditing} onClick={()=>{setDualView("horizontal");setSquareTarget(false);}}>编辑横图</button><button aria-pressed={squareEditing} onClick={()=>{setDualView("square");setSquareTarget(true);}}>编辑方图</button></div>}
-          
+          <div className="editor-heading"><span>创作工作台</span>{dualCover&&!bodyMode?<div className="dual-edit-target"><button aria-pressed={!squareEditing} onClick={()=>{setDualView("horizontal");setSquareTarget(false);}}>编辑横图</button><button aria-pressed={squareEditing} onClick={()=>{setDualView("square");setSquareTarget(true);}}>编辑方图</button></div>:<small className="editor-mode-label">{bodyMode?'竖版正文':d.format==='wechat'?'横图封面':'竖版封面'}</small>}</div>
           <nav className="editor-tabs" aria-label="编辑步骤">
             {TABS.map((t) => (
               <button
@@ -656,7 +656,7 @@ function App() {
                 {d.family === "classic" &&
                   field("quote", "原版引言 / 金句", true)}
                 {field("eyebrow", "眉题 / 英文")}
-                <button className="retry-translation" onClick={()=>{update({autoEyebrow:true});setTranslationRequest(n=>n+1);}}>立即翻译</button>
+                <button className="retry-translation" onClick={()=>{update({autoEyebrow:true});setTranslationRequest(n=>n+1);}} title="重新翻译主标题">翻译</button>
                 {field("issue", "期刊 / 编号")}
                 {field("author", "作者 / 底部署名")}
                 {field("footerText", "右下角角标（留空可隐藏）")}
@@ -675,7 +675,7 @@ function App() {
                     </button>
                   ))}
                 </div>
-                <label className="ornament-toggle"><input type="checkbox" checked={d.autoEyebrow} onChange={e=>update({autoEyebrow:e.target.checked})}/>主标题自动翻译为大写英文</label><p className="quiet-note">{translationStatus} · 自动翻译会将主标题发送至 MyMemory；自动开启时，修改中文会更新英文；也可随时点击“立即翻译”。</p>
+                <label className="ornament-toggle"><input type="checkbox" checked={d.autoEyebrow} onChange={e=>update({autoEyebrow:e.target.checked})}/>主标题自动翻译为大写英文</label><p className="quiet-note">{translationStatus} · 自动翻译会将主标题发送至 MyMemory；自动开启时，修改中文会更新英文；也可随时点击“翻译”。</p>
 
                 <label className="field"><span>标题行距 <small>{(d.titleLineHeight??1.25).toFixed(2)}</small></span><input aria-label="标题行距" type="range" min="1" max="1.8" step=".05" value={d.titleLineHeight??1.25} onChange={e=>update({titleLineHeight:Number(e.target.value)})}/></label><label className="field"><span>段落间距 <small>{d.textGap??22}px</small></span><input aria-label="段落间距" type="range" min="0" max="48" value={d.textGap??22} onChange={e=>update({textGap:Number(e.target.value)})}/></label><p className="quiet-note">字体为系统组合，实际字形随设备字体变化；调整行距与段落间距不会改变标题字距。</p>
                 {range("tracking", "标题字距", -2, 12, "px")}
@@ -1562,13 +1562,13 @@ function App() {
             <WeChatPreview design={d} onChange={update} />
             <section className="layer-panel">
               <header>
-                <h3>{squareEditing?"方图编辑":"当前主题与图层"}</h3>
+                <h3>{squareEditing?"当前主题与图层 · 方图":"当前主题与图层"}</h3>
                 <button onClick={() => setShowLayers(!showLayers)}>
                   {showLayers ? "收起面板" : "展开面板"}
                 </button>
               </header>
               {showLayers && (
-                <>{squareEditing?<div className="square-layer-summary"><p>方图元素独立管理；选择文字或图案后，可在左侧调整大小、位置和透明度。</p><button onClick={()=>setTab("elements")}>管理方图元素</button><button onClick={()=>setTab("copy")}>调整文字与位置</button></div>:<LayerPanel design={d} onChange={update} onAdd={openElements} />}</>
+                <>{squareEditing?<SquareLayers design={d} onChange={update} onEdit={id=>{setSquareSelected(id);setTab('copy');}} onAdd={()=>setTab('elements')}/>:<LayerPanel design={d} onChange={update} onAdd={openElements} />}</>
               )}
             </section>
           </div>

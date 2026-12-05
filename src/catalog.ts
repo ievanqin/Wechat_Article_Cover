@@ -1367,6 +1367,9 @@ export interface Design {
  wechatCoverMode?:"single"|"dual";
  squareTitle?:string;
  squareLayout?:string;
+ squareTag?:string;
+ squareHiddenLayers?:string[];
+ squareElementRoles?:Record<string,"accent"|"watermark"|"background">;
  squareElements?:string[];
  squareElement?:string;
  squareSubtitle?:string;
