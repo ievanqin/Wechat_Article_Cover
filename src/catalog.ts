@@ -574,6 +574,18 @@ export const FAMILIES = [
 {"id": "aineuralnew", "name": "意识脑图", "en": "AINEURALNEW", "desc": "立体连接节点与意识中心", "color": "#17152d"},
 {"id": "aisoftnew", "name": "软胶智核", "en": "AISOFTNEW", "desc": "交织软胶环与发光核心", "color": "#172436"},
 {"id": "aiflownew", "name": "开放智能", "en": "AIFLOWNEW", "desc": "参数曲面与开放流体", "color": "#18142c"},
+{"id": "newcontour", "name": "拓扑织线", "en": "NEWCONTOUR", "desc": "二维等高织线 · 层次曲率", "color": "#101c2c"},
+{"id": "newtunnel", "name": "扭转隧道", "en": "NEWTUNNEL", "desc": "立体旋转方环 · 深度隧道", "color": "#20172e"},
+{"id": "newshards", "name": "光谱切面", "en": "NEWSHARDS", "desc": "二维晶体切面 · 透色几何", "color": "#122739"},
+{"id": "newcrown", "name": "琉璃冠冕", "en": "NEWCROWN", "desc": "立体玻璃立柱 · 环形冠冕", "color": "#202039"},
+{"id": "newloops", "name": "糖胶回路", "en": "NEWLOOPS", "desc": "二维柔软曲线 · 糖胶回路", "color": "#2e1c30"},
+{"id": "newinflated", "name": "充气花核", "en": "NEWINFLATED", "desc": "立体充气花瓣 · 软胶核心", "color": "#192b36"},
+{"id": "newcutout", "name": "跃色切片", "en": "NEWCUTOUT", "desc": "二维大胆拼贴 · 异形切片", "color": "#202c3c"},
+{"id": "newbridge", "name": "悖论之桥", "en": "NEWBRIDGE", "desc": "立体不可能桥 · 开放结构", "color": "#1f1832"},
+{"id": "newcoinflow", "name": "流金轨迹", "en": "NEWCOINFLOW", "desc": "二维金币序列 · 积累与流动", "color": "#251e2a"},
+{"id": "newbalance", "name": "财富天平", "en": "NEWBALANCE", "desc": "二维秤与支点 · 风险平衡", "color": "#112d2b"},
+{"id": "newingot", "name": "液金元宝", "en": "NEWINGOT", "desc": "立体金属元宝 · 液态反光", "color": "#251c2b"},
+{"id": "newvault", "name": "晶体金库", "en": "NEWVAULT", "desc": "立体晶体金库 · 安全与储蓄", "color": "#132b38"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -722,6 +734,18 @@ const newColors: [string, string, string, string, Family][] = [
 ["意识脑图", "#17152d", "#f2f6ff", "#b8a2ff", "aineuralnew"],
 ["软胶智核", "#172436", "#f2f6ff", "#91f3da", "aisoftnew"],
 ["开放智能", "#18142c", "#f2f6ff", "#dbb1ff", "aiflownew"],
+["拓扑织线", "#101c2c", "#f2f6ff", "#94e5ed", "newcontour"],
+["扭转隧道", "#20172e", "#f2f6ff", "#c6a7ff", "newtunnel"],
+["光谱切面", "#122739", "#f2f6ff", "#96e2e6", "newshards"],
+["琉璃冠冕", "#202039", "#f2f6ff", "#c4c1ff", "newcrown"],
+["糖胶回路", "#2e1c30", "#f2f6ff", "#ffc1db", "newloops"],
+["充气花核", "#192b36", "#f2f6ff", "#a2efd3", "newinflated"],
+["跃色切片", "#202c3c", "#f2f6ff", "#9dc8f1", "newcutout"],
+["悖论之桥", "#1f1832", "#f2f6ff", "#c2a0ee", "newbridge"],
+["流金轨迹", "#251e2a", "#f2f6ff", "#e5bd70", "newcoinflow"],
+["财富天平", "#112d2b", "#f2f6ff", "#b9d29a", "newbalance"],
+["液金元宝", "#251c2b", "#f2f6ff", "#e9c785", "newingot"],
+["晶体金库", "#132b38", "#f2f6ff", "#a4dfe7", "newvault"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -744,6 +768,19 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+newcontour:["拓扑织线 · 侧场", "拓扑织线 · 对开", "拓扑织线 · 中轴"],
+newtunnel:["扭转隧道 · 侧场", "扭转隧道 · 对开", "扭转隧道 · 中轴"],
+newshards:["光谱切面 · 侧场", "光谱切面 · 对开", "光谱切面 · 中轴"],
+newcrown:["琉璃冠冕 · 侧场", "琉璃冠冕 · 对开", "琉璃冠冕 · 中轴"],
+newloops:["糖胶回路 · 侧场", "糖胶回路 · 对开", "糖胶回路 · 中轴"],
+newinflated:["充气花核 · 侧场", "充气花核 · 对开", "充气花核 · 中轴"],
+newcutout:["跃色切片 · 侧场", "跃色切片 · 对开", "跃色切片 · 中轴"],
+newbridge:["悖论之桥 · 侧场", "悖论之桥 · 对开", "悖论之桥 · 中轴"],
+newcoinflow:["流金轨迹 · 侧场", "流金轨迹 · 对开", "流金轨迹 · 中轴"],
+newbalance:["财富天平 · 侧场", "财富天平 · 对开", "财富天平 · 中轴"],
+newingot:["液金元宝 · 侧场", "液金元宝 · 对开", "液金元宝 · 中轴"],
+newvault:["晶体金库 · 侧场", "晶体金库 · 对开", "晶体金库 · 中轴"],
+
 aichipnew:["量子芯片 · 侧场", "量子芯片 · 对开", "量子芯片 · 中轴"],
 aineuralnew:["意识脑图 · 侧场", "意识脑图 · 对开", "意识脑图 · 中轴"],
 aisoftnew:["软胶智核 · 侧场", "软胶智核 · 对开", "软胶智核 · 中轴"],
@@ -1229,7 +1266,7 @@ export const COMPOSITIONS = [
     id: "exhibit",
     name: "展览标签",
     group: "左右",
-    hint: "紧凑展签与大幅雕塑",
+    hint: "侧边竖线、短横标记与展览式标签",
   },
   {
     id: "centralstage",
@@ -1482,6 +1519,18 @@ aichipnew:{palette:PALETTES.find(p=>p.family==="aichipnew")!.id,font:"sans",visu
 aineuralnew:{palette:PALETTES.find(p=>p.family==="aineuralnew")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 aisoftnew:{palette:PALETTES.find(p=>p.family==="aisoftnew")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 aiflownew:{palette:PALETTES.find(p=>p.family==="aiflownew")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newcontour:{palette:PALETTES.find(p=>p.family==="newcontour")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newtunnel:{palette:PALETTES.find(p=>p.family==="newtunnel")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newshards:{palette:PALETTES.find(p=>p.family==="newshards")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newcrown:{palette:PALETTES.find(p=>p.family==="newcrown")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newloops:{palette:PALETTES.find(p=>p.family==="newloops")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newinflated:{palette:PALETTES.find(p=>p.family==="newinflated")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newcutout:{palette:PALETTES.find(p=>p.family==="newcutout")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newbridge:{palette:PALETTES.find(p=>p.family==="newbridge")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newcoinflow:{palette:PALETTES.find(p=>p.family==="newcoinflow")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newbalance:{palette:PALETTES.find(p=>p.family==="newbalance")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newingot:{palette:PALETTES.find(p=>p.family==="newingot")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+newvault:{palette:PALETTES.find(p=>p.family==="newvault")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainholo:{palette:PALETTES.find(p=>p.family==="brainholo")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainnetwork:{palette:PALETTES.find(p=>p.family==="brainnetwork")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 brainchrome:{palette:PALETTES.find(p=>p.family==="brainchrome")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2292,7 +2341,7 @@ MOTIFS.push(
 export const THEME_GROUPS = [
 {"id": "zodiac", "name": "十二生肖", "families": ["zodiac0", "zodiac1", "zodiac2", "zodiac3", "zodiac4", "zodiac5", "zodiac6", "zodiac7", "zodiac8", "zodiac9", "zodiac10", "zodiac11"]},
 {"id": "epic-space", "name": "宏大科幻", "families": ["epicufo", "epicfleet", "epicwormhole", "epicrobot", "epicjump", "epicstation"]},
-{"id": "investment", "name": "投资与财富", "families": ["investleverage", "investstocks", "investcoins"]},
+{"id": "investment", "name": "投资与财富", "families": ["newcoinflow","newbalance","newingot","newvault","investleverage", "investstocks", "investcoins"]},
 {"id": "cinema-series", "name": "电影光影", "families": ["cineaction", "cinereel", "cineprojector"]},
 {"id": "mystery-fantasy", "name": "推理与玄幻", "families": ["enigmakaleido", "enigmadoor", "enigmalens", "enigmafog"]},
 {"id": "ascent-series", "name": "上升与突破", "families": ["risestairs", "risesoft", "riseportal", "risestream", "risechrome", "risepeaks"]},
@@ -2303,12 +2352,12 @@ export const THEME_GROUPS = [
   {
     id: "parametric-series",
     name: "参数曲面",
-    families: ["parametric", "wavefold", "torusfield", "silkhelix"],
+    families: ["newcontour","newtunnel","parametric", "wavefold", "torusfield", "silkhelix"],
   },
   {
     id: "soft-series",
     name: "软胶体积",
-    families: [
+    families: ["newloops","newinflated",
       "jellydream",
       "softmonument",
       "bubblecluster",
@@ -2319,7 +2368,7 @@ export const THEME_GROUPS = [
   {
     id: "holo-series",
     name: "全息玻璃",
-    families: [
+    families: ["newshards","newcrown",
       "holoartifact",
       "prismcore",
       "glassribbon",
@@ -2332,26 +2381,12 @@ export const THEME_GROUPS = [
   {
     id: "experimental",
     name: "先锋抽象",
-    families: [
-      "wavefold",
-      "torusfield",
-      "silkhelix",
-      "bubblecluster",
-      "pillowstack",
-      "gummyorbit",
-      "holostack",
-      "spectraldoor",
-      "glassbloom",
+    families: ["newcutout","newbridge",
       "mercury",
-      "prismcore",
-      "jellydream",
-      "parametric",
       "brutalorbit",
       "impossible",
       "liquidtype",
-      "holoartifact",
       "singularity",
-      "softmonument",
       "hyperflower",
       "ribbonstorm",
     ],
@@ -2633,3 +2668,6 @@ export const AI_TECH_SCENES: Partial<Record<Family,string>> = {"aichipnew": "chi
 MOTIFS.push(...[["chip", "量子芯片", "aichipnew"], ["neural", "意识脑图", "aineuralnew"], ["softcore", "软胶智核", "aisoftnew"], ["flow", "开放智能", "aiflownew"]].map(([id,name,family])=>({id:"aitech:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
 
 MOTIFS.push({id:'raster:ai-chip',name:'光子神经芯片 · 透明立体',family:'aichipnew',category:'center',shape:-13});
+
+export const EXPRESSIVE_SCENES: Partial<Record<Family,string>> = {"newcontour": "contour-flat", "newtunnel": "tunnel", "newshards": "shard-flat", "newcrown": "crown", "newloops": "loop-flat", "newinflated": "inflated", "newcutout": "cutout-flat", "newbridge": "bridge", "newcoinflow": "coinflow-flat", "newbalance": "balance-flat", "newingot": "ingot", "newvault": "vault"};
+MOTIFS.push(...[["contour-flat", "拓扑织线", "newcontour"], ["tunnel", "扭转隧道", "newtunnel"], ["shard-flat", "光谱切面", "newshards"], ["crown", "琉璃冠冕", "newcrown"], ["loop-flat", "糖胶回路", "newloops"], ["inflated", "充气花核", "newinflated"], ["cutout-flat", "跃色切片", "newcutout"], ["bridge", "悖论之桥", "newbridge"], ["coinflow-flat", "流金轨迹", "newcoinflow"], ["balance-flat", "财富天平", "newbalance"], ["ingot", "液金元宝", "newingot"], ["vault", "晶体金库", "newvault"]].map(([id,name,family])=>({id:"expressive:"+id,name,category:"center" as const,family:family as Family,shape:-10})));

@@ -1,3 +1,5 @@
+import { ExpressiveArt } from "./ExpressiveArt";
+import { EXPRESSIVE_SCENES } from "./catalog";
 import { AiTechArt } from "./AiTechArt";
 import { AI_TECH_SCENES } from "./catalog";
 import { ZodiacArt } from "./ZodiacArt";
@@ -83,6 +85,8 @@ export function RichScene({
   if(zodiac)return <ZodiacArt kind={zodiac} accent={accent} thumbnail={thumbnail}/>;
   const aitech=AI_TECH_SCENES[originalFamily];
   if(aitech)return <AiTechArt kind={aitech} accent={accent} thumbnail={thumbnail}/>;
+  const expressive=EXPRESSIVE_SCENES[originalFamily];
+  if(expressive)return <ExpressiveArt kind={expressive} accent={accent} thumbnail={thumbnail}/>;
   const brain=BRAIN_SCENES[originalFamily as keyof typeof BRAIN_SCENES];
   if(brain)return <BrainArt kind={brain} accent={accent} thumbnail={thumbnail}/>;
   const ancient=DARK_ANCIENT_SCENES[originalFamily as keyof typeof DARK_ANCIENT_SCENES];

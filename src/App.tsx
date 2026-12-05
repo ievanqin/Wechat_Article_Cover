@@ -1,3 +1,4 @@
+import {translateTitle} from "./translateTitle";
 import {lazy,Suspense} from "react";
 const MarkdownStudio=lazy(()=>import("./MarkdownStudio").then(m=>({default:m.MarkdownStudio})));
 import {coverFill} from "./SurfaceArt";
@@ -404,7 +405,9 @@ function App() {
   const [colorTarget,setColorTarget]=useState<"base"|"gradient">("base");
   const [gradientGroup,setGradientGroup]=useState("深色");
   const [translationStatus,setTranslationStatus]=useState("");
-  useEffect(()=>{if(!d.autoEyebrow||!d.title.trim())return;const controller=new AbortController();const timer=setTimeout(async()=>{try{setTranslationStatus("正在翻译…");const title=d.title.trim();let translated=title;if(/[\u3400-\u9fff]/.test(title)){const response=await fetch("https://api.mymemory.translated.net/get?"+new URLSearchParams({q:title,langpair:"zh-CN|en"}),{signal:controller.signal});const data=await response.json();if(data.responseStatus!==200||!data.responseData?.translatedText)throw Error("translation unavailable");const doc=new DOMParser().parseFromString(data.responseData.translatedText,"text/html");translated=doc.documentElement.textContent||"";}if(!controller.signal.aborted){update({eyebrow:translated.toUpperCase().slice(0,160)});setTranslationStatus("已自动生成英文");}}catch(e){if(!controller.signal.aborted)setTranslationStatus("翻译暂不可用，可手动填写");}},900);return()=>{clearTimeout(timer);controller.abort();};},[d.title,d.autoEyebrow,update]);
+  const [translationRequest,setTranslationRequest]=useState(0);
+  useEffect(()=>{if(!d.autoEyebrow){setTranslationStatus('手动编辑模式，可点击重新翻译恢复');return;}if(!d.title.trim()){setTranslationStatus('输入主标题后自动翻译');return;}const controller=new AbortController();const timer=setTimeout(async()=>{setTranslationStatus('正在翻译…');try{const result=await translateTitle(d.title,controller.signal);if(!controller.signal.aborted){update({eyebrow:result});setTranslationStatus('已自动生成英文');}}catch{if(!controller.signal.aborted)setTranslationStatus('服务超时或额度不足，原眉题已保留，可点重新翻译重试');}},600);return()=>{clearTimeout(timer);controller.abort();};},[d.title,d.autoEyebrow,translationRequest,update]);
+
   const palette = PALETTES.find((p) => p.id === d.palette) || PALETTES[0];
   const activeLayout = LAYOUTS.find((l) => l.id === d.layout) || LAYOUTS[0];
   const applyFamily = (family: Family) => {
@@ -473,7 +476,7 @@ function App() {
     if(m.family.startsWith('zodiac'))return 'zodiac';
     if(/电影|开机|胶卷|放映/.test(m.name)||m.family.startsWith('cine'))return 'movie';
     if(m.family.startsWith('enigma')||/悬疑|谜|线索|迷雾/.test(m.name))return 'mystery';
-    if(m.family.startsWith('invest')||/金币|股票|杠杆|金融/.test(m.name))return 'invest';
+    if(m.family.startsWith('invest')||['newcoinflow','newbalance','newingot','newvault'].includes(m.family)||/金币|股票|杠杆|金融/.test(m.name))return 'invest';
     if(m.id.startsWith('aitech:')||m.family.startsWith('ai')||m.id.startsWith('brain:')||/脑|神经|意识/.test(m.name))return 'brain';
     if(m.id.startsWith('ascent:'))return 'ascent';
     if(m.id.startsWith('ancient:')||/宫阙|楼阁|水墨|古卷|书院/.test(m.name))return 'ancient';
@@ -481,7 +484,7 @@ function App() {
     if(/书|图书馆|藏书|纸页|阅读/.test(m.name))return 'books';
     if(/水|海|浪|湖|涟漪|倒影/.test(m.name))return 'water';
     if(/山|墨|松|雪|岚|竹|花|叶/.test(m.name))return 'landscape';
-    if(m.id.startsWith('virtual:')||m.id.startsWith('sculpt:')||/玻璃|软胶|全息|曲面|金属|几何/.test(m.name))return '3d';
+    if(m.id.startsWith('expressive:')||m.id.startsWith('virtual:')||m.id.startsWith('sculpt:')||/玻璃|软胶|全息|曲面|金属|几何/.test(m.name))return '3d';
     return 'other';
   };
   const matchesAsset=(m:(typeof MOTIFS)[number])=>assetGroup==='all'||assetCategory(m)===assetGroup;
@@ -649,7 +652,7 @@ function App() {
                     </button>
                   ))}
                 </div>
-                <label className="ornament-toggle"><input type="checkbox" checked={d.autoEyebrow} onChange={e=>update({autoEyebrow:e.target.checked})}/>主标题自动翻译为大写英文</label><p className="quiet-note">{translationStatus} · 自动翻译会将主标题发送至 MyMemory；手动编辑眉题会暂停同步。</p>
+                <button className="retry-translation" onClick={()=>{update({autoEyebrow:true});setTranslationRequest(n=>n+1);}}>重新翻译主标题</button><label className="ornament-toggle"><input type="checkbox" checked={d.autoEyebrow} onChange={e=>update({autoEyebrow:e.target.checked})}/>主标题自动翻译为大写英文</label><p className="quiet-note">{translationStatus} · 自动翻译会将主标题发送至 MyMemory；手动编辑眉题会暂停同步。</p>
 
                 <label className="field"><span>标题行距 <small>{(d.titleLineHeight??1.25).toFixed(2)}</small></span><input aria-label="标题行距" type="range" min="1" max="1.8" step=".05" value={d.titleLineHeight??1.25} onChange={e=>update({titleLineHeight:Number(e.target.value)})}/></label><label className="field"><span>段落间距 <small>{d.textGap??22}px</small></span><input aria-label="段落间距" type="range" min="0" max="48" value={d.textGap??22} onChange={e=>update({textGap:Number(e.target.value)})}/></label><p className="quiet-note">字体为系统组合，实际字形随设备字体变化；调整行距与段落间距不会改变标题字距。</p>
                 {range("tracking", "标题字距", -2, 12, "px")}
