@@ -310,6 +310,7 @@ function App() {
   const [showLayers, setShowLayers] = useState(true);
   const [query, setQuery] = useState("");
   const [hasOverflow, setHasOverflow] = useState(false);
+  const [squareOverflow,setSquareOverflow]=useState(false);
   const [saving, setSaving] = useState("已自动保存");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -1490,7 +1491,7 @@ function App() {
             </div>
           </div>
           {bodyMode&&<Suspense fallback={<p>正在打开正文工作台…</p>}><MarkdownStudio design={d} panel={tab} onChange={update}/></Suspense>}
-          {!bodyMode&&hasOverflow && (
+          {!bodyMode&&(hasOverflow||(dualCover&&squareOverflow)) && (
             <p className="overflow-notice" role="status">
               文案超出安全区域，请精简文字、减少换行或调小字号。
             </p>
@@ -1527,7 +1528,7 @@ function App() {
                   onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:{...d.layerTransforms[id],...t}}})}
                 />
                 {dualCover&&<div className="dual-separator" aria-label="裁剪分隔带"/>}
-                {dualCover&&<div className="dual-square-panel"><div style={{transform:"scale(.426)",transformOrigin:"top left",width:1000,height:1000}}><SquareCover design={d} editable={moveElements&&!busy} onSelectLayer={id=>{setSquareSelected(id);setSquareTarget(true);setTab("copy");}} onTransform={(id,t)=>update({squareTransforms:{...d.squareTransforms,[id]:{...d.squareTransforms?.[id],...t}}})}/></div></div>}
+                {dualCover&&<div className="dual-square-panel"><div style={{transform:"scale(.426)",transformOrigin:"top left",width:1000,height:1000}}><SquareCover design={d} onOverflow={setSquareOverflow} editable={moveElements&&!busy} onSelectLayer={id=>{setSquareSelected(id);setSquareTarget(true);setTab("copy");}} onTransform={(id,t)=>update({squareTransforms:{...d.squareTransforms,[id]:{...d.squareTransforms?.[id],...t}}})}/></div></div>}
                 </div>
               </div>
               {crop && d.format==="wechat" && !dualCover && (

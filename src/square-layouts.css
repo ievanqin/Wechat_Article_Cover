@@ -37,3 +37,10 @@
 .cover-canvas.square-cover[data-square-layout="clean-label"] .cover-subtitle,.cover-canvas.square-cover[data-square-layout="tag"] .cover-subtitle{color:inherit!important;opacity:.8}
 /* Keep decorative corners inside the measured copy box so they do not trigger text shrinking. */
 .cover-canvas.square-cover[data-square-layout="clean-corner"] .cover-copy{padding:35px!important}.cover-canvas.square-cover[data-square-layout="clean-corner"] .cover-copy:before{left:0;top:0}.cover-canvas.square-cover[data-square-layout="clean-corner"] .cover-copy:after{right:0;bottom:0}
+/* Text-attached rules, panels and frames hug natural copy height. The maximum
+   height remains the crop-safe limit used by the title fitting routine. */
+.cover-canvas.square-cover:is([data-square-layout="corner"],[data-square-layout="signal"],[data-square-layout="label"],[data-square-layout="split"],[data-square-layout="stamp"],[data-square-layout="tag"],[data-square-layout="grid"],[data-square-layout="ticket"],[data-square-layout="poster"],[data-square-layout="type"],[data-square-layout="band"],[data-square-layout="frame"],[data-square-layout="clean-editorial"],[data-square-layout="clean-index"],[data-square-layout="clean-spine"],[data-square-layout="clean-folio"],[data-square-layout="clean-banner"],[data-square-layout="clean-label"],[data-square-layout="clean-corner"],[data-square-layout="clean-seal"]) .cover-copy{--copy-hug:1;height:auto!important;min-height:0!important;bottom:auto!important;justify-content:flex-start!important;display:flow-root!important}
+.cover-canvas.square-cover .cover-subtitle:empty{display:none!important}
+.cover-canvas.square-cover[data-square-layout="bookmark"] .square-kicker{height:max-content;max-height:540px}
+.cover-canvas.square-cover[data-square-layout="clean-seal"]:after{display:none!important}
+.cover-canvas.square-cover[data-square-layout="clean-seal"] .cover-copy{left:120px!important;top:345px!important;width:760px!important;padding:35px!important;border:2px solid var(--accent)!important}

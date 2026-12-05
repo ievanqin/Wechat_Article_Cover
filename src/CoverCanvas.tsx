@@ -37,17 +37,23 @@ export const CoverCanvas = forwardRef<
     title.style.fontSize = "";
     title.style.setProperty("font-size", `${d.titleSize}px`, "important");
     let size = d.titleSize;
+    const copyStyle=getComputedStyle(copy);
+    // Natural-height copy must fit its safe maximum, rather than shrinking to
+    // chase small glyph overhangs beyond the current line box.
+    const hug=copyStyle.getPropertyValue('--copy-hug').trim()==='1';
+    const safeHeight=hug?(Number.parseFloat(copyStyle.maxHeight)||rootRef.current!.offsetHeight-copy.offsetTop-50)-Number.parseFloat(copyStyle.borderTopWidth||'0')-Number.parseFloat(copyStyle.borderBottomWidth||'0'):copy.clientHeight;
+    const copyOverflows=()=>copy.scrollHeight>(hug?safeHeight:copy.clientHeight)+1;
     while (
       size > 18 &&
-      (copy.scrollHeight > copy.clientHeight + 1 ||
-        (d.layout === "song-0" && title.scrollHeight > title.clientHeight + 6))
+      (copyOverflows() ||
+        (!hug && d.layout === "song-0" && title.scrollHeight > title.clientHeight + 6))
     ) {
       size -= 1;
       title.style.setProperty("font-size", `${size}px`, "important");
     }
     onOverflow?.(
-      copy.scrollHeight > copy.clientHeight + 2 ||
-        (d.layout === "song-0" && title.scrollHeight > title.clientHeight + 6),
+      copyOverflows() ||
+        (!hug && d.layout === "song-0" && title.scrollHeight > title.clientHeight + 6),
     );
   }, [d, onOverflow]);
   useLayoutEffect(()=>{
