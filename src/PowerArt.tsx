@@ -1,8 +1,11 @@
+import {PowerStrategyArt} from "./PowerStrategyArt";
 import {useId} from 'react';
 /** Original, text-free editorial illustrations about hierarchy and strategy. */
 export function PowerArt({kind,accent,thumbnail=false}:{kind:string;accent:string;thumbnail?:boolean}){
  const uid=useId().replace(/:/g,'');const gold=`url(#${uid}-gold)`,metal=`url(#${uid}-metal)`,glow=`url(#${uid}-glow)`;
  const solo=kind.endsWith('-only')||kind==='chess-piece';const base=kind.replace('-only','');
+ if(['hand-puppet','hand-shadow','hand-cupped','go-duel','go-siege','go-move'].includes(base))return <PowerStrategyArt kind={kind} accent={accent} thumbnail={thumbnail}/>;
+ if(kind==='go-only')return <PowerStrategyArt kind="go-duel-only" accent={accent} thumbnail={thumbnail}/>;
  const pawn=(x:number,y:number,s=1)=><g transform={`translate(${x} ${y}) scale(${s})`}><circle cy="-45" r="12" fill={gold}/><path d="M-9-31H9L17-7H-17ZM-22-6H22V3H-22Z" fill={gold}/><ellipse cy="7" rx="27" ry="7" fill="#030812" opacity=".5"/></g>;
  const hand=<g transform="rotate(-9 220 85)"><path d="M283 11L342 39 314 81 266 54Z" fill={metal} stroke={accent}/><path d="M141 53C174 26 237 29 278 56Q306 76 288 110C263 142 183 134 147 111Q123 89 141 53Z" fill={metal} stroke={accent} strokeWidth="2"/>{['M153 87Q119 116 100 153','M182 106Q157 141 145 177','M217 111Q205 146 205 182','M250 104Q258 139 271 162','M277 77Q313 83 336 110'].map((d,i)=><path key={d} d={d} fill="none" stroke={metal} strokeWidth={i===4?24:22} strokeLinecap="round"/>)}<path d="M159 60Q212 39 264 64M177 76Q211 66 239 79" fill="none" stroke={accent} strokeOpacity=".55" strokeWidth="2"/></g>;
  const crown=<path d="M133 146L110 83 167 111 216 48 264 111 321 83 300 146ZM130 156H303V174H130Z" fill={gold} stroke={accent} strokeWidth="2"/>;
