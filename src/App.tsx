@@ -1,3 +1,4 @@
+import type {CanvasLayer} from "./CanvasEditableLayers";
 import {SquareLayers} from "./SquareLayers";
 import {SquareControls} from "./SquareControls";
 import {SquareCover} from "./SquareCover";
@@ -327,6 +328,11 @@ function App() {
   const [bodyMode,setBodyMode]=useState(false);
   const [crop, setCrop] = useState(false);
   const [moveElements,setMoveElements]=useState(true);
+  const [moveCopyGroup,setMoveCopyGroup]=useState(true);
+  const [extraLayers,setExtraLayers]=useState<CanvasLayer[]>([]);
+  const [squareExtraLayers,setSquareExtraLayers]=useState<CanvasLayer[]>([]);
+  const receiveLayers=useCallback((layers:CanvasLayer[])=>{setExtraLayers(old=>JSON.stringify(old)===JSON.stringify(layers)?old:layers);setSelectedElement(id=>id.startsWith('text:')&&!['title','subtitle','eyebrow','author','issue','quote','footerText','brand'].some(key=>id==='text:'+key)&&!layers.some(layer=>layer.id===id)?'':id);},[]);
+  const receiveSquareLayers=useCallback((layers:CanvasLayer[])=>{setSquareExtraLayers(old=>JSON.stringify(old)===JSON.stringify(layers)?old:layers);setSquareSelected(id=>id.startsWith('text:')&&!['title','subtitle','brand','squareTag'].some(key=>id==='text:'+key)&&!layers.some(layer=>layer.id===id)?'text:title':id);},[]);
   const [selectedElement,setSelectedElement]=useState("");
   const canvasRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -634,7 +640,7 @@ function App() {
           </nav>
           <div id="body-editor-host"/>
           <div className="panel-scroll" ref={panelRef}>
-            {squareEditing&&!bodyMode&&["copy","layout","elements"].includes(tab)&&<SquareControls design={d} onChange={update} selected={squareSelected} onSelect={setSquareSelected} panel={tab}/>}
+            {squareEditing&&!bodyMode&&["copy","layout","elements"].includes(tab)&&<SquareControls design={d} onChange={update} selected={squareSelected} onSelect={setSquareSelected} extraLayers={squareExtraLayers} panel={tab}/>}
             {squareEditing&&!bodyMode&&["theme","surface"].includes(tab)&&<p className="square-shared-note">主题与背景同步应用到横图和方图；方图排版、文字和自选元素会保留。</p>}
             <div className="panel-heading" hidden={squareEditing&&!bodyMode}>
               <h1>{TABS.find((t) => t.id === tab)?.hint}</h1>
@@ -1523,21 +1529,22 @@ function App() {
                 <div ref={canvasRef} className="cover-export-sheet" style={{position:"relative",width:canvasWidth,height:canvasHeight,marginLeft:dualCover&&dualView==="square"?-1040:0}}>
                 <CoverCanvas
                   design={d}
+                  moveCopyGroup={moveCopyGroup} onLayersChange={receiveLayers}
                   onOverflow={setHasOverflow}
                   editable={moveElements&&!busy}
                   onSelectLayer={id=>{setSelectedElement(id);setSquareTarget(false);}}
                   onTransform={(id,t)=>update({layerTransforms:{...d.layerTransforms,[id]:{...d.layerTransforms[id],...t}}})}
                 />
                 {dualCover&&<div className="dual-separator" aria-label="裁剪分隔带"/>}
-                {dualCover&&<div className="dual-square-panel"><div style={{transform:"scale(.426)",transformOrigin:"top left",width:1000,height:1000}}><SquareCover design={d} onOverflow={setSquareOverflow} editable={moveElements&&!busy} onSelectLayer={id=>{setSquareSelected(id);setSquareTarget(true);setTab("copy");}} onTransform={(id,t)=>update({squareTransforms:{...d.squareTransforms,[id]:{...d.squareTransforms?.[id],...t}}})}/></div></div>}
+                {dualCover&&<div className="dual-square-panel"><div style={{transform:"scale(.426)",transformOrigin:"top left",width:1000,height:1000}}><SquareCover design={d} moveCopyGroup={moveCopyGroup} onLayersChange={receiveSquareLayers} onOverflow={setSquareOverflow} editable={moveElements&&!busy} onSelectLayer={id=>{setSquareSelected(id);setSquareTarget(true);setTab("copy");}} onTransform={(id,t)=>update({squareTransforms:{...d.squareTransforms,[id]:{...d.squareTransforms?.[id],...t}}})}/></div></div>}
                 </div>
               </div>
               {crop && d.format==="wechat" && !dualCover && (
                 <div className="square-crop" aria-label="方图裁切区域" />
               )}
             </div>
-            <div className="element-move-toolbar" hidden={squareEditing}><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字或图案</option>{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><label>透明度<input aria-label="选中元素透明度" type="range" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Number(e.target.value)}}})}/></label><input aria-label="元素透明度百分比" type="number" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Math.max(0,Math.min(100,Number(e.target.value)))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
-            {squareEditing&&<div className="square-canvas-actions"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label><button onClick={()=>update({squareTransforms:{}})}>方图全部复位</button><span>大小、透明度与位置在左侧调整</span></div>}
+            <div className="element-move-toolbar" hidden={squareEditing}><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label><label title="开启后，拖动文字会连同边线和底框一起移动；关闭后可单独移动文字"><input type="checkbox" checked={moveCopyGroup} onChange={e=>setMoveCopyGroup(e.target.checked)}/>文案整体移动</label>{moveElements&&<><select aria-label="选中元素" value={selectedElement} onChange={e=>setSelectedElement(e.target.value)}><option value="">点击文字、图案或装饰手柄</option>{extraLayers.map(l=><option key={l.id} value={l.id}>{l.name}</option>)}{[['title','主标题'],['subtitle','副标题'],['eyebrow','眉题'],['author','作者'],['issue','期数'],['quote','引用'],['footerText','页脚'],['brand','品牌']].map(([key,name])=><option key={key} value={'text:'+key}>{name}</option>)}{d.elements.filter(id=>!d.hiddenElements.includes(id)).map(id=><option key={id} value={id}>{MOTIFS.find(m=>m.id===id)?.name||id}</option>)}</select>{selectedElement&&(d.elements.includes(selectedElement)||selectedElement.startsWith("text:"))&&<><label>大小<input aria-label="选中元素大小" type="range" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Number(e.target.value)}}})}/></label><input aria-label="元素大小百分比" type="number" min="10" max="300" value={d.layerTransforms[selectedElement]?.scale||100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),scale:Math.max(10,Math.min(300,Number(e.target.value)||100))}}})}/><label>透明度<input aria-label="选中元素透明度" type="range" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Number(e.target.value)}}})}/></label><input aria-label="元素透明度百分比" type="number" min="0" max="100" value={d.layerTransforms[selectedElement]?.opacity??100} onChange={e=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{...(d.layerTransforms[selectedElement]||{x:0,y:0,scale:100}),opacity:Math.max(0,Math.min(100,Number(e.target.value)))}}})}/><button onClick={()=>update({layerTransforms:{...d.layerTransforms,[selectedElement]:{x:0,y:0,scale:100}}})}>复位</button></>}</>}<button className="reset-all-layers" title="恢复所有文字和元素的标准位置与大小" onClick={()=>update({layerTransforms:{}})}>全部复位</button>{moveElements&&<span>拖动图案移动；按住 Shift 拖动可缩放</span>}</div>
+            {squareEditing&&<div className="square-canvas-actions"><label><input type="checkbox" checked={moveElements} onChange={e=>setMoveElements(e.target.checked)}/>自由移动</label><label title="开启后，拖动文字会连同边线和底框一起移动；关闭后可单独移动文字"><input type="checkbox" checked={moveCopyGroup} onChange={e=>setMoveCopyGroup(e.target.checked)}/>文案整体移动</label><button onClick={()=>update({squareTransforms:{}})}>方图全部复位</button><span>大小、透明度与位置在左侧调整</span></div>}
             <div className="canvas-toolbar">
               <span>
                 {Math.round(scale * 100)}%<i />

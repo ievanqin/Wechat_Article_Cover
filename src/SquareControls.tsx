@@ -1,12 +1,13 @@
+import type {CanvasLayer} from "./CanvasEditableLayers";
 import { MOTIFS,type Design } from './catalog';
 import {SquareCover,squareElements,squareTransform,squareTitleDefault} from './SquareCover';
 import {SQUARE_LAYOUTS,SQUARE_LAYOUT_GROUPS,squareLayoutMatches,squareHasTag} from './SquareLayouts';
 export {SQUARE_LAYOUTS} from './SquareLayouts';
 import {useState} from 'react';
 import {MotifArt} from './Artwork';
-export function SquareControls({design:d,onChange,selected,onSelect,panel="copy"}:{panel?:string;design:Design;onChange:(p:Partial<Design>)=>void;selected:string;onSelect:(s:string)=>void}){
+export function SquareControls({design:d,onChange,selected,onSelect,panel="copy",extraLayers=[]}:{extraLayers?:CanvasLayer[];panel?:string;design:Design;onChange:(p:Partial<Design>)=>void;selected:string;onSelect:(s:string)=>void}){
  const [query,setQuery]=useState('');const [group,setGroup]=useState('all');const [limit,setLimit]=useState(60);const [layoutGroup,setLayoutGroup]=useState('精选');
- const motifs=squareElements(d);const layers=[['text:title','标题'],['text:subtitle','说明文字'],['text:brand','品牌徽章'],...(squareHasTag(d.squareLayout||'')?[['text:squareTag','标签']]:[]),...motifs.map(key=>[key,MOTIFS.find(m=>m.id===key)?.name||'图案'])];
+ const motifs=squareElements(d);const layers=[...extraLayers.map(l=>[l.id,l.name]),['text:title','标题'],['text:subtitle','说明文字'],['text:brand','品牌徽章'],...(squareHasTag(d.squareLayout||'')?[['text:squareTag','标签']]:[]),...motifs.map(key=>[key,MOTIFS.find(m=>m.id===key)?.name||'图案'])];
  const id=layers.some(([key])=>key===selected)?selected:'text:title';
  const t=squareTransform(d,id);
  const transform=(patch:Partial<typeof t>)=>onChange({squareTransforms:{...d.squareTransforms,[id]:{...t,...patch}}});

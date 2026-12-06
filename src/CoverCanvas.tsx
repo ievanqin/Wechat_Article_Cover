@@ -1,3 +1,4 @@
+import {prepareCanvasLayers,type CanvasLayer} from "./CanvasEditableLayers";
 import { SurfacePattern, coverFill } from "./SurfaceArt";
 import { AidouBrandBadge } from "./BrandBadge";
 import { ClassicScene, ClassicMotif } from "./ClassicScene";
@@ -15,8 +16,8 @@ import { MotifArt } from "./Artwork";
 
 export const CoverCanvas = forwardRef<
   HTMLDivElement,
-  { design: Design; preview?: boolean; square?:boolean; onOverflow?: (value: boolean) => void; editable?:boolean; onSelectLayer?:(id:string)=>void; onTransform?:(id:string,t:{x:number;y:number;scale:number})=>void }
->(function CoverCanvas({ design: d, preview = false, square=false, onOverflow,editable=false,onSelectLayer,onTransform }, ref) {
+  { design: Design; preview?: boolean; square?:boolean; moveCopyGroup?:boolean; onLayersChange?:(layers:CanvasLayer[])=>void; onOverflow?: (value: boolean) => void; editable?:boolean; onSelectLayer?:(id:string)=>void; onTransform?:(id:string,t:{x:number;y:number;scale:number})=>void }
+>(function CoverCanvas({ design: d, preview = false, square=false, moveCopyGroup=true,onLayersChange,onOverflow,editable=false,onSelectLayer,onTransform }, ref) {
   const copyRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const drag=useRef<{id:string;clientX:number;clientY:number;x:number;y:number;scale:number;ratio:number;resize:boolean;node:HTMLDivElement;value:{x:number;y:number;scale:number}}|null>(null);
@@ -42,7 +43,8 @@ export const CoverCanvas = forwardRef<
     // chase small glyph overhangs beyond the current line box.
     const hug=copyStyle.getPropertyValue('--copy-hug').trim()==='1';
     const safeHeight=hug?(Number.parseFloat(copyStyle.maxHeight)||rootRef.current!.offsetHeight-copy.offsetTop-50)-Number.parseFloat(copyStyle.borderTopWidth||'0')-Number.parseFloat(copyStyle.borderBottomWidth||'0'):copy.clientHeight;
-    const copyOverflows=()=>copy.scrollHeight>(hug?safeHeight:copy.clientHeight)+1;
+    const copyContentHeight=()=>Math.max(Number.parseFloat(copyStyle.paddingTop)||0,...Array.from(copy.children).filter((node)=>{const s=getComputedStyle(node);return s.display!=='none'&&(!node.classList.contains('editable-layout-decoration')||s.position==='static');}).map(node=>{const el=node as HTMLElement,s=getComputedStyle(el);return el.offsetTop+el.offsetHeight+(Number.parseFloat(s.marginBottom)||0);}))+(Number.parseFloat(copyStyle.paddingBottom)||0);
+    const copyOverflows=()=>copyContentHeight()>(hug?safeHeight:copy.clientHeight)+1;
     while (
       size > 18 &&
       (copyOverflows() ||
@@ -98,6 +100,7 @@ export const CoverCanvas = forwardRef<
   },[d,editable]);
   useLayoutEffect(()=>{const root=rootRef.current;if(!root)return;for(const [selector,key,fallback] of [['.cover-eyebrow','eyebrow',d.format==='wechat'?9:18],['.cover-bottomline span:last-child','footerText',d.format==='wechat'?8:14],['.cover-topline span:last-child','issue',d.format==='wechat'?10:14]] as const){const node=root.querySelector<HTMLElement>(selector);if(!node)continue;let size=d.textSizes[key]||fallback;node.style.setProperty('font-size',size+'px','important');while(size>10&&node.scrollWidth>node.clientWidth+1){size-=1;node.style.setProperty('font-size',size+'px','important');}}},[d]);
 
+  useLayoutEffect(()=>{const root=rootRef.current;if(!root)return;const standard=['title','subtitle','eyebrow','author','issue','quote','footerText','brand','squareTag'];const custom=Object.keys(d.layerTransforms).some(id=>id.startsWith('text:')&&!standard.some(key=>id==='text:'+key));if(!editable&&!onLayersChange&&!custom&&!root.dataset.layerModel)return;root.dataset.layerModel='true';const layers=prepareCanvasLayers(root,d,editable);onLayersChange?.(layers);},[d,editable,onLayersChange]);
   const textDrag=useRef<{node:HTMLElement;id:string;x:number;y:number;scale:number;cx:number;cy:number;ratio:number}|null>(null);
   const p = PALETTES.find((p) => p.id === d.palette) || PALETTES[0];
   const layout = LAYOUTS.find((l) => l.id === d.layout) || LAYOUTS[0];
@@ -111,7 +114,7 @@ export const CoverCanvas = forwardRef<
     : layout.variant % (layout.family === "classic" ? 12 : 6);
   return (
     <div
-      onPointerDownCapture={e=>{if(!editable||e.button!==0)return;const node=(e.target as HTMLElement).closest<HTMLElement>('[data-text-layer]');if(!node)return;e.preventDefault();e.stopPropagation();const id=node.dataset.textLayer!;onSelectLayer?.(id);const t=d.layerTransforms[id]||{x:0,y:0,scale:100};textDrag.current={node,id,...t,cx:e.clientX,cy:e.clientY,ratio:rootRef.current!.getBoundingClientRect().width/1000};e.currentTarget.setPointerCapture(e.pointerId);}}
+      onPointerDownCapture={e=>{if(!editable||e.button!==0)return;let node=(e.target as HTMLElement).closest<HTMLElement>('[data-text-layer]');if(!node)return;if(moveCopyGroup&&/^text:(title|subtitle|eyebrow|author)$/.test(node.dataset.textLayer||'')&&node.closest('.cover-copy'))node=node.closest<HTMLElement>('.cover-copy')!;e.preventDefault();e.stopPropagation();const id=node.dataset.textLayer!;onSelectLayer?.(id);const t=d.layerTransforms[id]||{x:0,y:0,scale:100};textDrag.current={node,id,...t,cx:e.clientX,cy:e.clientY,ratio:rootRef.current!.getBoundingClientRect().width/1000};e.currentTarget.setPointerCapture(e.pointerId);}}
       onPointerMove={e=>{const r=textDrag.current;if(!r)return;const x=r.x+(e.clientX-r.cx)/r.ratio,y=r.y+(e.clientY-r.cy)/r.ratio;r.node.style.translate=`${x}px ${y}px`;}}
       onPointerUp={e=>{const r=textDrag.current;if(!r)return;textDrag.current=null;onTransform?.(r.id,{x:Math.round(r.x+(e.clientX-r.cx)/r.ratio),y:Math.round(r.y+(e.clientY-r.cy)/r.ratio),scale:r.scale});if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}
       onPointerCancel={()=>{const r=textDrag.current;if(r)r.node.style.translate=`${r.x}px ${r.y}px`;textDrag.current=null;}}
@@ -182,7 +185,7 @@ export const CoverCanvas = forwardRef<
             <span />
             <span>{d.issue}</span>
           </div>
-          <div className="cover-copy" ref={copyRef}>
+          <div className="cover-copy" ref={copyRef}><div className="layout-copy-frame editable-layout-decoration"/><div className="layout-copy-before editable-layout-decoration"/><div className="layout-copy-after editable-layout-decoration"/>
             <div className="cover-eyebrow">{d.eyebrow}</div>
             <h2 className="cover-title">{d.title || "写下你的标题"}</h2>
             <div className="cover-rule" />
@@ -196,12 +199,12 @@ export const CoverCanvas = forwardRef<
         </>
       )}
       {d.watermarkVisible && (
-        <SurfacePattern
+        <div className="pattern-move-layer"><SurfacePattern
           kind={d.watermark}
           color={d.watermarkColor || p.accent}
           opacity={d.watermarkOpacity / 100}
           scale={d.watermarkScale}
-        />
+        /></div>
       )}
       {d.showThemeArtwork && (
         <div
@@ -251,6 +254,7 @@ export const CoverCanvas = forwardRef<
           />
         </div>
       )}
+      <div className="layout-root-after editable-layout-decoration"/>
       {d.showGuides && !preview && (
         <div className="safe-guides" data-export-ignore="true">
           <span>安全区域</span>

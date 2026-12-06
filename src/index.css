@@ -5085,3 +5085,19 @@ body,
 /* Portrait text-side rules follow copy rather than a fixed layout box. */
 .cover-canvas:not(.square-cover):is([data-composition="p-editorial"],[data-composition="exhibit"]) .cover-copy{--copy-hug:1;height:auto!important;min-height:0!important;bottom:auto!important;display:flow-root!important}
 .cover-canvas .cover-copy :is(.cover-eyebrow,.cover-subtitle,.cover-author):empty{display:none!important}
+/* Copy starts independently of the brand anchor. */
+.cover-canvas[data-composition="left"] .cover-copy{left:135px!important;top:125px!important;width:420px!important}
+.cover-canvas[data-composition="exhibit"] .cover-copy{left:130px!important;top:135px!important;width:350px!important}
+.cover-canvas[data-composition="top"] .cover-copy{left:125px!important;width:750px!important}
+.cover-canvas[data-composition="p-minimal"] .cover-copy{left:155px!important;width:690px!important}
+.editable-layout-decoration{display:none;box-sizing:border-box}.real-root-after:after,.real-copy-before:before,.real-copy-after:after{content:none!important}
+.cover-copy>.cover-title,.cover-copy>.cover-eyebrow,.cover-copy>.cover-subtitle,.cover-copy>.cover-author,.cover-copy>.cover-rule{position:relative;z-index:1}
+.layout-grip{position:absolute;left:-9px;top:-9px;width:18px;height:18px;min-height:18px;padding:0!important;display:grid;place-items:center;line-height:1!important;font:12px sans-serif!important;color:#f8d790!important;background:#23354be6!important;border:1px solid #d5b776!important;border-radius:4px;pointer-events:auto!important;touch-action:none;cursor:grab;z-index:20;box-shadow:0 1px 5px #0007}.layout-grip[hidden]{display:none!important}
+.pattern-move-layer{position:absolute;inset:0;pointer-events:none}.pattern-move-layer>.surface-pattern{width:100%;height:100%}
+.cover-canvas[data-editable="true"] [data-text-layer="text:copy"]{cursor:grab}.cover-canvas[data-editable="true"] .classic-canvas-scene svg[data-text-layer]{cursor:grab}
+.pattern-move-layer>.layout-grip{left:8px;top:8px}
+/* Independently moved decorations and text may leave the copy box; the canvas
+   remains the final clipping boundary. */
+.cover-canvas .cover-copy{overflow:visible!important}
+/* Structural layout frames stay available independently of theme ornaments. */
+.cover-canvas[data-decoration-visible="false"]:is([data-composition="split"],[data-composition="doubleframe"],[data-composition="archframe"],[data-composition="ovalframe"],[data-composition="cornerframe"],[data-composition="centerband"],[data-composition="p-frame"],[data-composition="p-split"]):after{display:block!important}
