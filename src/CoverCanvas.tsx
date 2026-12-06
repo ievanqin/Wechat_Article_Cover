@@ -22,6 +22,7 @@ export const CoverCanvas = forwardRef<
   const rootRef = useRef<HTMLDivElement>(null);
   const drag=useRef<{id:string;clientX:number;clientY:number;x:number;y:number;scale:number;ratio:number;resize:boolean;node:HTMLDivElement;value:{x:number;y:number;scale:number}}|null>(null);
   useLayoutEffect(() => {
+    if(rootRef.current?.dataset.layerModel)prepareCanvasLayers(rootRef.current,d,editable);
     for(const [key,value] of Object.entries(d.textSizes)){const text=String(d[key as keyof Design]||"").trim();if(text)rootRef.current?.querySelectorAll<HTMLElement>(".classic-canvas-scene *").forEach(node=>{if(!node.childElementCount&&node.textContent?.trim()===text)node.style.setProperty("font-size",value+"px","important");});}
     rootRef.current?.querySelectorAll<HTMLElement>('.classic-canvas-scene .font-black').forEach(n=>{if(d.titleLineHeight!==undefined)n.style.setProperty('line-height',String(d.titleLineHeight),'important');else n.style.removeProperty('line-height');});
     rootRef.current?.querySelectorAll<HTMLElement>('.classic-canvas-scene .font-medium').forEach(n=>{if(d.textGap!==undefined)n.style.setProperty('margin-top',d.textGap+'px','important');else n.style.removeProperty('margin-top');});
@@ -114,7 +115,7 @@ export const CoverCanvas = forwardRef<
     : layout.variant % (layout.family === "classic" ? 12 : 6);
   return (
     <div
-      onPointerDownCapture={e=>{if(!editable||e.button!==0)return;let node=(e.target as HTMLElement).closest<HTMLElement>('[data-text-layer]');if(!node)return;if(moveCopyGroup&&/^text:(title|subtitle|eyebrow|author)$/.test(node.dataset.textLayer||'')&&node.closest('.cover-copy'))node=node.closest<HTMLElement>('.cover-copy')!;e.preventDefault();e.stopPropagation();const id=node.dataset.textLayer!;onSelectLayer?.(id);const t=d.layerTransforms[id]||{x:0,y:0,scale:100};textDrag.current={node,id,...t,cx:e.clientX,cy:e.clientY,ratio:rootRef.current!.getBoundingClientRect().width/1000};e.currentTarget.setPointerCapture(e.pointerId);}}
+      onPointerDownCapture={e=>{if(!editable||e.button!==0)return;let node=(e.target as HTMLElement).closest<HTMLElement>('[data-text-layer]');if(!node)return;if(node.dataset.layerHandle){node=rootRef.current!.querySelector<HTMLElement>('[data-text-layer="'+node.dataset.textLayer+'"]:not(.layout-grip)');if(!node)return;}if(moveCopyGroup&&/^text:(title|subtitle|eyebrow|author)$/.test(node.dataset.textLayer||'')&&node.closest('.cover-copy'))node=node.closest<HTMLElement>('.cover-copy')!;e.preventDefault();e.stopPropagation();const id=node.dataset.textLayer!;onSelectLayer?.(id);const t=d.layerTransforms[id]||{x:0,y:0,scale:100};textDrag.current={node,id,...t,cx:e.clientX,cy:e.clientY,ratio:rootRef.current!.getBoundingClientRect().width/1000};e.currentTarget.setPointerCapture(e.pointerId);}}
       onPointerMove={e=>{const r=textDrag.current;if(!r)return;const x=r.x+(e.clientX-r.cx)/r.ratio,y=r.y+(e.clientY-r.cy)/r.ratio;r.node.style.translate=`${x}px ${y}px`;}}
       onPointerUp={e=>{const r=textDrag.current;if(!r)return;textDrag.current=null;onTransform?.(r.id,{x:Math.round(r.x+(e.clientX-r.cx)/r.ratio),y:Math.round(r.y+(e.clientY-r.cy)/r.ratio),scale:r.scale});if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}
       onPointerCancel={()=>{const r=textDrag.current;if(r)r.node.style.translate=`${r.x}px ${r.y}px`;textDrag.current=null;}}
@@ -255,6 +256,7 @@ export const CoverCanvas = forwardRef<
         </div>
       )}
       <div className="layout-root-after editable-layout-decoration"/>
+      <div className="layout-drag-handles" data-export-ignore="true"/>
       {d.showGuides && !preview && (
         <div className="safe-guides" data-export-ignore="true">
           <span>安全区域</span>

@@ -5101,3 +5101,4 @@ body,
 .cover-canvas .cover-copy{overflow:visible!important}
 /* Structural layout frames stay available independently of theme ornaments. */
 .cover-canvas[data-decoration-visible="false"]:is([data-composition="split"],[data-composition="doubleframe"],[data-composition="archframe"],[data-composition="ovalframe"],[data-composition="cornerframe"],[data-composition="centerband"],[data-composition="p-frame"],[data-composition="p-split"]):after{display:block!important}
+.layout-drag-handles{position:absolute;inset:0;pointer-events:none;z-index:100}.layout-drag-handles>.layout-grip{pointer-events:auto!important}
