@@ -1,3 +1,5 @@
+import {PowerArt} from "./PowerArt";
+import {POWER_SCENES} from "./catalog";
 import { ExpressiveArt } from "./ExpressiveArt";
 import { EXPRESSIVE_SCENES } from "./catalog";
 import { AiTechArt } from "./AiTechArt";
@@ -77,6 +79,8 @@ export function RichScene({
   if(ascent)return <AscentArt kind={ascent} accent={accent} thumbnail={thumbnail}/>;
   const story=STORY_SCENES[originalFamily];
   if(story)return <CinemaMysteryArt kind={story} accent={accent} thumbnail={thumbnail}/>;
+  const power=POWER_SCENES[originalFamily];
+  if(power)return <PowerArt kind={power} accent={accent} thumbnail={thumbnail}/>;
   const invest=INVEST_SCENES[originalFamily];
   if(invest)return <InvestmentArt kind={invest} accent={accent} thumbnail={thumbnail}/>;
   const epicspace=EPIC_SPACE_SCENES[originalFamily];

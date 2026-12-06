@@ -1,3 +1,4 @@
+import {PowerArt} from "./PowerArt";
 import { ExpressiveArt } from "./ExpressiveArt";
 import { AiTechArt } from "./AiTechArt";
 import {RasterArt} from "./RasterArt";
@@ -177,6 +178,7 @@ export function MotifArt({
   }
   if(id.startsWith("ascent:")) return <AscentArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("story:")) return <CinemaMysteryArt kind={id.slice(6)} accent={color} thumbnail={thumbnail}/>;
+  if(id.startsWith("power:"))return <PowerArt kind={id.slice(6)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("invest:")) return <InvestmentArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("epicspace:")) return <EpicSpaceArt kind={id.slice(10)} accent={color} thumbnail={thumbnail}/>;
   if(id.startsWith("zodiac:")) return <ZodiacArt kind={id.slice(7)} accent={color} thumbnail={thumbnail}/>;
