@@ -597,6 +597,10 @@ export const FAMILIES = [
 {"id": "powercupped", "name": "掌中乾坤", "en": "POWERCUPPED", "desc": "托举巨掌 · 掌中的秩序球体", "color": "#10282b"},
 {"id": "powergosiege", "name": "一气之争", "en": "POWERGOSIEGE", "desc": "围棋围困 · 黑白之间的生路", "color": "#28201d"},
 {"id": "powergomove", "name": "落子无声", "en": "POWERGOMOVE", "desc": "大手拈白 · 下一步的抉择", "color": "#1b2030"},
+{"id": "poweroverhand1", "name": "覆手之下1", "en": "POWEROVERHAND1", "desc": "手背俯覆 · 指甲指节与掌骨轮廓", "color": "#172131"},
+{"id": "poweroverhand2", "name": "覆手之下2", "en": "POWEROVERHAND2", "desc": "侧掌如檐 · 笼罩人群的巨手", "color": "#22202a"},
+{"id": "poweroverhand3", "name": "覆手之下3", "en": "POWEROVERHAND3", "desc": "半握压势 · 拇指与弯曲指节", "color": "#152825"},
+{"id": "poweroverhand4", "name": "覆手之下4", "en": "POWEROVERHAND4", "desc": "掌纹提线 · 指尖下的木偶", "color": "#231c29"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -768,6 +772,10 @@ const newColors: [string, string, string, string, Family][] = [
 ["掌中乾坤", "#10282b", "#f6efe2", "#b4d4bf", "powercupped"],
 ["一气之争", "#28201d", "#f6efe2", "#d5ba8c", "powergosiege"],
 ["落子无声", "#1b2030", "#f6efe2", "#b9cadc", "powergomove"],
+["覆手之下1", "#172131", "#f6efe2", "#dfbea1", "poweroverhand1"],
+["覆手之下2", "#22202a", "#f6efe2", "#d4b58b", "poweroverhand2"],
+["覆手之下3", "#152825", "#f6efe2", "#c4c7a2", "poweroverhand3"],
+["覆手之下4", "#231c29", "#f6efe2", "#deb3ad", "poweroverhand4"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -790,6 +798,11 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+poweroverhand1:["覆手之下1 · 侧场", "覆手之下1 · 对开", "覆手之下1 · 中轴"],
+poweroverhand2:["覆手之下2 · 侧场", "覆手之下2 · 对开", "覆手之下2 · 中轴"],
+poweroverhand3:["覆手之下3 · 侧场", "覆手之下3 · 对开", "覆手之下3 · 中轴"],
+poweroverhand4:["覆手之下4 · 侧场", "覆手之下4 · 对开", "覆手之下4 · 中轴"],
+
 powerpuppet:["悬掌操偶 · 侧场", "悬掌操偶 · 对开", "悬掌操偶 · 中轴"],
 powershadow:["掌影之下 · 侧场", "掌影之下 · 对开", "掌影之下 · 中轴"],
 powercupped:["掌中乾坤 · 侧场", "掌中乾坤 · 对开", "掌中乾坤 · 中轴"],
@@ -1530,6 +1543,11 @@ export const INITIAL: Design = {
   font: "serif",
 };
 export const PRESETS: Record<Family, Partial<Design>> = {
+poweroverhand1:{palette:PALETTES.find(p=>p.family==="poweroverhand1")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+poweroverhand2:{palette:PALETTES.find(p=>p.family==="poweroverhand2")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+poweroverhand3:{palette:PALETTES.find(p=>p.family==="poweroverhand3")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+poweroverhand4:{palette:PALETTES.find(p=>p.family==="poweroverhand4")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+
 powerpuppet:{palette:PALETTES.find(p=>p.family==="powerpuppet")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 powershadow:{palette:PALETTES.find(p=>p.family==="powershadow")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 powercupped:{palette:PALETTES.find(p=>p.family==="powercupped")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2401,7 +2419,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
-{"id": "power-politics", "name": "官场与权力", "families": ["powerhand", "powerchess", "powerstairs", "powerseal", "powerstrings", "powerthrone","powerpuppet","powershadow","powercupped","powergosiege","powergomove"]},
+{"id": "power-politics", "name": "官场与权力", "families": ["powerhand", "powerchess", "powerstairs", "powerseal", "powerstrings", "powerthrone","powerpuppet","powershadow","powercupped","powergosiege","powergomove","poweroverhand1","poweroverhand2","poweroverhand3","poweroverhand4"]},
 {"id": "zodiac", "name": "十二生肖", "families": ["zodiac0", "zodiac1", "zodiac2", "zodiac3", "zodiac4", "zodiac5", "zodiac6", "zodiac7", "zodiac8", "zodiac9", "zodiac10", "zodiac11"]},
 {"id": "epic-space", "name": "宏大科幻", "families": ["epicufo", "epicfleet", "epicwormhole", "epicrobot", "epicjump", "epicstation"]},
 {"id": "investment", "name": "投资与财富", "families": ["newcoinflow","newbalance","newingot","newvault","investleverage", "investstocks", "investcoins"]},
@@ -2735,7 +2753,9 @@ MOTIFS.push({id:'raster:ai-chip',name:'光子神经芯片 · 透明立体',famil
 export const EXPRESSIVE_SCENES: Partial<Record<Family,string>> = {"newcontour": "contour-flat", "newtunnel": "tunnel", "newshards": "shard-flat", "newcrown": "crown", "newloops": "loop-flat", "newinflated": "inflated", "newcutout": "cutout-flat", "newbridge": "bridge", "newcoinflow": "coinflow-flat", "newbalance": "balance-flat", "newingot": "ingot", "newvault": "vault"};
 MOTIFS.push(...[["contour-flat", "拓扑织线", "newcontour"], ["tunnel", "扭转隧道", "newtunnel"], ["shard-flat", "光谱切面", "newshards"], ["crown", "琉璃冠冕", "newcrown"], ["loop-flat", "糖胶回路", "newloops"], ["inflated", "充气花核", "newinflated"], ["cutout-flat", "跃色切片", "newcutout"], ["bridge", "悖论之桥", "newbridge"], ["coinflow-flat", "流金轨迹", "newcoinflow"], ["balance-flat", "财富天平", "newbalance"], ["ingot", "液金元宝", "newingot"], ["vault", "晶体金库", "newvault"]].map(([id,name,family])=>({id:"expressive:"+id,name,category:"center" as const,family:family as Family,shape:-10})));
 
-export const POWER_SCENES:Partial<Record<Family,string>>={"powerpuppet":"hand-puppet","powershadow":"hand-shadow","powercupped":"hand-cupped","powergosiege":"go-siege","powergomove":"go-move","powerhand": "hand", "powerchess": "go-duel", "powerstairs": "stairs", "powerseal": "seal", "powerstrings": "strings", "powerthrone": "throne"};
+export const POWER_SCENES:Partial<Record<Family,string>>={"poweroverhand1":"overhand-1","poweroverhand2":"overhand-2","poweroverhand3":"overhand-3","poweroverhand4":"overhand-4","powerpuppet":"hand-puppet","powershadow":"hand-shadow","powercupped":"hand-cupped","powergosiege":"go-siege","powergomove":"go-move","powerhand": "hand", "powerchess": "go-duel", "powerstairs": "stairs", "powerseal": "seal", "powerstrings": "strings", "powerthrone": "throne"};
 MOTIFS.push(...[["hand-only", "笼罩的大手", "powerhand"], ["chess-piece", "金色权棋", "powerchess"], ["go-only", "黑白棋局", "powerchess"], ["stairs-only", "向上权阶", "powerstairs"], ["seal-only", "立体朱印", "powerseal"], ["strings-only", "悬丝木偶", "powerstrings"], ["crown-only", "金属冠冕", "powerthrone"], ["throne-only", "空置权座", "powerthrone"]].map(([kind,name,family])=>({id:"power:"+kind,name,category:"center" as const,family:family as Family,shape:-14})));
 
 MOTIFS.push(...[["hand-puppet-only", "巨手与提线木偶", "powerpuppet"], ["hand-shadow-only", "压迫感指掌", "powershadow"], ["hand-cupped-only", "掌中秩序球", "powercupped"], ["go-siege-only", "围棋最后一气", "powergosiege"], ["go-move-only", "拈子落局", "powergomove"]].map(([kind,name,family])=>({id:"power:"+kind,name,category:"center" as const,family:family as Family,shape:-14})));
+
+MOTIFS.push(...[["overhand-1-only", "覆手之下1 · 清晰手形", "poweroverhand1"], ["overhand-2-only", "覆手之下2 · 清晰手形", "poweroverhand2"], ["overhand-3-only", "覆手之下3 · 清晰手形", "poweroverhand3"], ["overhand-4-only", "覆手之下4 · 清晰手形", "poweroverhand4"]].map(([kind,name,family])=>({id:"power:"+kind,name,category:"center" as const,family:family as Family,shape:-14})));
