@@ -1,3 +1,5 @@
+import {AdventureArt} from "./AdventureArt";
+import {ADVENTURE_SCENES} from "./catalog";
 import {PowerArt} from "./PowerArt";
 import {POWER_SCENES} from "./catalog";
 import { ExpressiveArt } from "./ExpressiveArt";
@@ -79,6 +81,7 @@ export function RichScene({
   if(ascent)return <AscentArt kind={ascent} accent={accent} thumbnail={thumbnail}/>;
   const story=STORY_SCENES[originalFamily];
   if(story)return <CinemaMysteryArt kind={story} accent={accent} thumbnail={thumbnail}/>;
+  const adventure=ADVENTURE_SCENES[originalFamily];if(adventure)return <AdventureArt kind={adventure} accent={accent} thumbnail={thumbnail}/>;
   const power=POWER_SCENES[originalFamily];
   if(power)return <PowerArt kind={power} accent={accent} thumbnail={thumbnail}/>;
   const invest=INVEST_SCENES[originalFamily];

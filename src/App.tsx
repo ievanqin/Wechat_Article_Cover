@@ -499,7 +499,7 @@ function App() {
       exporting.current = false;
     }
   }
-  const assetGroups=[['all','全部'],['raster','透明插画 / 写实'],['books','书籍与阅读'],['ancient','古风与人物'],['space','太空与科幻'],['movie','电影'],['mystery','推理与谜境'],['invest','投资与财富'],['power','官场与权力'],['zodiac','十二生肖'],['brain','大脑与 AI 科技'],['ascent','上升与突破'],['water','海洋与水纹'],['landscape','山水与自然'],['3d','立体与抽象'],['emoji','Emoji 场景'],['classic','原版经典'],['other','装饰与其他']];
+  const assetGroups=[['all','全部'],['raster','透明插画 / 写实'],['books','书籍与阅读'],['ancient','古风与人物'],['space','太空与科幻'],['movie','电影'],['mystery','推理与谜境'],['invest','投资与财富'],['power','官场与权力'],['adventure','冒险与远航'],['zodiac','十二生肖'],['brain','大脑与 AI 科技'],['ascent','上升与突破'],['water','海洋与水纹'],['landscape','山水与自然'],['3d','立体与抽象'],['emoji','Emoji 场景'],['classic','原版经典'],['other','装饰与其他']];
   const assetCategory=(m:(typeof MOTIFS)[number])=>{
     if(m.id.startsWith('raster:'))return 'raster';
     if(m.id.startsWith('original:'))return 'classic';
@@ -507,6 +507,7 @@ function App() {
     if(m.family.startsWith('zodiac'))return 'zodiac';
     if(/电影|开机|胶卷|放映/.test(m.name)||m.family.startsWith('cine'))return 'movie';
     if(m.family.startsWith('enigma')||/悬疑|谜|线索|迷雾/.test(m.name))return 'mystery';
+    if(m.family.startsWith('adventure'))return 'adventure';
     if(m.family.startsWith('power')||m.id.startsWith('power:'))return 'power';
     if(m.family.startsWith('invest')||['newcoinflow','newbalance','newingot','newvault'].includes(m.family)||/金币|股票|杠杆|金融/.test(m.name))return 'invest';
     if(m.id.startsWith('aitech:')||m.family.startsWith('ai')||m.id.startsWith('brain:')||/脑|神经|意识/.test(m.name))return 'brain';

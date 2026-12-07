@@ -605,6 +605,9 @@ export const FAMILIES = [
 {"id": "powerstairs2", "name": "登阶入局2", "en": "POWERSTAIRS2", "desc": "正面阶梯 · 双门敞开 · 仰望者", "color": "#1c2430"},
 {"id": "powerstairs3", "name": "登阶入局3", "en": "POWERSTAIRS3", "desc": "悬浮石阶 · 光环之门 · 攀登者", "color": "#171f32"},
 {"id": "powerstairs4", "name": "登阶入局4", "en": "POWERSTAIRS4", "desc": "石质长阶 · 拱形门洞 · 门前的人", "color": "#1b2929"},
+{"id": "adventurepirate", "name": "黑帆远航", "en": "ADVENTUREPIRATE", "desc": "海盗帆船 · 风浪与未知", "color": "#102737"},
+{"id": "adventureisland", "name": "秘境小岛", "en": "ADVENTUREISLAND", "desc": "热带海岛 · 棕榈与落日", "color": "#123334"},
+{"id": "adventurecompass", "name": "越过海图", "en": "ADVENTURECOMPASS", "desc": "航海罗盘 · 群峰与探索", "color": "#142636"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -784,6 +787,9 @@ const newColors: [string, string, string, string, Family][] = [
 ["登阶入局2", "#1c2430", "#f6efe2", "#b9cbd9", "powerstairs2"],
 ["登阶入局3", "#171f32", "#f6efe2", "#b6c6ed", "powerstairs3"],
 ["登阶入局4", "#1b2929", "#f6efe2", "#c6cfb4", "powerstairs4"],
+["黑帆远航", "#102737", "#f5eedf", "#d5b882", "adventurepirate"],
+["秘境小岛", "#123334", "#f5eedf", "#edbb83", "adventureisland"],
+["越过海图", "#142636", "#f5eedf", "#aacfd8", "adventurecompass"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -806,6 +812,10 @@ export const PALETTES: Palette[] = [
   })),
 ];
 const names: Record<Family, string[]> = {
+adventurepirate:["黑帆远航 · 侧场", "黑帆远航 · 对开", "黑帆远航 · 中轴"],
+adventureisland:["秘境小岛 · 侧场", "秘境小岛 · 对开", "秘境小岛 · 中轴"],
+adventurecompass:["越过海图 · 侧场", "越过海图 · 对开", "越过海图 · 中轴"],
+
 powerstairs1:["登阶入局1 · 侧场", "登阶入局1 · 对开", "登阶入局1 · 中轴"],
 powerstairs2:["登阶入局2 · 侧场", "登阶入局2 · 对开", "登阶入局2 · 中轴"],
 powerstairs3:["登阶入局3 · 侧场", "登阶入局3 · 对开", "登阶入局3 · 中轴"],
@@ -1556,6 +1566,10 @@ export const INITIAL: Design = {
   font: "serif",
 };
 export const PRESETS: Record<Family, Partial<Design>> = {
+adventurepirate:{palette:PALETTES.find(p=>p.family==="adventurepirate")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+adventureisland:{palette:PALETTES.find(p=>p.family==="adventureisland")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+adventurecompass:{palette:PALETTES.find(p=>p.family==="adventurecompass")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+
 powerstairs1:{palette:PALETTES.find(p=>p.family==="powerstairs1")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 powerstairs2:{palette:PALETTES.find(p=>p.family==="powerstairs2")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 powerstairs3:{palette:PALETTES.find(p=>p.family==="powerstairs3")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2437,6 +2451,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id": "adventure-series", "name": "冒险与远航", "families": ["adventurepirate", "adventureisland", "adventurecompass"]},
 {"id": "power-politics", "name": "官场与权力", "families": ["powerhand", "powerchess", "powerstairs", "powerseal", "powerstrings", "powerthrone","powerpuppet","powershadow","powercupped","powergosiege","powergomove","poweroverhand1","poweroverhand2","poweroverhand3","poweroverhand4","powerstairs1","powerstairs2","powerstairs3","powerstairs4"]},
 {"id": "zodiac", "name": "十二生肖", "families": ["zodiac0", "zodiac1", "zodiac2", "zodiac3", "zodiac4", "zodiac5", "zodiac6", "zodiac7", "zodiac8", "zodiac9", "zodiac10", "zodiac11"]},
 {"id": "epic-space", "name": "宏大科幻", "families": ["epicufo", "epicfleet", "epicwormhole", "epicrobot", "epicjump", "epicstation"]},
@@ -2779,3 +2794,5 @@ MOTIFS.push(...[["hand-puppet-only", "巨手与提线木偶", "powerpuppet"], ["
 MOTIFS.push(...[["overhand-1-only", "覆手之下1 · 清晰手形", "poweroverhand1"], ["overhand-2-only", "覆手之下2 · 清晰手形", "poweroverhand2"], ["overhand-3-only", "覆手之下3 · 清晰手形", "poweroverhand3"], ["overhand-4-only", "覆手之下4 · 清晰手形", "poweroverhand4","powerstairs1","powerstairs2","powerstairs3","powerstairs4"]].map(([kind,name,family])=>({id:"power:"+kind,name,category:"center" as const,family:family as Family,shape:-14})));
 
 MOTIFS.push(...[["stair-ajar-only", "登阶入局1 · 阶梯与门", "powerstairs1"], ["stair-double-only", "登阶入局2 · 阶梯与门", "powerstairs2"], ["stair-ring-only", "登阶入局3 · 阶梯与门", "powerstairs3"], ["stair-arch-only", "登阶入局4 · 阶梯与门", "powerstairs4"]].map(([kind,name,family])=>({id:"power:"+kind,name,category:"center" as const,family:family as Family,shape:-14})));
+
+export const ADVENTURE_SCENES:Partial<Record<Family,string>>={"adventurepirate": "pirate", "adventureisland": "island", "adventurecompass": "compass"};
