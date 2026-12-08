@@ -443,7 +443,11 @@ function App() {
   const activeLayout = LAYOUTS.find((l) => l.id === d.layout) || LAYOUTS[0];
   const applyFamily = (family: Family) => {
     const { layout: _layout, ...style } = PRESETS[family];
-    update({ ...style, family, background: BACKGROUNDS.find(b=>b.family===family)!.id, showBackground:true, fillMode: "theme", fillColor: "" });
+    // Theme artwork follows the shared theme; independently added square elements stay intact.
+    const nextScene = "scene:" + family;
+    const squareElements = [...new Set([nextScene, ...(d.squareElements ?? []).filter(id => !id.startsWith("scene:") && !id.startsWith("emojiscene:"))])];
+    const squareHiddenLayers = (d.squareHiddenLayers ?? []).filter(id => id !== "artwork" && !id.startsWith("scene:") && !id.startsWith("emojiscene:"));
+    update({ ...style, family, squareElements, squareHiddenLayers, background: BACKGROUNDS.find(b=>b.family===family)!.id, showBackground:true, fillMode: "theme", fillColor: "" });
   };
   const toggleMotif = (id: string) => {
     const active = d.elements.includes(id);
