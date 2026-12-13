@@ -2,11 +2,11 @@ import { useId } from "react";
 import type { Design } from "./catalog";
 export function coverFill(d: Design, fallback: string): string | undefined {
   const a = d.fillColor || fallback,
-    b = d.gradientColor;
+    b = d.gradientColor || "#6754a2";
   if(d.fillMode === "split") {
     const blend=(d.splitBlend??40)/2,angle=d.gradientAngle*Math.PI/180;
     const x1=.5-Math.sin(angle)/2,y1=.5+Math.cos(angle)/2,x2=1-x1,y2=1-y1;
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" preserveAspectRatio="none"><defs><linearGradient id="l" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${d.splitLeftGradient?d.splitLeftEnd:a}"/></linearGradient><linearGradient id="r" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop stop-color="${b}"/><stop offset="1" stop-color="${d.splitRightGradient?d.splitRightEnd:b}"/></linearGradient><linearGradient id="m"><stop offset="${(50-blend)/100}" stop-color="black"/><stop offset="${(50+blend)/100}" stop-color="white"/></linearGradient><mask id="mask"><rect width="100%" height="100%" fill="url(#m)"/></mask></defs><rect width="100%" height="100%" fill="url(#l)"/><rect width="100%" height="100%" fill="url(#r)" mask="url(#mask)"/></svg>`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" preserveAspectRatio="none"><defs><linearGradient id="l" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${d.splitLeftGradient?d.splitLeftEnd:a}"/></linearGradient><linearGradient id="r" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop stop-color="${b}"/><stop offset="1" stop-color="${d.splitRightGradient?d.splitRightEnd:b}"/></linearGradient><linearGradient id="m"><stop offset="${(50-blend)/100}" stop-color="black"/><stop offset="${(50+blend)/100}" stop-color="white"/></linearGradient><mask id="mask" mask-type="luminance" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#m)"/></mask></defs><rect width="100%" height="100%" fill="url(#l)"/><rect width="100%" height="100%" fill="url(#r)" mask="url(#mask)"/></svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}") center/100% 100% no-repeat`;
 
   }

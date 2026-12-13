@@ -5290,7 +5290,7 @@ export function ClassicScene({
           <div
             className="absolute inset-0"
             style={{
-              background:
+              background: coverFill(d, palette.canvasBg) ? "none" :
                 "radial-gradient(circle at 22% 55%, rgba(14, 116, 144, 0.24) 0%, transparent 55%), radial-gradient(circle at 78% 45%, rgba(180, 83, 9, 0.24) 0%, transparent 55%)",
             }}
           />
@@ -5437,7 +5437,7 @@ export function ClassicScene({
           <div
             className="absolute inset-0"
             style={{
-              background: `radial-gradient(ellipse at center, ${effectiveLeftTint} 0%, rgba(12,10,8,0.85) 75%, ${effectiveRightTint} 100%)`,
+              background: coverFill(d, palette.canvasBg) ? "none" : `radial-gradient(ellipse at center, ${effectiveLeftTint} 0%, rgba(12,10,8,0.85) 75%, ${effectiveRightTint} 100%)`,
             }}
           />
           <div className="absolute inset-[3.8%] border-2 border-[#d4af37]/45 pointer-events-none" />
@@ -5544,7 +5544,7 @@ export function ClassicScene({
           <div
             className="absolute inset-0"
             style={{
-              background:
+              background: coverFill(d, palette.canvasBg) ? "none" :
                 "radial-gradient(circle at 72% 62%, rgba(220, 38, 38, 0.35) 0%, rgba(217, 119, 6, 0.15) 38%, #050608 75%)",
             }}
           />
@@ -5644,7 +5644,7 @@ export function ClassicScene({
           <div
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(125deg, ${effectiveLeftTint} 0%, rgba(16,24,38,0.82) 52%, ${effectiveRightTint} 100%)`,
+              background: coverFill(d, palette.canvasBg) ? "none" : `linear-gradient(125deg, ${effectiveLeftTint} 0%, rgba(16,24,38,0.82) 52%, ${effectiveRightTint} 100%)`,
             }}
           />
           <svg
