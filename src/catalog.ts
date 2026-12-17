@@ -614,6 +614,9 @@ export const FAMILIES = [
 {"id": "oceanbeacon", "name": "孤灯望海", "en": "OCEANBEACON", "desc": "孤岛灯塔 · 远海星光", "color": "#101e2b"},
 {"id": "oceantide", "name": "潮汐之门", "en": "OCEANTIDE", "desc": "环形潮汐 · 海天之门", "color": "#122a45"},
 {"id": "oceanabyss", "name": "深蓝之下", "en": "OCEANABYSS", "desc": "深海鲸影 · 光束与深渊", "color": "#071525"},
+{"id": "wealthcoins", "name": "财富涌流", "en": "WEALTHCOINS", "desc": "金币涡旋 · 财富轨道", "color": "#151d35"},
+{"id": "wealthgold", "name": "黄金时代", "en": "WEALTHGOLD", "desc": "金砖叠构 · 金属体积", "color": "#231b13"},
+{"id": "wealthchest", "name": "秘藏宝箱", "en": "WEALTHCHEST", "desc": "开启宝箱 · 宝石与金光", "color": "#182b2c"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -802,6 +805,9 @@ const newColors: [string, string, string, string, Family][] = [
 ["孤灯望海", "#101e2b", "#f5eedf", "#f4c383", "oceanbeacon"],
 ["潮汐之门", "#122a45", "#f5eedf", "#d0b9ff", "oceantide"],
 ["深蓝之下", "#071525", "#f5eedf", "#66dce3", "oceanabyss"],
+["财富涌流", "#151d35", "#f5eedf", "#e4bb67", "wealthcoins"],
+["黄金时代", "#231b13", "#f5eedf", "#f4ce75", "wealthgold"],
+["秘藏宝箱", "#182b2c", "#f5eedf", "#e6be68", "wealthchest"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -826,6 +832,9 @@ export const PALETTES: Palette[] = [
 const names: Record<Family, string[]> = {
 adventurepirate:["黑帆远航 · 侧场", "黑帆远航 · 对开", "黑帆远航 · 中轴"],
 adventureisland:["秘境小岛 · 侧场", "秘境小岛 · 对开", "秘境小岛 · 中轴"],
+wealthchest:["秘藏宝箱 · 侧场", "秘藏宝箱 · 对开", "秘藏宝箱 · 中轴"],
+wealthgold:["黄金时代 · 侧场", "黄金时代 · 对开", "黄金时代 · 中轴"],
+wealthcoins:["财富涌流 · 侧场", "财富涌流 · 对开", "财富涌流 · 中轴"],
 oceanabyss:["深蓝之下 · 侧场", "深蓝之下 · 对开", "深蓝之下 · 中轴"],
 oceantide:["潮汐之门 · 侧场", "潮汐之门 · 对开", "潮汐之门 · 中轴"],
 oceanbeacon:["孤灯望海 · 侧场", "孤灯望海 · 对开", "孤灯望海 · 中轴"],
@@ -1586,6 +1595,9 @@ export const INITIAL: Design = {
 export const PRESETS: Record<Family, Partial<Design>> = {
 adventurepirate:{palette:PALETTES.find(p=>p.family==="adventurepirate")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 adventureisland:{palette:PALETTES.find(p=>p.family==="adventureisland")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+wealthchest:{palette:PALETTES.find(p=>p.family==="wealthchest")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+wealthgold:{palette:PALETTES.find(p=>p.family==="wealthgold")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+wealthcoins:{palette:PALETTES.find(p=>p.family==="wealthcoins")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 oceanabyss:{palette:PALETTES.find(p=>p.family==="oceanabyss")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 oceantide:{palette:PALETTES.find(p=>p.family==="oceantide")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 oceanbeacon:{palette:PALETTES.find(p=>p.family==="oceanbeacon")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2475,6 +2487,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id":"treasure-gold","name":"宝藏与黄金","families":["wealthchest","wealthgold","wealthcoins"]},
 {"id":"ocean-voyage","name":"大海与潮汐","families":["oceanabyss","oceantide","oceanbeacon","oceanswell"]},
 {"id": "adventure-series", "name": "冒险与远航", "families": ["adventurepirate", "adventureisland", "adventurecompass"]},
 {"id": "power-politics", "name": "官场与权力", "families": ["poweradrift","powerundertow","powerhand", "powerchess", "powerstairs", "powerseal", "powerstrings", "powerthrone","powerpuppet","powershadow","powercupped","powergosiege","powergomove","poweroverhand1","poweroverhand2","poweroverhand3","poweroverhand4","powerstairs1","powerstairs2","powerstairs3","powerstairs4"]},
@@ -2820,4 +2833,4 @@ MOTIFS.push(...[["overhand-1-only", "覆手之下1 · 清晰手形", "poweroverh
 
 MOTIFS.push(...[["stair-ajar-only", "登阶入局1 · 阶梯与门", "powerstairs1"], ["stair-double-only", "登阶入局2 · 阶梯与门", "powerstairs2"], ["stair-ring-only", "登阶入局3 · 阶梯与门", "powerstairs3"], ["stair-arch-only", "登阶入局4 · 阶梯与门", "powerstairs4"]].map(([kind,name,family])=>({id:"power:"+kind,name,category:"center" as const,family:family as Family,shape:-14})));
 
-export const ADVENTURE_SCENES:Partial<Record<Family,string>>={"powerundertow":"undertow","poweradrift":"adrift","oceanswell":"swell","oceanbeacon":"beacon","oceantide":"tide","oceanabyss":"abyss","adventurepirate": "pirate", "adventureisland": "island", "adventurecompass": "compass"};
+export const ADVENTURE_SCENES:Partial<Record<Family,string>>={"wealthcoins":"coins","wealthgold":"gold","wealthchest":"chest","powerundertow":"undertow","poweradrift":"adrift","oceanswell":"swell","oceanbeacon":"beacon","oceantide":"tide","oceanabyss":"abyss","adventurepirate": "pirate", "adventureisland": "island", "adventurecompass": "compass"};

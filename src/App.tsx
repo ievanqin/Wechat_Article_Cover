@@ -447,7 +447,7 @@ function App() {
     const nextScene = "scene:" + family;
     const squareElements = [...new Set([nextScene, ...(d.squareElements ?? []).filter(id => !id.startsWith("scene:") && !id.startsWith("emojiscene:"))])];
     const squareHiddenLayers = (d.squareHiddenLayers ?? []).filter(id => id !== "artwork" && !id.startsWith("scene:") && !id.startsWith("emojiscene:"));
-    update({ ...style, family, squareElements, squareHiddenLayers, background: BACKGROUNDS.find(b=>b.family===family)!.id, showBackground:true, fillMode: "theme", fillColor: "" });
+    update({ ...style, family, squareElements, squareHiddenLayers, background: BACKGROUNDS.find(b=>b.family===family)!.id, showBackground:true, fillMode: "theme", fillColor: "", gradientColor: PALETTES.find(p=>p.family===family)!.accent, splitLeftEnd:PALETTES.find(p=>p.family===family)!.accent, splitRightEnd:PALETTES.find(p=>p.family===family)!.bg });
   };
   const toggleMotif = (id: string) => {
     const active = d.elements.includes(id);
@@ -673,6 +673,7 @@ function App() {
                       : "用一个小小的意象，让画面更有故事。"}
               </p>
             </div>
+            {tab === "copy" && dualCover && !bodyMode && <button className="square-clear" onClick={()=>update({squareTitle:d.title})}>同步横图标题到方图</button>}
             {tab === "copy" && !squareEditing && (
               <>
                 <div className="section-label">
@@ -1059,7 +1060,7 @@ function App() {
                         d.fillMode === id ||
                         (id === "solid" && d.fillMode === "theme")
                       }
-                      onClick={() => {setColorTarget("base");update({ fillMode: id });}}
+                      onClick={() => {setColorTarget("base");update({ fillMode: id, ...(["theme","solid"].includes(d.fillMode)&&id!=="solid"?{fillColor:d.fillColor||palette.bg,gradientColor:palette.accent,splitLeftEnd:palette.accent,splitRightEnd:d.fillColor||palette.bg,splitLeftGradient:true,splitRightGradient:true}:{}) });}}
                     >
                       {name}
                     </button>
