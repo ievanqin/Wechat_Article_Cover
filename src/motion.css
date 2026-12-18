@@ -1,0 +1,26 @@
+.family-grid .motion-card{position:relative;isolation:isolate;overflow:hidden;perspective:800px;touch-action:manipulation}
+.motion-stage{display:block;position:relative;height:118px;overflow:hidden;pointer-events:none;border-radius:7px;transition:transform .4s ease}
+.motion-stage svg.rich-scene{position:absolute;inset:0;width:100%;height:100%;transform:none;opacity:1}
+.motion-card strong{display:block;white-space:nowrap;min-height:32px}
+.motion-card[data-effect=tilt]:hover .motion-stage{transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .06s}
+.glass-pane{position:absolute;inset:24% 20%;border:1px solid #ffffff90;background:rgba(255,255,255,.15);backdrop-filter:blur(16px);border-radius:12px;transform:rotate(-18deg)}
+@property --beam-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.motion-card[data-effect=beam] .motion-stage:after{content:'';position:absolute;inset:3px;border-radius:8px;padding:2px;background:conic-gradient(from var(--beam-angle),transparent 72%,#5a75ef,#fff 98%,transparent);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:beam-spin 4s linear infinite;filter:drop-shadow(0 0 4px #8aaaff)}
+@keyframes beam-spin{to{--beam-angle:360deg}}
+.motion-card[data-effect=spot]:after{content:'';position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle 92px at var(--x) var(--y),#ffdfab55,transparent);transition:opacity .35s}
+.motion-card[data-effect=spot]:hover:after{opacity:1}
+.motion-card[data-effect=lens]:hover .optic{transform:translate(var(--ox),var(--oy));transition:transform .07s}
+.motion-card[data-effect=magnet] .motion-stage{transform:translate(var(--mx,0),var(--my,0));transition:transform .45s cubic-bezier(.17,1.6,.5,1)}
+.motion-stage .aurora-orb{animation:aurora-drift 12s ease-in-out infinite alternate;filter:blur(14px)}
+.motion-stage .aurora-orb:nth-child(2){animation-delay:-8s}.motion-stage .aurora-orb:nth-child(3){animation-delay:-4s}
+@keyframes aurora-drift{0%,100%{transform:translate(-36px,18px)}50%{transform:translate(48px,-29px)}}
+.goo-indicator{position:absolute;bottom:9px;left:20%;height:6px;width:21%;background:#f4caff;border-radius:20px;box-shadow:0 0 7px #c391ff}
+.motion-card[data-effect=goo]:hover .goo-indicator,.motion-card[data-effect=goo][aria-pressed=true] .goo-indicator{animation:goo-slide .6s both}
+@keyframes goo-slide{0%{left:20%}50%{width:60%;left:20%}100%{left:59%;width:21%}}
+.trail-point,.wave-click{position:absolute;display:block;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#9582ff;box-shadow:0 0 9px #548cff;animation:trail-fade .48s both}
+@keyframes trail-fade{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-50%) scale(.05);opacity:0}}
+.motion-card[data-effect=soft] .motion-stage{background:#e4e8ee;box-shadow:inset 5px 5px 9px #fff,inset -6px -6px 10px #a9b6cb}
+.motion-card[data-effect=soft]:active .motion-stage{box-shadow:inset 7px 7px 14px #aab6ca,inset -7px -7px 14px white;transform:scale(.97)}
+.wave-click{width:54px;height:54px;background:#96dfff88;animation:wave-expand .65s ease-out both}
+@keyframes wave-expand{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.motion-card *,.motion-card:after,.motion-stage:after{animation:none!important;transition:none!important}.motion-card .motion-stage{transform:none!important}}

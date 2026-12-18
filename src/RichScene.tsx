@@ -1,3 +1,4 @@
+import {MotionArt} from "./MotionArt";
 import {EditionArt,type Material} from "./EditionArt";
 import {StorybookArt} from "./StorybookArt";
 import {STORYBOOK_SCENES} from "./catalog";
@@ -84,6 +85,7 @@ export function RichScene({
   if(ascent)return <AscentArt kind={ascent} accent={accent} thumbnail={thumbnail}/>;
   const story=STORY_SCENES[originalFamily];
   if(story)return <CinemaMysteryArt kind={story} accent={accent} thumbnail={thumbnail}/>;
+  if(originalFamily.startsWith('motion'))return <MotionArt kind={originalFamily.slice(6)} thumbnail={thumbnail}/>;
   if(originalFamily.startsWith('edition'))return <EditionArt kind={originalFamily.slice(7) as Material} thumbnail={thumbnail}/>;
   const storybook=STORYBOOK_SCENES[originalFamily];if(storybook)return <StorybookArt kind={storybook} accent={accent} thumbnail={thumbnail}/>;
   const adventure=ADVENTURE_SCENES[originalFamily];if(adventure)return <AdventureArt kind={adventure} accent={accent} thumbnail={thumbnail}/>;

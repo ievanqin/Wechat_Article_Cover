@@ -1,3 +1,4 @@
+import {MotionCard} from "./MotionArt";
 import type {CanvasLayer} from "./CanvasEditableLayers";
 import {SquareLayers} from "./SquareLayers";
 import {SquareControls} from "./SquareControls";
@@ -511,6 +512,7 @@ function App() {
     if(m.family.startsWith('zodiac'))return 'zodiac';
     if(/电影|开机|胶卷|放映/.test(m.name)||m.family.startsWith('cine'))return 'movie';
     if(m.family.startsWith('enigma')||/悬疑|谜|线索|迷雾/.test(m.name))return 'mystery';
+    if(m.family.startsWith('motion'))return '3d';
     if(m.family.startsWith('edition'))return '3d';
     if(m.family.startsWith('storybook'))return 'storybook';
     if(m.family.startsWith('adventure'))return 'adventure';
@@ -903,7 +905,7 @@ function App() {
                           THEME_GROUPS.find((g) => g.id === themeFilter)
                             ?.families as readonly string[]
                         )?.includes(f.id),
-                  ).map((f) => (
+                  ).map((f) => f.id.startsWith("motion") ? <MotionCard key={f.id} theme={f} selected={d.family===f.id} apply={()=>applyFamily(f.id)}/> : (
                     <button
                       key={f.id}
                       className={d.family === f.id ? "selected" : ""}
