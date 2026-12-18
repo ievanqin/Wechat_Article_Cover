@@ -614,6 +614,10 @@ export const FAMILIES = [
 {"id": "oceanbeacon", "name": "孤灯望海", "en": "OCEANBEACON", "desc": "孤岛灯塔 · 远海星光", "color": "#101e2b"},
 {"id": "oceantide", "name": "潮汐之门", "en": "OCEANTIDE", "desc": "环形潮汐 · 海天之门", "color": "#122a45"},
 {"id": "oceanabyss", "name": "深蓝之下", "en": "OCEANABYSS", "desc": "深海鲸影 · 光束与深渊", "color": "#071525"},
+{"id": "storybookcoffee", "name": "花园慢咖啡", "en": "STORYBOOKCOFFEE", "desc": "咖啡与绿植 · 手绘生活", "color": "#f1e1c8"},
+{"id": "storybookwhale", "name": "鲸游星河", "en": "STORYBOOKWHALE", "desc": "月牙与鲸 · 梦幻童话", "color": "#263754"},
+{"id": "storybookcity", "name": "月下猫城", "en": "STORYBOOKCITY", "desc": "屋顶与小猫 · 暮色故事", "color": "#272f49"},
+{"id": "storybookforest", "name": "林间读书人", "en": "STORYBOOKFOREST", "desc": "林荫与书页 · 温暖人物插画", "color": "#f0e6ce"},
 {"id": "wealthcoins", "name": "财富涌流", "en": "WEALTHCOINS", "desc": "金币涡旋 · 财富轨道", "color": "#151d35"},
 {"id": "wealthgold", "name": "黄金时代", "en": "WEALTHGOLD", "desc": "金砖叠构 · 金属体积", "color": "#231b13"},
 {"id": "wealthchest", "name": "秘藏宝箱", "en": "WEALTHCHEST", "desc": "开启宝箱 · 宝石与金光", "color": "#182b2c"},
@@ -805,6 +809,10 @@ const newColors: [string, string, string, string, Family][] = [
 ["孤灯望海", "#101e2b", "#f5eedf", "#f4c383", "oceanbeacon"],
 ["潮汐之门", "#122a45", "#f5eedf", "#d0b9ff", "oceantide"],
 ["深蓝之下", "#071525", "#f5eedf", "#66dce3", "oceanabyss"],
+["花园慢咖啡", "#f1e1c8", "#374e46", "#a76e5d", "storybookcoffee"],
+["鲸游星河", "#263754", "#f5eedf", "#efca92", "storybookwhale"],
+["月下猫城", "#272f49", "#f5eedf", "#ebc396", "storybookcity"],
+["林间读书人", "#f0e6ce", "#374e46", "#648976", "storybookforest"],
 ["财富涌流", "#151d35", "#f5eedf", "#e4bb67", "wealthcoins"],
 ["黄金时代", "#231b13", "#f5eedf", "#f4ce75", "wealthgold"],
 ["秘藏宝箱", "#182b2c", "#f5eedf", "#e6be68", "wealthchest"],
@@ -835,6 +843,10 @@ adventureisland:["秘境小岛 · 侧场", "秘境小岛 · 对开", "秘境小�
 wealthchest:["秘藏宝箱 · 侧场", "秘藏宝箱 · 对开", "秘藏宝箱 · 中轴"],
 wealthgold:["黄金时代 · 侧场", "黄金时代 · 对开", "黄金时代 · 中轴"],
 wealthcoins:["财富涌流 · 侧场", "财富涌流 · 对开", "财富涌流 · 中轴"],
+storybookforest:["林间读书人 · 侧场", "林间读书人 · 对开", "林间读书人 · 中轴"],
+storybookcity:["月下猫城 · 侧场", "月下猫城 · 对开", "月下猫城 · 中轴"],
+storybookwhale:["鲸游星河 · 侧场", "鲸游星河 · 对开", "鲸游星河 · 中轴"],
+storybookcoffee:["花园慢咖啡 · 侧场", "花园慢咖啡 · 对开", "花园慢咖啡 · 中轴"],
 oceanabyss:["深蓝之下 · 侧场", "深蓝之下 · 对开", "深蓝之下 · 中轴"],
 oceantide:["潮汐之门 · 侧场", "潮汐之门 · 对开", "潮汐之门 · 中轴"],
 oceanbeacon:["孤灯望海 · 侧场", "孤灯望海 · 对开", "孤灯望海 · 中轴"],
@@ -1598,6 +1610,10 @@ adventureisland:{palette:PALETTES.find(p=>p.family==="adventureisland")!.id,font
 wealthchest:{palette:PALETTES.find(p=>p.family==="wealthchest")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 wealthgold:{palette:PALETTES.find(p=>p.family==="wealthgold")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 wealthcoins:{palette:PALETTES.find(p=>p.family==="wealthcoins")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+storybookforest:{palette:PALETTES.find(p=>p.family==="storybookforest")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+storybookcity:{palette:PALETTES.find(p=>p.family==="storybookcity")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+storybookwhale:{palette:PALETTES.find(p=>p.family==="storybookwhale")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+storybookcoffee:{palette:PALETTES.find(p=>p.family==="storybookcoffee")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 oceanabyss:{palette:PALETTES.find(p=>p.family==="oceanabyss")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 oceantide:{palette:PALETTES.find(p=>p.family==="oceantide")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 oceanbeacon:{palette:PALETTES.find(p=>p.family==="oceanbeacon")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2487,6 +2503,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id":"storybook-scenes","name":"故事插画","families":["storybookforest", "storybookcity", "storybookwhale", "storybookcoffee"]},
 {"id":"treasure-gold","name":"宝藏与黄金","families":["wealthchest","wealthgold","wealthcoins"]},
 {"id":"ocean-voyage","name":"大海与潮汐","families":["oceanabyss","oceantide","oceanbeacon","oceanswell"]},
 {"id": "adventure-series", "name": "冒险与远航", "families": ["adventurepirate", "adventureisland", "adventurecompass"]},
@@ -2834,3 +2851,5 @@ MOTIFS.push(...[["overhand-1-only", "覆手之下1 · 清晰手形", "poweroverh
 MOTIFS.push(...[["stair-ajar-only", "登阶入局1 · 阶梯与门", "powerstairs1"], ["stair-double-only", "登阶入局2 · 阶梯与门", "powerstairs2"], ["stair-ring-only", "登阶入局3 · 阶梯与门", "powerstairs3"], ["stair-arch-only", "登阶入局4 · 阶梯与门", "powerstairs4"]].map(([kind,name,family])=>({id:"power:"+kind,name,category:"center" as const,family:family as Family,shape:-14})));
 
 export const ADVENTURE_SCENES:Partial<Record<Family,string>>={"wealthcoins":"coins","wealthgold":"gold","wealthchest":"chest","powerundertow":"undertow","poweradrift":"adrift","oceanswell":"swell","oceanbeacon":"beacon","oceantide":"tide","oceanabyss":"abyss","adventurepirate": "pirate", "adventureisland": "island", "adventurecompass": "compass"};
+
+export const STORYBOOK_SCENES:Partial<Record<Family,string>>={"storybookforest": "forest", "storybookcity": "city", "storybookwhale": "whale", "storybookcoffee": "coffee"};

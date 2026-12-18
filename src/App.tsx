@@ -503,7 +503,7 @@ function App() {
       exporting.current = false;
     }
   }
-  const assetGroups=[['all','全部'],['raster','透明插画 / 写实'],['books','书籍与阅读'],['ancient','古风与人物'],['space','太空与科幻'],['movie','电影'],['mystery','推理与谜境'],['invest','投资与财富'],['power','官场与权力'],['adventure','冒险与远航'],['zodiac','十二生肖'],['brain','大脑与 AI 科技'],['ascent','上升与突破'],['water','海洋与水纹'],['landscape','山水与自然'],['3d','立体与抽象'],['emoji','Emoji 场景'],['classic','原版经典'],['other','装饰与其他']];
+  const assetGroups=[['all','全部'],['raster','透明插画 / 写实'],['books','书籍与阅读'],['ancient','古风与人物'],['space','太空与科幻'],['movie','电影'],['mystery','推理与谜境'],['invest','投资与财富'],['power','官场与权力'],['adventure','冒险与远航'],['storybook','故事插画'],['zodiac','十二生肖'],['brain','大脑与 AI 科技'],['ascent','上升与突破'],['water','海洋与水纹'],['landscape','山水与自然'],['3d','立体与抽象'],['emoji','Emoji 场景'],['classic','原版经典'],['other','装饰与其他']];
   const assetCategory=(m:(typeof MOTIFS)[number])=>{
     if(m.id.startsWith('raster:'))return 'raster';
     if(m.id.startsWith('original:'))return 'classic';
@@ -511,6 +511,7 @@ function App() {
     if(m.family.startsWith('zodiac'))return 'zodiac';
     if(/电影|开机|胶卷|放映/.test(m.name)||m.family.startsWith('cine'))return 'movie';
     if(m.family.startsWith('enigma')||/悬疑|谜|线索|迷雾/.test(m.name))return 'mystery';
+    if(m.family.startsWith('storybook'))return 'storybook';
     if(m.family.startsWith('adventure'))return 'adventure';
     if(m.family.startsWith('power')||m.id.startsWith('power:'))return 'power';
     if(m.family.startsWith('invest')||['newcoinflow','newbalance','newingot','newvault'].includes(m.family)||/金币|股票|杠杆|金融/.test(m.name))return 'invest';
@@ -550,7 +551,11 @@ function App() {
     <label className="field" key={key}>
       <span>
         {label}
+        <span className="field-actions">
+        {key==="title"&&dualCover&&<button type="button" className="field-action" title="将横图标题同步到方图" onClick={e=>{e.preventDefault();update({squareTitle:d.title});}}>同步</button>}
+        {key==="eyebrow"&&<button type="button" className="field-action" title="重新翻译主标题" onClick={e=>{e.preventDefault();update({autoEyebrow:true});setTranslationRequest(n=>n+1);}}>翻译</button>}
         <input type="number" aria-label={label+"字号"} min={key==="title"?18:6} max="96" value={key==="title"?d.titleSize:d.textSizes[key]??({subtitle:13,eyebrow:9,author:10,brand:14,issue:10,quote:16,footerText:8}[key])} onChange={e=>{const n=Math.max(key==="title"?18:6,Math.min(96,Number(e.target.value)));update(key==="title"?{titleSize:n}:{textSizes:{...d.textSizes,[key]:n}});}}/>
+        </span>
         <small>
           {d[key].length}/{key === "title" ? 80 : 160}
         </small>
@@ -673,7 +678,6 @@ function App() {
                       : "用一个小小的意象，让画面更有故事。"}
               </p>
             </div>
-            {tab === "copy" && dualCover && !bodyMode && <button className="square-clear" onClick={()=>update({squareTitle:d.title})}>同步横图标题到方图</button>}
             {tab === "copy" && !squareEditing && (
               <>
                 <div className="section-label">
@@ -684,7 +688,6 @@ function App() {
                 {d.family === "classic" &&
                   field("quote", "原版引言 / 金句", true)}
                 {field("eyebrow", "眉题 / 英文")}
-                <button className="retry-translation" onClick={()=>{update({autoEyebrow:true});setTranslationRequest(n=>n+1);}} title="重新翻译主标题">翻译</button>
                 {field("issue", "期刊 / 编号")}
                 {field("author", "作者 / 底部署名")}
                 {field("footerText", "右下角角标（留空可隐藏）")}
