@@ -1,4 +1,11 @@
 export const FONT_SETS = [
+ {id:"song-air",name:"疏朗细宋",sample:"留一页给远方"},
+ {id:"song-bold",name:"厚宋书封",sample:"每个字都有分量"},
+ {id:"kai-notes",name:"楷书札记",sample:"一笔一画皆有情"},
+ {id:"hei-light",name:"轻黑留白",sample:"让思想自由呼吸"},
+ {id:"hei-solid",name:"力量黑体",sample:"把热爱写得响亮"},
+ {id:"mono-book",name:"等宽书房",sample:"READ · 读到心里"},
+
   { id: "serif", name: "经典宋体", sample: "书卷里的光" },
   { id: "sans", name: "现代黑体", sample: "清晰的思想" },
   { id: "display", name: "重黑海报", sample: "大声去阅读" },

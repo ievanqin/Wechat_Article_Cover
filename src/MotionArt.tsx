@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import {useEffect,useId,useRef,useState} from 'react';
 import './motion.css';
 const series=(n:number)=>Array.from({length:n},(_,i)=>i);
@@ -30,7 +31,7 @@ export function MotionArt({kind,thumbnail=false}:{kind:string;thumbnail?:boolean
  {kind==='ripple'&&<>{series(11).map(i=><ellipse key={i} cy="44" rx={16+i*17} ry={7+i*8} fill="none" stroke={url('l')} strokeWidth={6-i*.42} opacity={1-i*.065}/>)}<path d="M0 -144C-9 -98 -50 -70 -50 -41A50 50 0 0 0 50 -41C50 -75 12 -99 0 -144Z" fill={url('r')}/></>}
  </g></svg>
 }
-export function MotionCard({theme,selected,apply}:{theme:{id:string;name:string;en:string;color:string;desc:string};selected:boolean;apply:()=>void}){
+export function MotionCard({theme,selected,apply,preview}:{preview:ReactNode;theme:{id:string;name:string;en:string;color:string;desc:string};selected:boolean;apply:()=>void}){
  const kind=theme.id.slice(6),ref=useRef<HTMLButtonElement>(null);
  const [label,setLabel]=useState(theme.name);
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,6 +65,6 @@ export function MotionCard({theme,selected,apply}:{theme:{id:string;name:string;
  for(let i=0;i<count;i++)dot(n,x-e.movementX*i/count,y-e.movementY*i/count)
  }}}
  onClick={e=>{if(kind==='ripple'&&!reduced()){const b=e.currentTarget.getBoundingClientRect();dot(e.currentTarget,e.detail?e.clientX-b.left:b.width/2,e.detail?e.clientY-b.top:b.height/2,true)}apply()}}>
- <span className="motion-stage" style={{backgroundColor:theme.color}}><MotionArt kind={kind} thumbnail/>{kind==='glass'&&<span className="glass-pane"/>}{kind==='goo'&&<span className="goo-indicator"/>}</span>
+ <span className="motion-stage" style={{backgroundColor:theme.color}}><span className="theme-thumb">{preview}</span>{kind==='glass'&&<span className="glass-pane"/>}{kind==='goo'&&<span className="goo-indicator"/>}</span>
  <strong>{label}</strong><small>{theme.en}</small><p>{theme.desc}</p></button>
 }

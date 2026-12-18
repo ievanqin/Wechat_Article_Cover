@@ -905,7 +905,7 @@ function App() {
                           THEME_GROUPS.find((g) => g.id === themeFilter)
                             ?.families as readonly string[]
                         )?.includes(f.id),
-                  ).map((f) => f.id.startsWith("motion") ? <MotionCard key={f.id} theme={f} selected={d.family===f.id} apply={()=>applyFamily(f.id)}/> : (
+                  ).map((f) => f.id.startsWith("motion") ? <MotionCard key={f.id} theme={f} selected={d.family===f.id} apply={()=>applyFamily(f.id)} preview={<CoverCanvas preview design={{...d,...PRESETS[f.id],format:"wechat",title:f.name,subtitle:f.desc,eyebrow:f.en,family:f.id,showBrand:false,showGuides:false,titleSize:68}}/>}/> : (
                     <button
                       key={f.id}
                       className={d.family === f.id ? "selected" : ""}
