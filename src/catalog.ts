@@ -621,6 +621,12 @@ export const FAMILIES = [
 {"id": "wealthcoins", "name": "财富涌流", "en": "WEALTHCOINS", "desc": "金币涡旋 · 财富轨道", "color": "#151d35"},
 {"id": "wealthgold", "name": "黄金时代", "en": "WEALTHGOLD", "desc": "金砖叠构 · 金属体积", "color": "#231b13"},
 {"id": "wealthchest", "name": "秘藏宝箱", "en": "WEALTHCHEST", "desc": "开启宝箱 · 宝石与金光", "color": "#182b2c"},
+{"id": "editiontide", "name": "青瓷声波", "en": "CELADON", "desc": "青釉珠光 · 起伏波面", "color": "#092729"},
+{"id": "editioneclipse", "name": "日蚀余温", "en": "AFTERGLOW", "desc": "黑日金环 · 海面倒影", "color": "#130f14"},
+{"id": "editionbloom", "name": "绯红花序", "en": "BLOOM", "desc": "胭脂花瓣 · 旋转雕塑", "color": "#f5ded4"},
+{"id": "editionprism", "name": "光的切片", "en": "SPECTRUM", "desc": "冷光玻璃 · 悬浮晶核", "color": "#0b1029"},
+{"id": "editionpaper", "name": "折纸回廊", "en": "FOLIO", "desc": "象牙纸页 · 朱砂圆心", "color": "#e9e4d8"},
+{"id": "editionsilk", "name": "流金织影", "en": "GILDED SILK", "desc": "铜金丝线 · 扭转曲面", "color": "#191215"},
 ] as const;
 export type Family = (typeof FAMILIES)[number]["id"];
 export type Palette = {
@@ -816,6 +822,12 @@ const newColors: [string, string, string, string, Family][] = [
 ["财富涌流", "#151d35", "#f5eedf", "#e4bb67", "wealthcoins"],
 ["黄金时代", "#231b13", "#f5eedf", "#f4ce75", "wealthgold"],
 ["秘藏宝箱", "#182b2c", "#f5eedf", "#e6be68", "wealthchest"],
+["青瓷声波", "#092729", "#e0f2db", "#98d5bb", "editiontide"],
+["日蚀余温", "#130f14", "#fff0dc", "#f79860", "editioneclipse"],
+["绯红花序", "#f5ded4", "#4b1228", "#a0254c", "editionbloom"],
+["光的切片", "#0b1029", "#ecf2ff", "#a5ccff", "editionprism"],
+["折纸回廊", "#e9e4d8", "#352f2b", "#a43d29", "editionpaper"],
+["流金织影", "#191215", "#fff1dd", "#eeb18a", "editionsilk"],
 ];
 export const PALETTES: Palette[] = [
   ...newColors.map(([name, bg, ink, accent, family], i) => ({
@@ -843,6 +855,12 @@ adventureisland:["秘境小岛 · 侧场", "秘境小岛 · 对开", "秘境小�
 wealthchest:["秘藏宝箱 · 侧场", "秘藏宝箱 · 对开", "秘藏宝箱 · 中轴"],
 wealthgold:["黄金时代 · 侧场", "黄金时代 · 对开", "黄金时代 · 中轴"],
 wealthcoins:["财富涌流 · 侧场", "财富涌流 · 对开", "财富涌流 · 中轴"],
+editionsilk:["流金织影 · 侧场", "流金织影 · 对开", "流金织影 · 中轴"],
+editionpaper:["折纸回廊 · 侧场", "折纸回廊 · 对开", "折纸回廊 · 中轴"],
+editionprism:["光的切片 · 侧场", "光的切片 · 对开", "光的切片 · 中轴"],
+editionbloom:["绯红花序 · 侧场", "绯红花序 · 对开", "绯红花序 · 中轴"],
+editioneclipse:["日蚀余温 · 侧场", "日蚀余温 · 对开", "日蚀余温 · 中轴"],
+editiontide:["青瓷声波 · 侧场", "青瓷声波 · 对开", "青瓷声波 · 中轴"],
 storybookforest:["林间读书人 · 侧场", "林间读书人 · 对开", "林间读书人 · 中轴"],
 storybookcity:["月下猫城 · 侧场", "月下猫城 · 对开", "月下猫城 · 中轴"],
 storybookwhale:["鲸游星河 · 侧场", "鲸游星河 · 对开", "鲸游星河 · 中轴"],
@@ -1610,6 +1628,12 @@ adventureisland:{palette:PALETTES.find(p=>p.family==="adventureisland")!.id,font
 wealthchest:{palette:PALETTES.find(p=>p.family==="wealthchest")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 wealthgold:{palette:PALETTES.find(p=>p.family==="wealthgold")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 wealthcoins:{palette:PALETTES.find(p=>p.family==="wealthcoins")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+editionsilk:{palette:PALETTES.find(p=>p.family==="editionsilk")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+editionpaper:{palette:PALETTES.find(p=>p.family==="editionpaper")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+editionprism:{palette:PALETTES.find(p=>p.family==="editionprism")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
+editionbloom:{palette:PALETTES.find(p=>p.family==="editionbloom")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+editioneclipse:{palette:PALETTES.find(p=>p.family==="editioneclipse")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
+editiontide:{palette:PALETTES.find(p=>p.family==="editiontide")!.id,font:"sans",visualMode:"painted",artOpacity:100,ornament:false},
 storybookforest:{palette:PALETTES.find(p=>p.family==="storybookforest")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 storybookcity:{palette:PALETTES.find(p=>p.family==="storybookcity")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
 storybookwhale:{palette:PALETTES.find(p=>p.family==="storybookwhale")!.id,font:"serif",visualMode:"painted",artOpacity:100,ornament:false},
@@ -2503,6 +2527,7 @@ MOTIFS.push(
   })),
 );
 export const THEME_GROUPS = [
+{"id":"material-editions","name":"材质与光影","families":["editionsilk", "editionpaper", "editionprism", "editionbloom", "editioneclipse", "editiontide"]},
 {"id":"storybook-scenes","name":"故事插画","families":["storybookforest", "storybookcity", "storybookwhale", "storybookcoffee"]},
 {"id":"treasure-gold","name":"宝藏与黄金","families":["wealthchest","wealthgold","wealthcoins"]},
 {"id":"ocean-voyage","name":"大海与潮汐","families":["oceanabyss","oceantide","oceanbeacon","oceanswell"]},

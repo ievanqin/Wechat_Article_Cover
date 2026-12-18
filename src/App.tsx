@@ -511,6 +511,7 @@ function App() {
     if(m.family.startsWith('zodiac'))return 'zodiac';
     if(/电影|开机|胶卷|放映/.test(m.name)||m.family.startsWith('cine'))return 'movie';
     if(m.family.startsWith('enigma')||/悬疑|谜|线索|迷雾/.test(m.name))return 'mystery';
+    if(m.family.startsWith('edition'))return '3d';
     if(m.family.startsWith('storybook'))return 'storybook';
     if(m.family.startsWith('adventure'))return 'adventure';
     if(m.family.startsWith('power')||m.id.startsWith('power:'))return 'power';
