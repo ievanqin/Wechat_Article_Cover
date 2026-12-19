@@ -1,6 +1,4 @@
-import type {ReactNode} from 'react';
-import {useEffect,useId,useRef,useState} from 'react';
-import './motion.css';
+import {useId} from 'react';
 const series=(n:number)=>Array.from({length:n},(_,i)=>i);
 export function MotionArt({kind,thumbnail=false}:{kind:string;thumbnail?:boolean}){
  const id='m'+useId().replace(/[^a-zA-Z0-9]/g,'');
@@ -30,41 +28,4 @@ export function MotionArt({kind,thumbnail=false}:{kind:string;thumbnail?:boolean
  {kind==='soft'&&<>{[[-10,'#fff'],[12,'#98a6b9']].map(([v,c])=><circle key={c} cx={v} cy={v} r="136" fill={String(c)} filter={url('blur')}/>)}<circle r="136" fill="#e4e8ee"/><circle r="90" stroke={url('l')} strokeWidth="4" fill="none"/>{series(12).map(i=><ellipse key={i} rx="70" ry="32" stroke={url('l')} fill="none" strokeWidth="3" transform={'rotate('+i*15+')'}/>)}</>}
  {kind==='ripple'&&<>{series(11).map(i=><ellipse key={i} cy="44" rx={16+i*17} ry={7+i*8} fill="none" stroke={url('l')} strokeWidth={6-i*.42} opacity={1-i*.065}/>)}<path d="M0 -144C-9 -98 -50 -70 -50 -41A50 50 0 0 0 50 -41C50 -75 12 -99 0 -144Z" fill={url('r')}/></>}
  </g></svg>
-}
-export function MotionCard({theme,selected,apply,preview}:{preview:ReactNode;theme:{id:string;name:string;en:string;color:string;desc:string};selected:boolean;apply:()=>void}){
- const kind=theme.id.slice(6),ref=useRef<HTMLButtonElement>(null);
- const [label,setLabel]=useState(theme.name);
- const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- useEffect(()=>{
-  const root=ref.current!;
-  if(kind!=='magnet'||reduced())return;
-  const move=(e:PointerEvent)=>{const b=root.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
-   const near=Math.hypot(x,y)<100;
-   root.style.setProperty('--mx',(near?x*.3:0)+'px');root.style.setProperty('--my',(near?y*.3:0)+'px')};
-  window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move);
- },[kind]);
- useEffect(()=>{
-  if(kind!=='code')return;
-  const root=ref.current!;let timer=0;
-  const play=()=>{if(reduced())return;clearInterval(timer);let i=0;
-   const tick=()=>{setLabel([...theme.name].map((c,j)=>j<i?c:'AB#%Q&?XR'[Math.floor(Math.random()*9)]).join(''));if(i++===theme.name.length)clearInterval(timer)};
-   tick();timer=window.setInterval(tick,50)};
-  root.addEventListener('pointerenter',play);root.addEventListener('focus',play);return()=>{clearInterval(timer);root.removeEventListener('pointerenter',play);root.removeEventListener('focus',play)};
- },[kind,theme.name]);
- function dot(root:HTMLElement,x:number,y:number,ripple=false){
-  const n=document.createElement('span');n.className=ripple?'wave-click':'trail-point';
-  n.style.left=x+'px';n.style.top=y+'px';root.append(n);n.onanimationend=()=>n.remove();setTimeout(()=>n.remove(),850)
- }
- return <button ref={ref} type="button" className={'motion-card '+(selected?'selected':'')} aria-label={theme.name} aria-pressed={selected} data-effect={kind}
- onPointerMove={e=>{if(reduced())return;const n=e.currentTarget,b=n.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
- n.style.setProperty('--x',x+'px');n.style.setProperty('--y',y+'px');
- n.style.setProperty('--rx',(12-24*y/b.height)+'deg');n.style.setProperty('--ry',(24*x/b.width-12)+'deg');
- n.style.setProperty('--ox',((x/b.width-.5)*135)+'px');n.style.setProperty('--oy',((y/b.height-.35)*100)+'px');
- if(kind==='trail'){
- const count=Math.min(12,Math.max(1,Math.ceil(Math.hypot(e.movementX,e.movementY)/6)));
- for(let i=0;i<count;i++)dot(n,x-e.movementX*i/count,y-e.movementY*i/count)
- }}}
- onClick={e=>{if(kind==='ripple'&&!reduced()){const b=e.currentTarget.getBoundingClientRect();dot(e.currentTarget,e.detail?e.clientX-b.left:b.width/2,e.detail?e.clientY-b.top:b.height/2,true)}apply()}}>
- <span className="motion-stage" style={{backgroundColor:theme.color}}><span className="theme-thumb">{preview}</span>{kind==='glass'&&<span className="glass-pane"/>}{kind==='goo'&&<span className="goo-indicator"/>}</span>
- <strong>{label}</strong><small>{theme.en}</small><p>{theme.desc}</p></button>
 }
